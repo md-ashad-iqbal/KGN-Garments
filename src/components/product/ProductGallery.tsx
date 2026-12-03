@@ -198,7 +198,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
           onTouchStart={handleTouchStart}
           onTouchMove={handleTouchMove}
           onTouchEnd={handleTouchEnd}
-          className="group relative aspect-[3/4] flex-1 overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-200 select-none touch-pan-y"
+          className="group relative aspect-[3/4] flex-1 overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-200 select-none touch-pan-y md:aspect-auto md:h-[540px]"
         >
           {/* Current View Label Badge */}
           <span className="pointer-events-none absolute left-3 top-3 z-10 rounded-full bg-navy-900/85 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brass-400 backdrop-blur-xs">

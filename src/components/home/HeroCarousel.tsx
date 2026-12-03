@@ -134,10 +134,10 @@ export default function HeroCarousel() {
           <div
             key={slide.id}
             aria-hidden={slideIndex !== index}
-            className="grid w-full flex-none items-center gap-6 px-6 py-8 sm:px-12 sm:py-10 md:grid-cols-[1.2fr_0.9fr] md:gap-10 md:px-14 md:py-12"
+            className="grid w-full flex-none grid-cols-1 items-center gap-6 overflow-hidden px-6 py-8 sm:px-12 sm:py-10 md:grid-cols-[1.2fr_0.9fr] md:gap-10 md:px-14 md:py-12"
           >
             {/* Copy column */}
-            <div className="z-10 max-w-xl">
+            <div className="z-10 min-w-0 max-w-xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brass-400 sm:text-xs">
                 {slide.eyebrow}
               </p>
