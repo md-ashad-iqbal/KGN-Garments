@@ -116,14 +116,14 @@ class InMemoryStore {
   private settings: StoreSettingsData = {
     key: 'primary',
     shopName: 'KGN GARMENTS',
-    tagline: 'Premium Denim & Contemporary Jeans',
+    tagline: "Men's Denim & Contemporary Jeans",
     whatsappDisplay: '+91 7838359013',
     whatsappInternational: '9197838359013',
-    address: 'Muradi Road, Batla House, Okhla, New Delhi, Delhi 110025, India.',
-    mapsAddress: 'Muradi Road, Batla House Chowk, Okhla, New Delhi, Delhi 110025, India.',
+    address: 'Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.',
+    mapsAddress: 'Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.',
     email: 'care@kgngarments.in',
     hours: 'Mon – Sun, 10:30 AM – 9:30 PM IST',
-    announcement: 'Batla House, Okhla, New Delhi • Free Delivery on orders ₹1,499+ • WhatsApp Orders Open',
+    announcement: 'Batla House Chowk, Okhla, New Delhi • Free Delivery on orders ₹1,499+ • WhatsApp Orders Open',
     freeDeliveryThreshold: 1499,
     standardDeliveryCharge: 79,
   };

@@ -36,15 +36,7 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
   }, [product.id]);
 
   const discount = getDiscountPercent(product);
-  const maxQuantity = Math.min(product.stock, MAX_QUANTITY_SELECT);
-  const outOfStock = product.stock <= 0;
-
-  const stockMessage =
-    product.stock <= 0
-      ? { text: 'Currently Out of Stock', className: 'text-rose-700 bg-rose-50 ring-rose-200' }
-      : product.stock <= 5
-        ? { text: `Low Stock — Only ${product.stock} left`, className: 'text-amber-800 bg-amber-50 ring-amber-200' }
-        : { text: `In Stock (${product.stock} available)`, className: 'text-emerald-800 bg-emerald-50 ring-emerald-200' };
+  const maxQuantity = MAX_QUANTITY_SELECT;
 
   const handleBuyNow = () => {
     if (addToCart(product, quantity, { size: selectedSize, color: selectedColor }) === 'added') {
@@ -88,16 +80,14 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
           )}
         </div>
         <p className="mt-1 text-[11px] text-slate-500">
-          Sample storefront price • Confirm retail/bulk rates via WhatsApp
+          Men&apos;s denim catalogue price • Confirm waist availability &amp; dispatch via WhatsApp
         </p>
       </div>
 
-      {/* Stock Pill */}
+      {/* Catalogue Fit Pill */}
       <div>
-        <span
-          className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ${stockMessage.className}`}
-        >
-          {stockMessage.text}
+        <span className="inline-flex items-center rounded-full bg-denim-50 px-3 py-1 text-xs font-semibold text-navy-900 ring-1 ring-slate-200">
+          Men&apos;s {CATEGORY_LABELS[product.category] || product.fit} • Sizes {sizes.join('–')}
         </span>
       </div>
 
@@ -161,22 +151,20 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
       </div>
 
       {/* Quantity */}
-      {!outOfStock && (
-        <label className="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 ring-1 ring-slate-200">
-          <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Quantity</span>
-          <select
-            value={Math.min(quantity, maxQuantity)}
-            onChange={(event) => setQuantity(Number(event.target.value))}
-            className="rounded-lg border border-slate-300 bg-white px-3 py-1 text-sm font-semibold focus:border-navy-900 focus:outline-none"
-          >
-            {Array.from({ length: maxQuantity }, (_, index) => index + 1).map((value) => (
-              <option key={value} value={value}>
-                {value}
-              </option>
-            ))}
-          </select>
-        </label>
-      )}
+      <label className="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 ring-1 ring-slate-200">
+        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Quantity</span>
+        <select
+          value={Math.min(quantity, maxQuantity)}
+          onChange={(event) => setQuantity(Number(event.target.value))}
+          className="rounded-lg border border-slate-300 bg-white px-3 py-1 text-sm font-semibold focus:border-navy-900 focus:outline-none"
+        >
+          {Array.from({ length: maxQuantity }, (_, index) => index + 1).map((value) => (
+            <option key={value} value={value}>
+              {value}
+            </option>
+          ))}
+        </select>
+      </label>
 
       {/* Primary Actions */}
       <div className="space-y-2.5">
@@ -185,17 +173,15 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
           onClick={() =>
             addToCart(product, quantity, { size: selectedSize, color: selectedColor })
           }
-          disabled={outOfStock}
           className="btn-primary w-full py-3"
         >
           <ShoppingBag className="h-4 w-4 text-brass-400" />
-          {outOfStock ? 'Currently Out of Stock' : 'Add to Shopping Bag'}
+          Add to Shopping Bag
         </button>
 
         <button
           type="button"
           onClick={handleBuyNow}
-          disabled={outOfStock}
           className="btn-accent w-full py-3"
         >
           Buy Now

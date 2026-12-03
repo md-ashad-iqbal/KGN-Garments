@@ -5,49 +5,49 @@ export const CATEGORIES: Category[] = [
     key: 'wide-leg-jeans',
     label: 'Wide Leg Jeans',
     description:
-      'Architectural high-rise silhouettes with a fluid, wide drape from hip to hem. Crafted for effortless movement and standout everyday tailoring.',
-    bannerImage: '/images/jeans/pexels-31703299.jpg',
-    cardImage: '/images/jeans/pexels-31703299.jpg',
+      "Full-length men's wide-leg denim tailored with clean room from hip to hem for modern streetwear drape and comfort.",
+    bannerImage: '/images/jeans/pexels-11095445.jpg',
+    cardImage: '/images/jeans/pexels-29191559.jpg',
   },
   {
     key: 'bootcut-jeans',
     label: 'Bootcut Jeans',
     description:
-      'Balanced through the thigh with a signature subtle flare from the knee down—designed to sit cleanly over boots, loafers, and sneakers.',
-    bannerImage: '/images/jeans/pexels-15761163.jpg',
-    cardImage: '/images/jeans/pexels-6652509.jpg',
+      "Men's bootcut jeans balanced through the thigh with a clean lower-leg flare designed to sit effortlessly over boots and sneakers.",
+    bannerImage: '/images/jeans/pexels-8991023.jpg',
+    cardImage: '/images/jeans/pexels-8991023.jpg',
   },
   {
     key: 'straight-fit-jeans',
     label: 'Straight Fit Jeans',
     description:
-      'Timeless straight-cut denim with consistent leg width and crisp selvedge-inspired structure. Your dependable daily essential.',
-    bannerImage: '/images/jeans/pexels-10133274.jpg',
-    cardImage: '/images/jeans/pexels-33651016.jpg',
-  },
-  {
-    key: 'relaxed-fit-jeans',
-    label: 'Relaxed Fit Jeans',
-    description:
-      'Easy room through the seat and thigh with breathable medium-weight cotton denim built for all-day comfort without losing shape.',
-    bannerImage: '/images/jeans/pexels-10400987.jpg',
-    cardImage: '/images/jeans/pexels-31464190.jpg',
-  },
-  {
-    key: 'baggy-jeans',
-    label: 'Baggy Jeans',
-    description:
-      'Streetwear-inspired generous volume, dropped rise, and rich enzyme washes for bold, contemporary drape and urban styling.',
-    bannerImage: '/images/jeans/pexels-37217928.jpg',
-    cardImage: '/images/jeans/pexels-30610662.jpg',
+      "Classic men's straight-cut cotton denim with consistent waist-to-ankle leg width and durable everyday construction.",
+    bannerImage: '/images/jeans/pexels-16069736.jpg',
+    cardImage: '/images/jeans/pexels-5163797.jpg',
   },
   {
     key: 'slim-fit-jeans',
     label: 'Slim Fit Jeans',
     description:
-      'Clean contoured tailoring with comfort-stretch recovery that follows your natural line from waist to ankle.',
-    bannerImage: '/images/jeans/pexels-39457759.jpg',
-    cardImage: '/images/jeans/pexels-39457751.jpg',
+      "Tailored men's slim fit jeans with smart contoured leg shaping and stretch recovery from waist to footwear.",
+    bannerImage: '/images/jeans/pexels-33651016.jpg',
+    cardImage: '/images/jeans/pexels-4749709.jpg',
+  },
+  {
+    key: 'baggy-jeans',
+    label: 'Baggy Jeans',
+    description:
+      "Men's baggy denim built with generous leg volume, enzyme washes, and crisp street proportions from belt loop to cuff.",
+    bannerImage: '/images/jeans/pexels-30510958.jpg',
+    cardImage: '/images/jeans/pexels-12293398.jpg',
+  },
+  {
+    key: 'skinny-fit-jeans',
+    label: 'Skinny Fit Jeans',
+    description:
+      "Close-tailored men's skinny fit jeans in stretch-weave cotton denim with a sharp ankle profile for daily street wear.",
+    bannerImage: '/images/jeans/pexels-7755262.jpg',
+    cardImage: '/images/jeans/pexels-3551487.jpg',
   },
 ];
 

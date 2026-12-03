@@ -157,15 +157,15 @@ interface CartRowProps {
 
 function CartRow({ line, onQuantityChange, onRemove }: CartRowProps) {
   const { product, quantity, selectedColor, selectedSize, lineTotal } = line;
-  const atLimit = quantity >= product.stock;
+  const atLimit = quantity >= 20;
 
   return (
     <li className="flex gap-4 py-5">
       <Link
         to={`/products/${product.id}`}
-        className="h-28 w-22 flex-none overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200"
+        className="h-28 w-22 flex-none overflow-hidden rounded-xl bg-slate-50 p-1 ring-1 ring-slate-200"
       >
-        <ProductImage src={product.images[0]} alt={product.name} className="h-full w-24" />
+        <ProductImage src={product.images[0]} alt={product.name} fit="contain" className="h-full w-24" />
       </Link>
 
       <div className="min-w-0 flex-1 space-y-1.5">
@@ -179,12 +179,8 @@ function CartRow({ line, onQuantityChange, onRemove }: CartRowProps) {
           <span className="rounded bg-slate-100 px-2 py-0.5 font-medium">Colour: {selectedColor}</span>
           <span className="rounded bg-slate-100 px-2 py-0.5 font-medium">Size: {selectedSize}</span>
         </div>
-        <p className={`text-xs font-semibold ${product.stock <= 5 ? 'text-amber-700' : 'text-emerald-700'}`}>
-          {product.stock <= 0
-            ? 'Out of stock'
-            : product.stock <= 5
-              ? `Only ${product.stock} left`
-              : 'In stock'}
+        <p className="text-xs font-medium text-slate-500">
+          Men&apos;s Denim • Confirm availability &amp; dispatch on WhatsApp
         </p>
 
         <div className="flex flex-wrap items-center gap-4 pt-1">

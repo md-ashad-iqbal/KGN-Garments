@@ -31,7 +31,7 @@ export default function Footer() {
               <BrandLogo variant="light" />
             </Link>
             <p className="text-sm leading-relaxed text-slate-300">
-              {settings.shopName} crafts contemporary jeans tailored for everyday comfort—spanning Wide Leg, Bootcut, Straight Fit, Relaxed Fit, Baggy, and Slim Fit denim.
+              {settings.shopName} crafts contemporary men&apos;s jeans tailored for everyday fit—spanning Wide Leg, Bootcut, Straight Fit, Slim Fit, Baggy, and Skinny Fit denim.
             </p>
             <button
               type="button"
@@ -129,6 +129,15 @@ export default function Footer() {
                 Get Directions
                 <ExternalLink className="h-3 w-3" />
               </a>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.mapsAddress)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1 rounded-full border border-slate-600 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white hover:text-white"
+              >
+                Google Maps
+                <ExternalLink className="h-3 w-3" />
+              </a>
               <Link
                 to="/support#store-map"
                 className="inline-flex items-center rounded-full border border-slate-600 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white hover:text-white"
@@ -141,7 +150,7 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-navy-700 pt-6 text-xs text-slate-400 sm:flex-row">
           <p>© {new Date().getFullYear()} {settings.shopName}. All rights reserved.</p>
-          <p>Muradi Road, Batla House, Okhla, New Delhi 110025 • Sample catalogue prices &amp; stock editable via Admin.</p>
+          <p>Muradi Road, Batla House Chowk, Okhla, New Delhi 110025 • Exclusive Men&apos;s Jeans Store</p>
         </div>
       </div>
     </footer>

@@ -15,8 +15,6 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const addToCart = useAddToCart();
   const discount = getDiscountPercent(product);
-  const outOfStock = product.stock <= 0;
-  const lowStock = product.stock > 0 && product.stock <= 5;
   const secondaryImage = product.images[1];
 
   return (
@@ -24,18 +22,20 @@ export default function ProductCard({ product }: ProductCardProps) {
       <div className="relative">
         <Link
           to={`/products/${product.id}`}
-          className="relative block aspect-[4/5] overflow-hidden bg-slate-100"
+          className="relative block aspect-[3/4] overflow-hidden bg-slate-50 p-1.5"
         >
           <ProductImage
             src={product.images[0]}
             alt={product.name}
-            className="h-full w-full transition duration-500 group-hover:scale-105"
+            fit="contain"
+            className="h-full w-full transition duration-500 group-hover:scale-[1.03]"
           />
           {secondaryImage && (
             <ProductImage
               src={secondaryImage}
               alt=""
-              className="absolute inset-0 h-full w-full opacity-0 transition duration-500 group-hover:opacity-100"
+              fit="contain"
+              className="absolute inset-0 h-full w-full bg-slate-50 p-1.5 opacity-0 transition duration-500 group-hover:opacity-100"
             />
           )}
         </Link>
@@ -97,14 +97,8 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
 
         <p className="text-[11px] text-slate-500">
-          Sizes: {product.sizes.slice(0, 5).join(', ')}
+          Men&apos;s Fit • Sizes: {product.sizes.slice(0, 6).join(', ')}
         </p>
-
-        {outOfStock ? (
-          <p className="text-xs font-semibold text-rose-600">Out of stock</p>
-        ) : lowStock ? (
-          <p className="text-xs font-semibold text-amber-700">Only {product.stock} left in stock</p>
-        ) : null}
 
         <button
           type="button"
@@ -114,11 +108,10 @@ export default function ProductCard({ product }: ProductCardProps) {
               color: product.colors[0] || 'Classic Blue',
             })
           }
-          disabled={outOfStock}
           className="btn-primary mt-auto w-full py-2 text-xs"
         >
           <ShoppingBag className="h-3.5 w-3.5 text-brass-400" />
-          {outOfStock ? 'Out of stock' : 'Add to Bag'}
+          Add to Bag
         </button>
       </div>
     </article>
@@ -128,7 +121,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 export function ProductCardSkeleton() {
   return (
     <div className="flex h-full animate-pulse flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
-      <div className="aspect-[4/5] bg-slate-100" />
+      <div className="aspect-[3/4] bg-slate-100" />
       <div className="flex flex-1 flex-col gap-3 p-4">
         <div className="h-3 w-1/3 rounded bg-slate-200" />
         <div className="h-4 w-5/6 rounded bg-slate-200" />

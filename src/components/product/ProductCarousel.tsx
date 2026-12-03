@@ -3,6 +3,7 @@ import type { ReactNode } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import ProductCard, { ProductCardSkeleton } from '@/components/product/ProductCard';
+import { useAutoSlider } from '@/hooks/useAutoSlider';
 import type { Product } from '@/types';
 
 interface ProductCarouselProps {
@@ -11,6 +12,7 @@ interface ProductCarouselProps {
   products: Product[] | null;
   seeAllHref?: string;
   emptyMessage?: ReactNode;
+  autoIntervalMs?: number;
 }
 
 export default function ProductCarousel({
@@ -19,17 +21,21 @@ export default function ProductCarousel({
   products,
   seeAllHref,
   emptyMessage = 'No products to show yet.',
+  autoIntervalMs = 3900,
 }: ProductCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
-
-  const scrollBy = (direction: 1 | -1) => {
-    const track = trackRef.current;
-    if (!track) return;
-    track.scrollBy({ left: direction * track.clientWidth * 0.8, behavior: 'smooth' });
-  };
+  const { step, handlers } = useAutoSlider({
+    trackRef,
+    itemCount: products?.length ?? 0,
+    intervalMs: autoIntervalMs,
+    stepWidth: 256,
+  });
 
   return (
-    <section className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/70 md:p-6">
+    <section
+      className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/70 md:p-6"
+      {...handlers}
+    >
       <header className="mb-4 flex items-end justify-between gap-4">
         <div>
           <h2 className="section-title">{title}</h2>
@@ -37,14 +43,17 @@ export default function ProductCarousel({
         </div>
         <div className="flex items-center gap-3">
           {seeAllHref && (
-            <Link to={seeAllHref} className="whitespace-nowrap text-sm font-semibold text-sky-700 hover:text-sky-900 hover:underline">
+            <Link
+              to={seeAllHref}
+              className="whitespace-nowrap text-sm font-semibold text-sky-700 hover:text-sky-900 hover:underline"
+            >
               See all
             </Link>
           )}
-          <div className="hidden items-center gap-2 sm:flex">
+          <div className="flex items-center gap-2">
             <button
               type="button"
-              onClick={() => scrollBy(-1)}
+              onClick={() => step(-1, true)}
               aria-label={`Scroll ${title} left`}
               className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition hover:bg-slate-100"
             >
@@ -52,7 +61,7 @@ export default function ProductCarousel({
             </button>
             <button
               type="button"
-              onClick={() => scrollBy(1)}
+              onClick={() => step(1, true)}
               aria-label={`Scroll ${title} right`}
               className="flex h-8 w-8 items-center justify-center rounded-full border border-slate-300 text-slate-700 transition hover:bg-slate-100"
             >
@@ -65,7 +74,7 @@ export default function ProductCarousel({
       {products === null && (
         <div className="flex gap-4 overflow-hidden">
           {Array.from({ length: 5 }, (_, index) => (
-            <div key={index} className="w-[200px] flex-none sm:w-[230px]">
+            <div key={index} className="w-[210px] flex-none sm:w-[240px]">
               <ProductCardSkeleton />
             </div>
           ))}
@@ -79,10 +88,10 @@ export default function ProductCarousel({
       {products !== null && products.length > 0 && (
         <div
           ref={trackRef}
-          className="scrollbar-hide -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-2"
+          className="scrollbar-hide -mx-2 flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pb-2 touch-pan-y"
         >
           {products.map((product) => (
-            <div key={product.id} className="w-[200px] flex-none snap-start sm:w-[230px]">
+            <div key={product.id} className="w-[210px] flex-none snap-start sm:w-[240px]">
               <ProductCard product={product} />
             </div>
           ))}

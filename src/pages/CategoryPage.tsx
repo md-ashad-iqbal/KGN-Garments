@@ -92,14 +92,14 @@ export default function CategoryPage() {
             </div>
           </div>
 
-          <div className="relative h-56 md:h-auto md:min-h-[260px]">
+          <div className="relative flex h-64 items-center justify-center bg-navy-950/60 p-3 md:h-auto md:min-h-[320px]">
             <ProductImage
               src={activeCategory.bannerImage}
               alt={activeCategory.label}
+              fit="contain"
               eager
               className="h-full w-full"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-transparent to-transparent md:bg-gradient-to-r" />
           </div>
         </div>
       </section>
@@ -146,16 +146,6 @@ export default function CategoryPage() {
           </div>
 
           <div className="flex items-center gap-3">
-            <label className="flex items-center gap-2 text-xs font-semibold text-slate-700">
-              <input
-                type="checkbox"
-                checked={Boolean(parsed.inStockOnly)}
-                onChange={(e) => patch({ stock: e.target.checked ? '1' : null })}
-                className="h-4 w-4 accent-navy-900"
-              />
-              In Stock Only
-            </label>
-
             <select
               value={parsed.sort}
               onChange={(e) =>

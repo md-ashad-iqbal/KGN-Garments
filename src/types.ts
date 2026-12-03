@@ -2,9 +2,9 @@ export type CategoryKey =
   | 'wide-leg-jeans'
   | 'bootcut-jeans'
   | 'straight-fit-jeans'
-  | 'relaxed-fit-jeans'
+  | 'slim-fit-jeans'
   | 'baggy-jeans'
-  | 'slim-fit-jeans';
+  | 'skinny-fit-jeans';
 
 export type JeansColor =
   | 'Sky Blue'

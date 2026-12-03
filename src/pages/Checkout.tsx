@@ -415,15 +415,34 @@ export default function Checkout() {
         <aside className="h-fit space-y-4 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-200 lg:sticky lg:top-36">
           <button
             type="button"
-            onClick={handlePlaceOrder}
-            disabled={placingOrder}
-            className="btn-primary w-full py-3"
+            onClick={() => {
+              const summary = lines
+                .map(
+                  (l) =>
+                    `• ${l.product.name} (${l.selectedColor}, Size ${l.selectedSize}) × ${l.quantity} = ${formatINR(l.lineTotal)}`,
+                )
+                .join('\n');
+              openWhatsApp({
+                message: `Hello KGN GARMENTS, I want to place an order:\n\n${summary}\n\nTotal: ${formatINR(effectiveTotal)}`,
+              });
+            }}
+            className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] py-3 text-sm font-bold text-white shadow-sm hover:bg-[#1FB858]"
           >
-            {placingOrder ? 'Confirming Request...' : 'Place Order Request'}
+            <MessageCircle className="h-4 w-4 fill-white" />
+            Send Order on WhatsApp ({formatINR(effectiveTotal)})
           </button>
 
-          <p className="text-center text-[11px] text-slate-500">
-            Online orders are recorded as Pending payment until confirmed on delivery or at our Batla House store.
+          <button
+            type="button"
+            onClick={handlePlaceOrder}
+            disabled={placingOrder}
+            className="btn-secondary w-full py-2.5 text-xs"
+          >
+            {placingOrder ? 'Saving Request...' : 'Log Store Pickup / COD Request'}
+          </button>
+
+          <p className="text-center text-[11px] leading-relaxed text-slate-500">
+            No online payment is charged here. Final waist availability and dispatch or Batla House Chowk store pickup are confirmed directly on WhatsApp ({settings.whatsappDisplay}).
           </p>
 
           <div className="border-t border-slate-200 pt-4">

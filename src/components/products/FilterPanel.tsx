@@ -13,7 +13,6 @@ interface FilterPanelProps {
   maxPrice: number | undefined;
   minRating: number | undefined;
   minDiscount: number | undefined;
-  inStockOnly: boolean;
   onPatch: (patch: Record<string, string | null>) => void;
   onClearAll: () => void;
 }
@@ -42,7 +41,6 @@ export default function FilterPanel({
   maxPrice,
   minRating,
   minDiscount,
-  inStockOnly,
   onPatch,
   onClearAll,
 }: FilterPanelProps) {
@@ -262,22 +260,6 @@ export default function FilterPanel({
             {option.label}
           </label>
         ))}
-      </fieldset>
-
-      {/* Stock Availability */}
-      <fieldset className="space-y-1.5">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
-          Availability
-        </legend>
-        <label className="flex cursor-pointer items-center gap-2 text-slate-700">
-          <input
-            type="checkbox"
-            className="h-4 w-4 accent-navy-900"
-            checked={inStockOnly}
-            onChange={(event) => onPatch({ stock: event.target.checked ? '1' : null })}
-          />
-          In stock only
-        </label>
       </fieldset>
 
       {/* Brand / Line */}

@@ -1,28 +1,10 @@
-import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { CheckCircle2, MessageCircle, Truck } from 'lucide-react';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
-import { apiClient } from '@/services/api';
-import type { Order } from '@/types';
 
 export default function OrderSuccess() {
   const { orderId } = useParams();
-  const [order, setOrder] = useState<Order | null>(null);
   const { openWhatsApp } = useStoreSettings();
-
-  useEffect(() => {
-    if (!orderId) return;
-    apiClient
-      .get(`/orders/${orderId}`)
-      .then((res) => {
-        if (res.data.success && res.data.order) {
-          setOrder(res.data.order);
-        }
-      })
-      .catch(() => {
-        // Ignore
-      });
-  }, [orderId]);
 
   return (
     <div className="mx-auto max-w-2xl py-8">
@@ -32,29 +14,29 @@ export default function OrderSuccess() {
         </div>
 
         <h1 className="mt-4 font-serif text-2xl font-bold text-navy-900">
-          Order Request Received!
+          Order Request Prepared!
         </h1>
         <p className="mt-1 text-sm text-slate-600">
-          Thank you for shopping with KGN GARMENTS. Payment will be collected upon delivery or store pickup.
+          Thank you for choosing KGN GARMENTS. Please confirm your waist sizes and dispatch / store pickup details with us on WhatsApp.
         </p>
 
         <div className="mt-6 rounded-xl bg-slate-50 p-4 text-left text-xs ring-1 ring-slate-200">
           <div className="flex flex-wrap justify-between gap-2 border-b border-slate-200 pb-3">
             <div>
-              <span className="font-semibold text-slate-500">Order Reference:</span>
+              <span className="font-semibold text-slate-500">Request Reference:</span>
               <p className="text-sm font-bold text-navy-900">{orderId}</p>
             </div>
             <div>
-              <span className="font-semibold text-slate-500">Estimated Delivery:</span>
+              <span className="font-semibold text-slate-500">Confirmation &amp; Dispatch:</span>
               <p className="text-sm font-bold text-navy-900">
-                {order?.estimatedDeliveryDate || 'Within 2-4 Business Days'}
+                Confirmed via WhatsApp after waist size check
               </p>
             </div>
           </div>
 
           <div className="mt-3 flex items-center gap-2 text-slate-700">
             <Truck className="h-4 w-4 text-brass-600" />
-            <span>Track your order status anytime from My Orders or message us on WhatsApp.</span>
+            <span>For immediate confirmation or store pickup at Batla House Chowk, message us on WhatsApp.</span>
           </div>
         </div>
 

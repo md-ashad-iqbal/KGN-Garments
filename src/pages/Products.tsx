@@ -98,7 +98,6 @@ export default function Products() {
             maxPrice={query.maxPrice}
             minRating={query.minRating}
             minDiscount={query.minDiscount}
-            inStockOnly={Boolean(query.inStockOnly)}
             onPatch={patch}
             onClearAll={clearAll}
           />
@@ -155,7 +154,6 @@ export default function Products() {
               maxPrice={query.maxPrice}
               minRating={query.minRating}
               minDiscount={query.minDiscount}
-              inStockOnly={Boolean(query.inStockOnly)}
               onPatch={patch}
               onClearAll={clearAll}
             />

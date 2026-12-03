@@ -49,8 +49,10 @@ function loadCart(): StoredCartItem[] {
   );
 }
 
-function clampQuantity(quantity: number, stock: number): number {
-  return Math.max(1, Math.min(Math.floor(quantity), Math.max(1, stock)));
+const MAX_LINE_QUANTITY = 20;
+
+function clampQuantity(quantity: number): number {
+  return Math.max(1, Math.min(Math.floor(quantity), MAX_LINE_QUANTITY));
 }
 
 export function CartProvider({ children }: { children: ReactNode }) {
@@ -67,15 +69,15 @@ export function CartProvider({ children }: { children: ReactNode }) {
       quantity = 1,
       options?: { size?: string; color?: string },
     ): AddToCartResult => {
-      if (!product || product.stock <= 0) return 'out-of-stock';
+      if (!product) return 'out-of-stock';
       const selectedSize = options?.size || product.sizes?.[0] || '32';
       const selectedColor = options?.color || product.colors?.[0] || 'Classic Blue';
       const lineKey = makeCartLineKey(product.id, selectedSize, selectedColor);
 
       const currentQuantity = items.find((entry) => entry.lineKey === lineKey)?.quantity ?? 0;
-      if (currentQuantity >= product.stock) return 'limit-reached';
+      if (currentQuantity >= MAX_LINE_QUANTITY) return 'limit-reached';
 
-      const nextQuantity = Math.min(currentQuantity + quantity, product.stock);
+      const nextQuantity = Math.min(currentQuantity + Math.max(1, Math.floor(quantity)), MAX_LINE_QUANTITY);
       setItems((current) =>
         current.some((entry) => entry.lineKey === lineKey)
           ? current.map((entry) =>
@@ -92,7 +94,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
     setItems((current) =>
       current.map((entry) =>
         entry.lineKey === lineKey
-          ? { ...entry, quantity: clampQuantity(quantity, entry.product.stock) }
+          ? { ...entry, quantity: clampQuantity(quantity) }
           : entry,
       ),
     );

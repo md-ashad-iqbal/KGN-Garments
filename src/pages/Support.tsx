@@ -183,15 +183,25 @@ export default function Support() {
           <div className="p-6 pb-4">
             <h2 className="font-serif text-2xl font-bold text-navy-900">Find Us in Batla House</h2>
             <p className="mt-1 text-xs leading-relaxed text-slate-600">{settings.mapsAddress}</p>
-            <a
-              href={getGoogleMapsDirectionsUrl(settings.mapsAddress)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-accent mt-4 text-xs"
-            >
-              <Navigation className="h-3.5 w-3.5" />
-              Get Directions on Google Maps
-            </a>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              <a
+                href={getGoogleMapsDirectionsUrl(settings.mapsAddress)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-accent text-xs"
+              >
+                <Navigation className="h-3.5 w-3.5" />
+                Get Directions
+              </a>
+              <a
+                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.mapsAddress)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-secondary text-xs"
+              >
+                Open Google Maps
+              </a>
+            </div>
           </div>
           <div className="min-h-[300px] flex-1 bg-slate-100">
             <iframe
@@ -213,7 +223,7 @@ export default function Support() {
             Orders of ₹{settings.freeDeliveryThreshold} or more qualify for complimentary delivery. Orders below that include a standard ₹{settings.standardDeliveryCharge} delivery fee.
           </p>
           <p>
-            Need a different waist size? Unwashed jeans with tags intact can be exchanged in-store at Muradi Road, Batla House, Okhla, New Delhi within 7 days of delivery.
+            Need a different waist size? Unwashed jeans with tags intact can be exchanged in-store at Muradi Road, Batla House Chowk, Okhla, New Delhi within 7 days of delivery.
           </p>
         </div>
         <div className="mt-5">
