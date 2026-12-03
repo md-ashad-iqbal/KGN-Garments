@@ -157,7 +157,7 @@ export async function createProduct(req: Request, res: Response): Promise<void> 
     }
 
     const id = `kgn-${slugify(name)}-${Date.now().toString().slice(-4)}`;
-    const cleanImages = Array.isArray(images) && images.length > 0 ? images : ['/images/jeans/pexels-10133274.jpg'];
+    const cleanImages = Array.isArray(images) && images.length > 0 ? images : ['/images/jeans/pexels-33651016.jpg'];
     const cleanColors = Array.isArray(colors) && colors.length > 0 ? colors : ['Classic Blue'];
     const cleanSizes = Array.isArray(sizes) && sizes.length > 0 ? sizes : ['28', '30', '32', '34', '36'];
     const fitLabel = fit || category.replace(/-/g, ' ').replace(/\b\w/g, (l: string) => l.toUpperCase());

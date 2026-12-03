@@ -9,6 +9,8 @@ import { INITIAL_PRODUCTS } from '../data/initialProducts.js';
 
 let isConnected = false;
 let seeded = false;
+let lastDbError: string | null = null;
+let connectingPromise: Promise<boolean> | null = null;
 
 async function ensureDatabaseSeeded(): Promise<void> {
   if (seeded) return;
@@ -55,34 +57,52 @@ async function ensureDatabaseSeeded(): Promise<void> {
 export async function connectDB(): Promise<boolean> {
   const uri = process.env.MONGODB_URI;
   if (!uri) {
-    console.log('[KGN GARMENTS Database] No MONGODB_URI provided. Running in resilient In-Memory Store mode.');
+    lastDbError = 'MONGODB_URI environment variable is not configured.';
+    console.warn(`[KGN GARMENTS Database] ${lastDbError} Persistent order storage disabled.`);
     isConnected = false;
     return false;
   }
 
   if (mongoose.connection.readyState === 1) {
     isConnected = true;
+    lastDbError = null;
     await ensureDatabaseSeeded();
     return true;
   }
 
-  try {
-    const conn = await mongoose.connect(uri, {
-      serverSelectionTimeoutMS: 5000,
-    });
-    console.log(`[KGN GARMENTS Database] Connected to MongoDB: ${conn.connection.host}`);
-    isConnected = true;
-    await ensureDatabaseSeeded();
-    return true;
-  } catch (error) {
-    console.warn(
-      `[KGN GARMENTS Database] MongoDB connection failed: ${(error as Error).message}. Falling back to In-Memory Store.`
-    );
-    isConnected = false;
-    return false;
-  }
+  if (connectingPromise) return connectingPromise;
+
+  connectingPromise = (async () => {
+    try {
+      const conn = await mongoose.connect(uri, {
+        serverSelectionTimeoutMS: 5000,
+      });
+      console.log(`[KGN GARMENTS Database] Connected to MongoDB: ${conn.connection.host}`);
+      isConnected = true;
+      lastDbError = null;
+      await ensureDatabaseSeeded();
+      return true;
+    } catch (error) {
+      lastDbError = (error as Error).message;
+      console.error(`[KGN GARMENTS Database] MongoDB connection failed: ${lastDbError}`);
+      isConnected = false;
+      return false;
+    } finally {
+      connectingPromise = null;
+    }
+  })();
+
+  return connectingPromise;
 }
 
 export function isDbConnected(): boolean {
   return isConnected && mongoose.connection.readyState === 1;
+}
+
+export function getDbStatus(): { connected: boolean; configured: boolean; error: string | null } {
+  return {
+    connected: isDbConnected(),
+    configured: Boolean(process.env.MONGODB_URI),
+    error: isDbConnected() ? null : lastDbError,
+  };
 }

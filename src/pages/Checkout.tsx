@@ -150,8 +150,12 @@ export default function Checkout() {
       }
       toast.error(res.data.message || 'Failed to place order.');
     } catch (err: unknown) {
-      const axiosErr = err as { response?: { data?: { message?: string } } };
-      const msg = axiosErr.response?.data?.message || 'Failed to place order. Please try again.';
+      const axiosErr = err as { response?: { status?: number; data?: { code?: string; message?: string } } };
+      const status = axiosErr.response?.status;
+      const msg =
+        status === 503 || axiosErr.response?.data?.code === 'DATABASE_UNAVAILABLE'
+          ? 'Persistent order database is not yet connected. Please click "Send Order on WhatsApp" above.'
+          : axiosErr.response?.data?.message || 'Could not submit order request. Please order via WhatsApp above.';
       toast.error(msg);
     } finally {
       setPlacingOrder(false);

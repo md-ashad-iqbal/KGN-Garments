@@ -108,7 +108,7 @@ export default function ProductFormModal({ initial, onClose, onSaved }: ProductF
         description: description.trim(),
         colors,
         sizes,
-        images: images.length > 0 ? images : ['/images/jeans/pexels-10133274.jpg'],
+        images: images.length > 0 ? images : ['/images/jeans/pexels-33651016.jpg'],
         featured,
         bestSeller,
         newArrival,

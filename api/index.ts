@@ -1,13 +1,10 @@
 import type { Request, Response } from 'express';
 import app from '../server/app.js';
-import { connectDB } from '../server/config/db.js';
-
-let initialized = false;
+import { connectDB, isDbConnected } from '../server/config/db.js';
 
 export default async function handler(req: Request, res: Response) {
-  if (!initialized) {
+  if (!isDbConnected()) {
     await connectDB();
-    initialized = true;
   }
   return app(req, res);
 }

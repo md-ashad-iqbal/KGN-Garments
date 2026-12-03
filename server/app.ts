@@ -9,7 +9,7 @@ import adminRoutes from './routes/adminRoutes.js';
 import enquiryRoutes from './routes/enquiryRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
 import mediaRoutes from './routes/mediaRoutes.js';
-import { isDbConnected } from './config/db.js';
+import { getDbStatus } from './config/db.js';
 import { errorHandler } from './middleware/error.js';
 
 export const app = express();
@@ -25,10 +25,18 @@ app.use(express.json({ limit: '5mb' }));
 app.use(express.urlencoded({ extended: true, limit: '5mb' }));
 
 const handleHealth = (_req: Request, res: Response) => {
+  const db = getDbStatus();
   res.json({
     status: 'healthy',
     application: 'KGN GARMENTS E-Commerce API',
-    database: isDbConnected() ? 'MongoDB (Connected)' : 'In-Memory Store (Active)',
+    database: db.connected
+      ? 'MongoDB (Connected)'
+      : db.configured
+        ? 'MongoDB Connection Error'
+        : 'Not Configured (MONGODB_URI missing — Order persistence unavailable)',
+    databaseConnected: db.connected,
+    databaseConfigured: db.configured,
+    ...(db.error ? { databaseError: db.error } : {}),
     timestamp: new Date().toISOString(),
     uptimeSeconds: Math.floor(process.uptime()),
   });
