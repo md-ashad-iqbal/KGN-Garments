@@ -153,22 +153,22 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
 
   const renderBackPlaceholder = (dark = false) => (
     <div
-      className={`flex h-full w-full flex-col items-center justify-center p-6 text-center ${
+      className={`flex h-full w-full flex-col items-center justify-center px-6 py-5 text-center ${
         dark ? 'bg-navy-950/90 text-white' : 'bg-gradient-to-b from-slate-50 to-slate-100 text-navy-900'
       }`}
     >
       <div
-        className={`flex h-16 w-16 items-center justify-center rounded-2xl ${
+        className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
           dark ? 'bg-white/10 text-brass-400' : 'bg-denim-100 text-navy-900'
         }`}
       >
-        <Camera className="h-8 w-8" />
+        <Camera className="h-6 w-6" />
       </div>
-      <span className="mt-4 rounded-full bg-brass-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brass-600">
+      <span className="mt-3 rounded-full bg-brass-500/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-brass-600">
         Back View Placeholder
       </span>
-      <h3 className="mt-3 font-serif text-xl font-bold">Back Pocket Photo Pending</h3>
-      <p className={`mt-2 max-w-xs text-xs leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>
+      <h3 className="mt-2 font-serif text-lg font-bold">Back Pocket Photo Pending</h3>
+      <p className={`mt-1.5 max-w-xs text-xs leading-relaxed ${dark ? 'text-slate-300' : 'text-slate-600'}`}>
         We only show verified photos from the same garment—no unrelated back photos are substituted. Request an instant live back-pocket &amp; stitching photo of {name} on WhatsApp.
       </p>
       <button
@@ -180,7 +180,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
             productName: name,
           });
         }}
-        className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#1FB858]"
+        className="mt-4 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#1FB858]"
       >
         <MessageCircle className="h-4 w-4 fill-white" />
         Request Back Photo on WhatsApp
