@@ -9,10 +9,10 @@ export default function BrandLogo({ variant = 'dark', compact = false }: BrandLo
   const subColor = variant === 'light' ? 'text-[#C5B39B]' : 'text-[#777168]';
 
   return (
-    <span className="inline-flex items-center gap-2.5">
+    <span className="inline-flex items-center gap-2 sm:gap-2.5">
       <svg
-        width={compact ? 32 : 36}
-        height={compact ? 32 : 36}
+        width={compact ? 28 : 36}
+        height={compact ? 28 : 36}
         viewBox="0 0 64 64"
         fill="none"
         aria-hidden="true"
@@ -43,7 +43,7 @@ export default function BrandLogo({ variant = 'dark', compact = false }: BrandLo
         </text>
       </svg>
       <span className="flex flex-col leading-none">
-        <span className={`font-serif text-base font-bold tracking-wide sm:text-lg ${textColor}`}>
+        <span className={`font-serif text-sm font-bold tracking-wide sm:text-lg ${textColor}`}>
           KGN <span className={accentColor}>GARMENTS</span>
         </span>
         {!compact && (
