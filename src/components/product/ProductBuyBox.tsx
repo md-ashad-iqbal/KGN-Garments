@@ -2,7 +2,6 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Check, MessageCircle, ShieldCheck, ShoppingBag, Truck } from 'lucide-react';
 import WishlistButton from '@/components/product/WishlistButton';
-import Rating from '@/components/common/Rating';
 import { buildProductWhatsAppMessage } from '@/config/business';
 import { CATEGORY_LABELS, COLOR_SWATCH_MAP } from '@/data/categories';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
@@ -63,7 +62,7 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
   };
 
   return (
-    <div className="space-y-5 rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] p-6 shadow-card">
+    <div className="space-y-5 rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card">
       {/* Price & Discount */}
       <div>
         <div className="flex flex-wrap items-baseline gap-x-2.5">
@@ -74,7 +73,7 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
             </span>
           )}
           {discount > 0 && (
-            <span className="rounded-md bg-[#EFE9DD] px-2 py-0.5 text-xs font-semibold text-[#39332D]">
+            <span className="rounded-md bg-[#EBE1D0] px-2 py-0.5 text-xs font-semibold text-[#40362E]">
               {discount}% OFF
             </span>
           )}
@@ -100,13 +99,13 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
                 onClick={() => setSelectedColor(color)}
                 className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? 'border-[#39332D] bg-[#39332D] text-[#FCFAF6]'
-                    : 'border-[#E5DED2] bg-[#F7F3EB] text-[#292722] hover:border-[#777168]'
+                    ? 'border-[#40362E] bg-[#40362E] text-[#FAF7F1]'
+                    : 'border-[#E4DACA] bg-[#FAF7F1] text-[#292722] hover:border-[#777168]'
                 }`}
               >
                 <span
                   className="h-3 w-3 rounded-full border border-black/15"
-                  style={{ backgroundColor: COLOR_SWATCH_MAP[color] || '#39332D' }}
+                  style={{ backgroundColor: COLOR_SWATCH_MAP[color] || '#40362E' }}
                 />
                 <span>{color}</span>
                 {active && <Check className="h-3 w-3" />}
@@ -132,8 +131,8 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
                 onClick={() => setSelectedSize(size)}
                 className={`rounded-lg border py-2 text-xs font-semibold transition ${
                   active
-                    ? 'border-[#39332D] bg-[#39332D] text-[#FCFAF6]'
-                    : 'border-[#E5DED2] bg-[#F7F3EB] text-[#292722] hover:border-[#777168]'
+                    ? 'border-[#40362E] bg-[#40362E] text-[#FAF7F1]'
+                    : 'border-[#E4DACA] bg-[#FAF7F1] text-[#292722] hover:border-[#777168]'
                 }`}
               >
                 {size}
@@ -144,12 +143,12 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
       </div>
 
       {/* Quantity */}
-      <label className="flex items-center justify-between rounded-lg border border-[#E5DED2] bg-[#F7F3EB] px-3.5 py-2 text-sm text-[#292722]">
+      <label className="flex items-center justify-between rounded-lg border border-[#E4DACA] bg-[#FAF7F1] px-3.5 py-2 text-sm text-[#292722]">
         <span className="text-xs font-bold uppercase tracking-wider text-[#777168]">Quantity</span>
         <select
           value={Math.min(quantity, maxQuantity)}
           onChange={(event) => setQuantity(Number(event.target.value))}
-          className="rounded-md border border-[#E5DED2] bg-[#FCFAF6] px-3 py-1 text-sm font-semibold text-[#292722] focus:border-[#39332D] focus:outline-none"
+          className="rounded-md border border-[#E4DACA] bg-[#F8F4EC] px-3 py-1 text-sm font-semibold text-[#292722] focus:border-[#40362E] focus:outline-none"
         >
           {Array.from({ length: maxQuantity }, (_, index) => index + 1).map((value) => (
             <option key={value} value={value}>
@@ -195,7 +194,7 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
       </div>
 
       {/* Store & Delivery Info */}
-      <div className="space-y-2 border-t border-[#E5DED2] pt-4 text-xs text-[#777168]">
+      <div className="space-y-2 border-t border-[#E4DACA] pt-4 text-xs text-[#777168]">
         <p className="flex items-start gap-2">
           <Truck className="mt-0.5 h-4 w-4 flex-none text-[#777168]" />
           <span>
@@ -204,14 +203,9 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
         </p>
         <div className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 h-4 w-4 flex-none text-[#777168]" />
-          <div>
-            <p className="font-medium text-[#292722]">
-              Sold by {settings.shopName} • Okhla, New Delhi
-            </p>
-            <div className="mt-1">
-              <Rating value={product.rating} />
-            </div>
-          </div>
+          <p className="font-medium text-[#292722]">
+            Sold by {settings.shopName} • Okhla, New Delhi
+          </p>
         </div>
       </div>
     </div>

@@ -40,7 +40,7 @@ export default function FrequentlyBought({ product }: FrequentlyBoughtProps) {
   };
 
   return (
-    <section aria-labelledby="frequently-bought" className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
+    <section aria-labelledby="frequently-bought" className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card">
       <h2 id="frequently-bought" className="section-title">Style &amp; Pair Together</h2>
       <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center">
         <ul className="flex flex-1 flex-wrap items-center gap-3">
@@ -50,7 +50,7 @@ export default function FrequentlyBought({ product }: FrequentlyBoughtProps) {
               <div className="w-28">
                 <Link
                   to={`/products/${item.id}`}
-                  className="block overflow-hidden rounded-xl bg-[#EFE9DD] ring-1 ring-[#E5DED2] hover:ring-brass-500"
+                  className="block overflow-hidden rounded-xl border border-[#E4DACA] bg-[#FAF7F1] hover:border-[#40362E]"
                 >
                   <ProductImage src={item.images[0]} alt={item.name} className="h-28 w-28" />
                 </Link>

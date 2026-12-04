@@ -1,7 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
 import ProductImage from '@/components/common/ProductImage';
-import Rating from '@/components/common/Rating';
 import WishlistButton from '@/components/product/WishlistButton';
 import { COLOR_SWATCH_MAP } from '@/data/categories';
 import { useAddToCart } from '@/hooks/useAddToCart';
@@ -17,12 +16,12 @@ export default function ProductCard({ product }: ProductCardProps) {
   const discount = getDiscountPercent(product);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E5DED2] bg-[#FCFAF6] transition duration-200 hover:-translate-y-0.5 hover:shadow-card">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E4DACA] bg-[#FAF7F1] transition duration-200 hover:-translate-y-0.5 hover:shadow-card">
       <div className="relative">
         <Link
           to={`/products/${product.id}`}
           draggable={false}
-          className="relative block aspect-[3/4] overflow-hidden bg-[#F7F3EB] p-2"
+          className="relative block aspect-[3/4] overflow-hidden bg-[#F3EBDD] p-2.5"
         >
           <ProductImage
             src={product.images[0]}
@@ -37,7 +36,7 @@ export default function ProductCard({ product }: ProductCardProps) {
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 border-t border-[#E5DED2]/70 p-3.5">
+      <div className="flex flex-1 flex-col gap-2 border-t border-[#E4DACA]/80 p-3.5">
         <div className="flex items-center justify-between gap-2">
           <p className="text-[11px] font-semibold uppercase tracking-wider text-[#777168]">
             {product.fit}
@@ -47,8 +46,8 @@ export default function ProductCard({ product }: ProductCardProps) {
               <span
                 key={color}
                 title={color}
-                className="h-2.5 w-2.5 rounded-full border border-[#E5DED2]"
-                style={{ backgroundColor: COLOR_SWATCH_MAP[color] || '#39332D' }}
+                className="h-2.5 w-2.5 rounded-full border border-[#E4DACA]"
+                style={{ backgroundColor: COLOR_SWATCH_MAP[color] || '#40362E' }}
               />
             ))}
           </div>
@@ -60,8 +59,6 @@ export default function ProductCard({ product }: ProductCardProps) {
         >
           {product.name}
         </Link>
-
-        <Rating value={product.rating} count={product.reviewCount} />
 
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-0.5">
           <span className="text-base font-bold text-[#292722]">{formatINR(product.price)}</span>
@@ -99,13 +96,13 @@ export default function ProductCard({ product }: ProductCardProps) {
 
 export function ProductCardSkeleton() {
   return (
-    <div className="flex h-full animate-pulse flex-col overflow-hidden rounded-xl border border-[#E5DED2] bg-[#FCFAF6]">
-      <div className="aspect-[3/4] bg-[#EFE9DD]" />
+    <div className="flex h-full animate-pulse flex-col overflow-hidden rounded-xl border border-[#E4DACA] bg-[#FAF7F1]">
+      <div className="aspect-[3/4] bg-[#EBE1D0]" />
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="h-3 w-1/3 rounded bg-[#EFE9DD]" />
-        <div className="h-4 w-5/6 rounded bg-[#EFE9DD]" />
-        <div className="h-4 w-1/2 rounded bg-[#EFE9DD]" />
-        <div className="mt-auto h-9 w-full rounded-lg bg-[#EFE9DD]" />
+        <div className="h-3 w-1/3 rounded bg-[#EBE1D0]" />
+        <div className="h-4 w-5/6 rounded bg-[#EBE1D0]" />
+        <div className="h-4 w-1/2 rounded bg-[#EBE1D0]" />
+        <div className="mt-auto h-9 w-full rounded-lg bg-[#EBE1D0]" />
       </div>
     </div>
   );

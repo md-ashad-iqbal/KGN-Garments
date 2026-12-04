@@ -197,34 +197,6 @@ export async function getProductsByIds(ids: string[]): Promise<Product[]> {
   return results.filter((p): p is Product => Boolean(p));
 }
 
-const SAMPLE_REVIEWS: Omit<ProductReview, 'id' | 'rating'>[] = [
-  {
-    author: 'Faisal A.',
-    title: 'Great denim weight and clean stitching',
-    body: 'The fit feels tailored right out of the bag and the fabric holds its shape well after washing.',
-    daysAgo: 5,
-  },
-  {
-    author: 'Imran R.',
-    title: 'Comfortable all-day wear',
-    body: 'Really happy with the wash tone and waist comfort. Quick response from KGN GARMENTS on WhatsApp too.',
-    daysAgo: 14,
-  },
-  {
-    author: 'Salman M.',
-    title: 'Worth every rupee',
-    body: 'Picked up a pair from the Batla House Chowk store—solid copper rivets and true-to-size waist fit.',
-    daysAgo: 29,
-  },
-];
-
-export function getSampleReviews(product: Product): Promise<ProductReview[]> {
-  const offsets = [0.5, 0, -0.5];
-  return Promise.resolve(
-    SAMPLE_REVIEWS.map((review, index) => ({
-      ...review,
-      id: `${product.id}-review-${index}`,
-      rating: Math.min(5, Math.max(1, Math.round((product.rating || 4.5) + offsets[index]))),
-    })),
-  );
+export function getProductReviews(): Promise<ProductReview[]> {
+  return Promise.resolve([]);
 }

@@ -1,180 +1,65 @@
-import { useState } from 'react';
-import { Star, MessageSquarePlus } from 'lucide-react';
-import Rating from '@/components/common/Rating';
+import { MessageSquare } from 'lucide-react';
 import { useAsync } from '@/hooks/useAsync';
-import { getSampleReviews, ProductReview } from '@/services/productService';
+import { getProductReviews } from '@/services/productService';
 import type { Product } from '@/types';
-import toast from 'react-hot-toast';
 
 interface ProductReviewsProps {
   product: Product;
 }
 
 export default function ProductReviews({ product }: ProductReviewsProps) {
-  const { data: initialReviews, error, loading } = useAsync(() => getSampleReviews(product), [product.id]);
-  const [userReviews, setUserReviews] = useState<ProductReview[]>([]);
-  const [formOpen, setFormOpen] = useState(false);
-  const [rating, setRating] = useState(5);
-  const [title, setTitle] = useState('');
-  const [body, setBody] = useState('');
-  const [author, setAuthor] = useState('');
+  const { data, error, loading } = useAsync(
+    () => getProductReviews(),
+    [product.id],
+  );
 
-  const allReviews = [...userReviews, ...(initialReviews || [])];
-
-  const handleAddReview = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!title.trim() || !body.trim()) {
-      toast.error('Please enter a review title and comment.');
-      return;
-    }
-
-    const newRev: ProductReview = {
-      id: `rev-${Date.now()}`,
-      author: author.trim() || 'Verified Customer',
-      rating,
-      title: title.trim(),
-      body: body.trim(),
-      daysAgo: 0,
-    };
-
-    setUserReviews((prev) => [newRev, ...prev]);
-    setTitle('');
-    setBody('');
-    setAuthor('');
-    setFormOpen(false);
-    toast.success('Your review has been submitted!');
-  };
+  const reviews = data ?? [];
+  const reviewCount = reviews.length;
 
   return (
-    <section aria-labelledby="customer-reviews" className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
-      <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+    <section
+      id="customer-reviews"
+      aria-labelledby="customer-reviews-heading"
+      className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card"
+    >
+      <div className="flex flex-col gap-4 border-b border-[#E4DACA] pb-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 id="customer-reviews" className="section-title">Customer reviews</h2>
-          <div className="mt-2 flex items-center gap-3">
-            <span className="text-3xl font-bold text-[#292722]">{product.rating.toFixed(1)}</span>
-            <div>
-              <Rating value={product.rating} />
-              <p className="mt-1 text-sm text-[#777168]">
-                {(product.reviewCount + userReviews.length).toLocaleString('en-IN')} global ratings
-              </p>
-            </div>
-          </div>
+          <h2 id="customer-reviews-heading" className="section-title">
+            Customer Reviews
+          </h2>
+          <p className="mt-1 text-sm text-[#777168]">
+            {reviewCount === 0
+              ? 'No reviews yet (0 reviews)'
+              : `${reviewCount} ${reviewCount === 1 ? 'review' : 'reviews'}`}
+          </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row sm:items-center gap-3">
-          <button
-            type="button"
-            onClick={() => setFormOpen((prev) => !prev)}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-[#E5DED2] bg-[#FCFAF6] px-4 py-2 text-xs font-bold text-[#292722] transition hover:bg-[#F7F3EB] shadow-xs"
-          >
-            <MessageSquarePlus className="h-4 w-4 text-amber-600" />
-            {formOpen ? 'Close Review Form' : 'Write a customer review'}
-          </button>
-        </div>
+        <button
+          type="button"
+          disabled
+          title="Verified customer review submission will be enabled after order review storage is added."
+          className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-lg border border-[#E4DACA] bg-[#FAF7F1] px-4 py-2 text-xs font-semibold text-[#777168] opacity-75"
+        >
+          <MessageSquare className="h-4 w-4" />
+          Write a Review (Coming Soon)
+        </button>
       </div>
 
-      {formOpen && (
-        <form onSubmit={handleAddReview} className="mt-6 rounded-xl bg-[#F7F3EB] p-5 ring-1 ring-[#E5DED2] space-y-4">
-          <h3 className="text-sm font-bold text-[#292722]">Write your review</h3>
-          
-          <div>
-            <label className="block text-xs font-semibold text-[#292722]">Rating</label>
-            <div className="mt-1 flex items-center gap-1">
-              {[1, 2, 3, 4, 5].map((star) => (
-                <button
-                  key={star}
-                  type="button"
-                  onClick={() => setRating(star)}
-                  aria-label={`Rate ${star} stars`}
-                  className="p-1 focus:outline-hidden"
-                >
-                  <Star
-                    className={`h-6 w-6 transition ${
-                      star <= rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300 hover:text-amber-300'
-                    }`}
-                  />
-                </button>
-              ))}
-              <span className="ml-2 text-xs font-bold text-[#292722]">{rating} out of 5 stars</span>
-            </div>
-          </div>
+      <div className="pt-5">
+        {loading && <p className="text-sm text-[#777168]">Checking customer reviews...</p>}
+        {error && <p className="text-sm text-rose-700">Reviews could not be loaded right now.</p>}
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            <div>
-              <label className="block text-xs font-semibold text-[#292722]">Your name (optional)</label>
-              <input
-                type="text"
-                value={author}
-                onChange={(e) => setAuthor(e.target.value)}
-                placeholder="e.g. Rahul S."
-                className="mt-1 w-full rounded-md border border-[#E5DED2] bg-[#FCFAF6] px-3 py-1.5 text-xs text-[#292722] focus:border-amber-500 focus:outline-hidden"
-              />
-            </div>
-            <div>
-              <label className="block text-xs font-semibold text-[#292722]">Review headline</label>
-              <input
-                type="text"
-                required
-                value={title}
-                onChange={(e) => setTitle(e.target.value)}
-                placeholder="What's most important to know?"
-                className="mt-1 w-full rounded-md border border-[#E5DED2] bg-[#FCFAF6] px-3 py-1.5 text-xs text-[#292722] focus:border-amber-500 focus:outline-hidden"
-              />
-            </div>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-[#292722]">Detailed written review</label>
-            <textarea
-              required
-              rows={3}
-              value={body}
-              onChange={(e) => setBody(e.target.value)}
-              placeholder="What did you like or dislike? What did you use this product for?"
-              className="mt-1 w-full rounded-md border border-[#E5DED2] bg-[#FCFAF6] px-3 py-1.5 text-xs text-[#292722] focus:border-amber-500 focus:outline-hidden"
-            />
-          </div>
-
-          <div className="flex justify-end gap-2">
-            <button
-              type="button"
-              onClick={() => setFormOpen(false)}
-              className="rounded-lg border border-[#E5DED2] bg-[#FCFAF6] px-4 py-1.5 text-xs font-medium text-[#292722] hover:bg-[#EFE9DD]"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="rounded-lg bg-amber-400 px-5 py-1.5 text-xs font-bold text-slate-950 hover:bg-amber-500"
-            >
-              Submit Review
-            </button>
-          </div>
-        </form>
-      )}
-
-      <div className="mt-6 divide-y divide-[#E5DED2]">
-        {loading && <p className="py-4 text-sm text-[#777168]">Loading reviews...</p>}
-        {error && <p className="py-4 text-sm text-rose-700">Reviews could not be loaded.</p>}
-        {allReviews.map((review) => (
-          <article key={review.id} className="py-5">
-            <div className="flex items-center gap-2">
-              <div className="flex" aria-label={`${review.rating} out of 5 stars`}>
-                {Array.from({ length: 5 }, (_, index) => (
-                  <Star
-                    key={index}
-                    className={`h-4 w-4 ${index < review.rating ? 'fill-amber-400 text-amber-400' : 'text-slate-300'}`}
-                  />
-                ))}
-              </div>
-              <h3 className="text-sm font-semibold text-[#292722]">{review.title}</h3>
-            </div>
-            <p className="mt-2 text-sm leading-relaxed text-[#292722]">{review.body}</p>
-            <p className="mt-2 text-xs text-[#777168]">
-              {review.author} | {review.daysAgo === 0 ? 'Today' : `${review.daysAgo} days ago`}
+        {!loading && !error && reviewCount === 0 && (
+          <div className="rounded-xl border border-[#E4DACA] bg-[#FAF7F1] p-6 text-center">
+            <p className="font-serif text-lg font-semibold text-[#292722]">No reviews yet</p>
+            <p className="mt-1.5 text-sm text-[#777168]">
+              No reviews yet. Be the first to share your experience.
             </p>
-          </article>
-        ))}
+            <p className="mt-3 text-xs text-[#777168]">
+              Verified customer review submissions will open once our backend review storage is connected.
+            </p>
+          </div>
+        )}
       </div>
     </section>
   );

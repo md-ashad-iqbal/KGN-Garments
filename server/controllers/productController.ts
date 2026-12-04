@@ -24,7 +24,7 @@ function normalizeProductDoc(doc: Record<string, unknown>): ProductData {
     subcategory: String(doc.subcategory || ''),
     price: Number(doc.price || 0),
     originalPrice: Number(doc.originalPrice || doc.price || 0),
-    rating: Number(doc.rating ?? 4.5),
+    rating: Number(doc.rating ?? 0),
     reviewCount: Number(doc.reviewCount ?? 0),
     stock: Number(doc.stock ?? 0),
     images: Array.isArray(doc.images) ? (doc.images as string[]) : [],

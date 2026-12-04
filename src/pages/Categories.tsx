@@ -17,7 +17,7 @@ export default function Categories() {
         <span className="font-semibold text-[#292722]">Categories</span>
       </nav>
 
-      <header className="rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] p-6 sm:p-8">
+      <header className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card sm:p-8">
         <p className="text-[11px] font-bold uppercase tracking-[0.2em] text-[#777168]">
           KGN GARMENTS • MEN&apos;S DENIM
         </p>
@@ -34,9 +34,9 @@ export default function Categories() {
           <Link
             key={category.key}
             to={`/category/${category.key}`}
-            className="group flex flex-col overflow-hidden rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-lift"
+            className="group flex flex-col overflow-hidden rounded-2xl border border-[#E4DACA] bg-[#FAF7F1] shadow-card transition duration-300 hover:-translate-y-0.5 hover:shadow-lift"
           >
-            <div className="aspect-[3/4] w-full overflow-hidden bg-[#F7F3EB] p-3">
+            <div className="aspect-[3/4] w-full overflow-hidden bg-[#F3EBDD] p-3">
               <ProductImage
                 src={category.cardImage}
                 alt={category.label}
@@ -46,14 +46,14 @@ export default function Categories() {
               />
             </div>
 
-            <div className="flex flex-1 flex-col justify-between border-t border-[#E5DED2] p-5">
+            <div className="flex flex-1 flex-col justify-between border-t border-[#E4DACA] p-5">
               <div>
                 <h2 className="font-serif text-xl font-bold text-[#292722]">{category.label}</h2>
                 <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#777168]">
                   {category.description}
                 </p>
               </div>
-              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#39332D] group-hover:underline">
+              <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#40362E] group-hover:underline">
                 View Collection <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" />
               </span>
             </div>

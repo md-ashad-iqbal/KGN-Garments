@@ -31,8 +31,8 @@ export default function Pagination({ page, pageCount, onChange }: PaginationProp
           aria-current={pageNumber === page ? 'page' : undefined}
           className={`h-10 min-w-[2.5rem] rounded-full px-3 text-sm font-semibold transition ${
             pageNumber === page
-              ? 'bg-navy-900 text-white'
-              : 'text-[#292722] hover:bg-[#E5DED2]'
+              ? 'bg-[#40362E] text-[#FAF7F1]'
+              : 'text-[#292722] hover:bg-[#E4DACA]'
           }`}
         >
           {pageNumber}

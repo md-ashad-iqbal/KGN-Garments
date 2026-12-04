@@ -6,7 +6,6 @@ import ProductCarousel from '@/components/product/ProductCarousel';
 import ProductGallery from '@/components/product/ProductGallery';
 import FrequentlyBought from '@/components/product/FrequentlyBought';
 import ProductReviews from '@/components/product/ProductReviews';
-import Rating from '@/components/common/Rating';
 import { CATEGORY_LABELS } from '@/data/categories';
 import { useAsync } from '@/hooks/useAsync';
 import { useRecentlyViewed } from '@/hooks/useRecentlyViewed';
@@ -30,16 +29,16 @@ export default function ProductDetails() {
 
   if (product.loading) {
     return (
-      <div className="grid gap-8 lg:grid-cols-[1fr_390px]" aria-busy="true">
-        <div className="aspect-[4/5] animate-pulse rounded-2xl bg-[#E5DED2]" />
-        <div className="h-[520px] animate-pulse rounded-2xl bg-[#E5DED2]" />
+      <div className="grid gap-8 lg:grid-cols-[1fr_390px]">
+        <div className="aspect-[4/5] animate-pulse rounded-2xl bg-[#E4DACA]" />
+        <div className="h-[520px] animate-pulse rounded-2xl bg-[#E4DACA]" />
       </div>
     );
   }
 
   if (product.error || !current) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl bg-[#FCFAF6] p-10 text-center shadow-card ring-1 ring-[#E5DED2]">
+      <div className="mx-auto max-w-lg rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-10 text-center shadow-card">
         <PackageSearch className="mx-auto h-10 w-10 text-[#777168]" />
         <h1 className="mt-4 font-serif text-xl font-bold text-navy-900">We could not find those jeans</h1>
         <p className="mt-2 text-sm text-[#777168]">
@@ -69,31 +68,31 @@ export default function ProductDetails() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_390px]">
         <div className="space-y-8">
-          <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2] sm:p-6">
+          <div className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-5 shadow-card sm:p-6">
             <ProductGallery images={current.images} name={current.name} />
           </div>
 
-          <section className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
+          <section className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card">
             <h2 className="section-title text-xl">Denim Details &amp; Fabric</h2>
             <p className="mt-4 text-sm leading-relaxed text-[#292722]">{current.description}</p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-[#F7F3EB] p-3.5 ring-1 ring-[#E5DED2]">
+              <div className="rounded-xl border border-[#E4DACA] bg-[#FAF7F1] p-3.5">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#777168]">Fabric</p>
-                <p className="mt-1 text-sm font-semibold text-navy-900">{current.fabric}</p>
+                <p className="mt-1 text-sm font-semibold text-[#292722]">{current.fabric}</p>
               </div>
-              <div className="rounded-xl bg-[#F7F3EB] p-3.5 ring-1 ring-[#E5DED2]">
+              <div className="rounded-xl border border-[#E4DACA] bg-[#FAF7F1] p-3.5">
                 <p className="text-[11px] font-bold uppercase tracking-wider text-[#777168]">Silhouette / Fit</p>
-                <p className="mt-1 text-sm font-semibold text-navy-900">{current.fit}</p>
+                <p className="mt-1 text-sm font-semibold text-[#292722]">{current.fit}</p>
               </div>
             </div>
 
             {specEntries.length > 0 && (
-              <dl className="mt-6 divide-y divide-[#E5DED2] overflow-hidden rounded-xl ring-1 ring-[#E5DED2]">
+              <dl className="mt-6 divide-y divide-[#E4DACA] overflow-hidden rounded-xl border border-[#E4DACA]">
                 {specEntries.map(([label, value]) => (
-                  <div key={label} className="grid grid-cols-2 gap-4 bg-[#FCFAF6] px-4 py-3 text-sm even:bg-[#F7F3EB]">
+                  <div key={label} className="grid grid-cols-2 gap-4 bg-[#FAF7F1] px-4 py-3 text-sm even:bg-[#F3EBDD]">
                     <dt className="font-medium text-[#777168]">{label}</dt>
-                    <dd className="text-navy-900 font-medium">{value}</dd>
+                    <dd className="font-medium text-[#292722]">{value}</dd>
                   </div>
                 ))}
               </dl>
@@ -103,19 +102,24 @@ export default function ProductDetails() {
           <ProductReviews product={current} />
         </div>
 
-        <div className="space-y-5 lg:sticky lg:top-36 lg:self-start">
+        <div className="space-y-5 lg:sticky lg:top-24 lg:self-start">
           <div>
             <div className="flex items-center gap-2">
-              <span className="rounded-full bg-brass-100 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brass-600">
+              <span className="rounded-full bg-[#EBE1D0] px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-[#40362E]">
                 {categoryLabel}
               </span>
               <span className="text-xs font-semibold text-[#777168]">{current.brand}</span>
             </div>
-            <h1 className="mt-2 font-serif text-2xl font-bold leading-tight text-navy-900 md:text-3xl">
+            <h1 className="mt-2 font-serif text-2xl font-bold leading-tight text-[#292722] md:text-3xl">
               {current.name}
             </h1>
-            <div className="mt-3">
-              <Rating value={current.rating} count={current.reviewCount} />
+            <div className="mt-2">
+              <a
+                href="#customer-reviews"
+                className="text-xs font-medium text-[#777168] hover:text-[#292722] hover:underline"
+              >
+                No reviews yet • 0 reviews
+              </a>
             </div>
           </div>
           <ProductBuyBox product={current} />

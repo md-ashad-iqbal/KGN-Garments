@@ -53,31 +53,31 @@ export default function Support() {
         <h1 className="mt-2 font-serif text-3xl font-bold md:text-4xl">
           Contact Us &amp; Visit Our Okhla Showroom
         </h1>
-        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-slate-300">
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-[#E4DACA]">
           Have a question about waist sizing, fabric stretch, wholesale orders, or wash care? Send us an enquiry below or connect instantly on WhatsApp.
         </p>
       </header>
 
       {/* Contact Cards */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
+        <div className="rounded-2xl border border-[#E4DACA] bg-[#FAF7F1] p-5 shadow-card">
           <Phone className="h-5 w-5 text-brass-600" />
-          <h2 className="mt-3 text-sm font-bold text-navy-900">WhatsApp &amp; Phone</h2>
+          <h2 className="mt-3 text-sm font-bold text-[#292722]">WhatsApp &amp; Phone</h2>
           <p className="mt-1 text-sm font-semibold text-[#292722]">{settings.whatsappDisplay}</p>
         </div>
-        <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
+        <div className="rounded-2xl border border-[#E4DACA] bg-[#FAF7F1] p-5 shadow-card">
           <Mail className="h-5 w-5 text-brass-600" />
-          <h2 className="mt-3 text-sm font-bold text-navy-900">Store Email</h2>
+          <h2 className="mt-3 text-sm font-bold text-[#292722]">Store Email</h2>
           <p className="mt-1 text-sm text-[#292722]">{settings.email}</p>
         </div>
-        <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
+        <div className="rounded-2xl border border-[#E4DACA] bg-[#FAF7F1] p-5 shadow-card">
           <Clock className="h-5 w-5 text-brass-600" />
-          <h2 className="mt-3 text-sm font-bold text-navy-900">Store Hours</h2>
+          <h2 className="mt-3 text-sm font-bold text-[#292722]">Store Hours</h2>
           <p className="mt-1 text-sm text-[#292722]">{settings.hours}</p>
         </div>
-        <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
+        <div className="rounded-2xl border border-[#E4DACA] bg-[#FAF7F1] p-5 shadow-card">
           <MapPin className="h-5 w-5 text-brass-600" />
-          <h2 className="mt-3 text-sm font-bold text-navy-900">Address</h2>
+          <h2 className="mt-3 text-sm font-bold text-[#292722]">Address</h2>
           <p className="mt-1 text-xs leading-relaxed text-[#292722]">{settings.address}</p>
         </div>
       </section>
@@ -85,7 +85,7 @@ export default function Support() {
       {/* Enquiry Form + Google Maps */}
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Enquiry Form */}
-        <section className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2] sm:p-8">
+        <section className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card sm:p-8">
           <h2 className="font-serif text-2xl font-bold text-navy-900">Send an Enquiry</h2>
           <p className="mt-1 text-xs text-[#777168]">
             Enquiries are logged directly in our store dashboard for prompt follow-up.
@@ -166,7 +166,7 @@ export default function Support() {
                       'Hello KGN GARMENTS, I would like to enquire about your jeans collection.',
                   })
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#39332D] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#292722]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#40362E] px-5 py-2.5 text-sm font-bold text-[#FAF7F1] hover:bg-[#292722]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Chat on WhatsApp
@@ -178,7 +178,7 @@ export default function Support() {
         {/* Google Map */}
         <section
           id="store-map"
-          className="scroll-mt-32 flex flex-col overflow-hidden rounded-2xl bg-[#FCFAF6] shadow-card ring-1 ring-[#E5DED2]"
+          className="scroll-mt-32 flex flex-col overflow-hidden rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] shadow-card"
         >
           <div className="p-6 pb-4">
             <h2 className="font-serif text-2xl font-bold text-navy-900">Find Us in Batla House</h2>
@@ -216,7 +216,7 @@ export default function Support() {
       </div>
 
       {/* Store Policies */}
-      <section id="shipping" className="scroll-mt-32 rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
+      <section id="shipping" className="scroll-mt-32 rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card">
         <h2 className="font-serif text-xl font-bold text-navy-900">Delivery &amp; Size Exchange Policy</h2>
         <div className="mt-3 space-y-2 text-sm text-[#777168]">
           <p>

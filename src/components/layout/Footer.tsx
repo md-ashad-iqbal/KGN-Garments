@@ -13,11 +13,11 @@ export default function Footer() {
   };
 
   return (
-    <footer className="mt-16 border-t border-[#E5DED2] bg-[#292722] text-[#E5DED2]">
+    <footer className="mt-16 border-t border-[#E4DACA] bg-[#292722] text-[#E4DACA]">
       <button
         type="button"
         onClick={scrollToTop}
-        className="flex w-full items-center justify-center gap-2 border-b border-[#39332D] bg-[#39332D] py-3 text-xs font-semibold uppercase tracking-wider text-[#FCFAF6] transition hover:bg-[#292722]"
+        className="flex w-full items-center justify-center gap-2 border-b border-[#40362E] bg-[#40362E] py-3 text-xs font-semibold uppercase tracking-wider text-[#FAF7F1] transition hover:bg-[#292722]"
       >
         <ArrowUp className="h-3.5 w-3.5 text-[#C5B39B]" />
         Back to top
@@ -40,7 +40,7 @@ export default function Footer() {
                   message: 'Hello KGN GARMENTS, I would like to connect with your store team.',
                 })
               }
-              className="inline-flex items-center gap-2 rounded-lg border border-[#777168] bg-[#39332D] px-4 py-2 text-xs font-semibold text-[#FCFAF6] transition hover:border-[#C5B39B]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#777168] bg-[#40362E] px-4 py-2 text-xs font-semibold text-[#FAF7F1] transition hover:border-[#C5B39B]"
             >
               WhatsApp {settings.whatsappDisplay}
             </button>
@@ -123,7 +123,7 @@ export default function Footer() {
                 href={getGoogleMapsDirectionsUrl(settings.mapsAddress)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#FCFAF6] px-3.5 py-1.5 text-xs font-semibold text-[#292722] transition hover:bg-[#EFE9DD]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#FAF7F1] px-3.5 py-1.5 text-xs font-semibold text-[#292722] transition hover:bg-[#EBE1D0]"
               >
                 <Navigation className="h-3.5 w-3.5" />
                 Get Directions
@@ -141,7 +141,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#39332D] pt-6 text-xs text-[#C5B39B] sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#40362E] pt-6 text-xs text-[#C5B39B] sm:flex-row">
           <p>© {new Date().getFullYear()} {settings.shopName}. All rights reserved.</p>
           <p>Muradi Road, Batla House Chowk, Okhla, New Delhi 110025 • Exclusive Men&apos;s Jeans Store</p>
         </div>

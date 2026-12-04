@@ -63,7 +63,7 @@ export default function Header() {
   const isHome = pathname === '/';
 
   return (
-    <header className="sticky top-0 z-40 border-b border-[#E5DED2] bg-[#FCFAF6]/95 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-[#E4DACA] bg-[#F8F4EC]/95 backdrop-blur">
       <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-1.5 gap-y-2 px-3 py-2.5 sm:gap-x-3 md:flex-nowrap md:px-6 md:py-3">
         {/* Brand Logo (Left) */}
         <Link to="/" className="shrink-0 focus:outline-none">
@@ -76,8 +76,8 @@ export default function Header() {
           aria-current={isHome ? 'page' : undefined}
           className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-semibold tracking-wide transition sm:gap-1.5 sm:px-3 sm:text-xs ${
             isHome
-              ? 'border-[#39332D] bg-[#39332D] text-[#FCFAF6]'
-              : 'border-[#E5DED2] bg-[#F7F3EB] text-[#292722] hover:border-[#777168]'
+              ? 'border-[#40362E] bg-[#40362E] text-[#FAF7F1]'
+              : 'border-[#E4DACA] bg-[#F3EBDD] text-[#292722] hover:border-[#777168]'
           }`}
         >
           <HomeIcon className="h-3.5 w-3.5" />
@@ -94,11 +94,11 @@ export default function Header() {
           <Link
             to="/cart"
             aria-label={`Shopping bag, ${itemCount} items`}
-            className="relative inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#39332D] px-2 text-xs font-semibold text-[#FCFAF6] transition hover:bg-[#292722] sm:h-9 sm:px-3"
+            className="relative inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#40362E] px-2 text-xs font-semibold text-[#FAF7F1] transition hover:bg-[#292722] sm:h-9 sm:px-3"
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">Bag</span>
-            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F7F3EB] px-1 text-[10px] font-bold text-[#292722]">
+            <span className="flex h-4 min-w-4 items-center justify-center rounded-full bg-[#F3EBDD] px-1 text-[10px] font-bold text-[#292722]">
               {itemCount}
             </span>
           </Link>
@@ -111,7 +111,7 @@ export default function Header() {
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
               aria-haspopup="menu"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DED2] bg-[#F7F3EB] text-[#292722] transition hover:border-[#777168] sm:h-9 sm:w-9"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E4DACA] bg-[#F3EBDD] text-[#292722] transition hover:border-[#777168] sm:h-9 sm:w-9"
             >
               <MoreVertical className="h-4 w-4" />
             </button>
@@ -120,15 +120,15 @@ export default function Header() {
               <div
                 role="menu"
                 aria-label="Store navigation menu"
-                className="absolute right-0 top-full z-50 mt-2 max-h-[82vh] w-64 overflow-y-auto rounded-xl border border-[#E5DED2] bg-[#FCFAF6] p-3 text-[#292722] shadow-lift sm:w-72"
+                className="absolute right-0 top-full z-50 mt-2 max-h-[82vh] w-64 overflow-y-auto rounded-xl border border-[#E4DACA] bg-[#FAF7F1] p-3 text-[#292722] shadow-lift sm:w-72"
               >
                 {/* Primary Store Links */}
-                <div className="space-y-0.5 border-b border-[#E5DED2] pb-2.5">
+                <div className="space-y-0.5 border-b border-[#E4DACA] pb-2.5">
                   <Link
                     to="/"
                     onClick={closeMenu}
                     role="menuitem"
-                    className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[#292722] hover:bg-[#F7F3EB]"
+                    className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[#292722] hover:bg-[#F3EBDD]"
                   >
                     <HomeIcon className="h-4 w-4 text-[#777168]" />
                     Home
@@ -137,7 +137,7 @@ export default function Header() {
                     to="/categories"
                     onClick={closeMenu}
                     role="menuitem"
-                    className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[#292722] hover:bg-[#F7F3EB]"
+                    className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-semibold text-[#292722] hover:bg-[#F3EBDD]"
                   >
                     <Grid className="h-4 w-4 text-[#777168]" />
                     All Categories
@@ -146,14 +146,14 @@ export default function Header() {
                     to="/products"
                     onClick={closeMenu}
                     role="menuitem"
-                    className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[#292722] hover:bg-[#F7F3EB]"
+                    className="flex items-center gap-2.5 rounded-lg px-2.5 py-2 text-sm font-medium text-[#292722] hover:bg-[#F3EBDD]"
                   >
                     All Men&apos;s Jeans
                   </Link>
                 </div>
 
                 {/* 5 Denim Categories */}
-                <div className="border-b border-[#E5DED2] py-2.5">
+                <div className="border-b border-[#E4DACA] py-2.5">
                   <p className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#777168]">
                     Jeans Fits
                   </p>
@@ -164,7 +164,7 @@ export default function Header() {
                         to={`/category/${category.key}`}
                         onClick={closeMenu}
                         role="menuitem"
-                        className="block rounded-lg px-2.5 py-1.5 text-sm text-[#292722] hover:bg-[#F7F3EB]"
+                        className="block rounded-lg px-2.5 py-1.5 text-sm text-[#292722] hover:bg-[#F3EBDD]"
                       >
                         {category.label}
                       </Link>
@@ -173,7 +173,7 @@ export default function Header() {
                 </div>
 
                 {/* Collections */}
-                <div className="border-b border-[#E5DED2] py-2.5">
+                <div className="border-b border-[#E4DACA] py-2.5">
                   <p className="px-2.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-[#777168]">
                     Collections
                   </p>
@@ -182,7 +182,7 @@ export default function Header() {
                       to="/products?new=1"
                       onClick={closeMenu}
                       role="menuitem"
-                      className="block rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F7F3EB]"
+                      className="block rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F3EBDD]"
                     >
                       New Arrivals
                     </Link>
@@ -190,7 +190,7 @@ export default function Header() {
                       to="/products?bestseller=1"
                       onClick={closeMenu}
                       role="menuitem"
-                      className="block rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F7F3EB]"
+                      className="block rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F3EBDD]"
                     >
                       Best Sellers
                     </Link>
@@ -198,7 +198,7 @@ export default function Header() {
                       to="/products?trending=1"
                       onClick={closeMenu}
                       role="menuitem"
-                      className="block rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F7F3EB]"
+                      className="block rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F3EBDD]"
                     >
                       Popular Styles
                     </Link>
@@ -211,7 +211,7 @@ export default function Header() {
                     to="/wishlist"
                     onClick={closeMenu}
                     role="menuitem"
-                    className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F7F3EB]"
+                    className="flex items-center justify-between rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F3EBDD]"
                   >
                     <span className="flex items-center gap-2">
                       <Heart className="h-4 w-4 text-[#777168]" />
@@ -223,7 +223,7 @@ export default function Header() {
                     to="/support"
                     onClick={closeMenu}
                     role="menuitem"
-                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F7F3EB]"
+                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F3EBDD]"
                   >
                     <MapPin className="h-4 w-4 text-[#777168]" />
                     Store &amp; Contact
@@ -232,7 +232,7 @@ export default function Header() {
                     to={isAuthenticated ? '/account' : '/login'}
                     onClick={closeMenu}
                     role="menuitem"
-                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F7F3EB]"
+                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F3EBDD]"
                   >
                     <User className="h-4 w-4 text-[#777168]" />
                     {isAuthenticated && user ? user.name.split(' ')[0] : 'Account / Sign In'}
@@ -241,7 +241,7 @@ export default function Header() {
                     to="/orders"
                     onClick={closeMenu}
                     role="menuitem"
-                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F7F3EB]"
+                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#292722] hover:bg-[#F3EBDD]"
                   >
                     <Package className="h-4 w-4 text-[#777168]" />
                     My Orders
@@ -250,7 +250,7 @@ export default function Header() {
                     to={isAdmin ? '/admin' : '/admin/login'}
                     onClick={closeMenu}
                     role="menuitem"
-                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#777168] hover:bg-[#F7F3EB] hover:text-[#292722]"
+                    className="flex items-center gap-2 rounded-lg px-2.5 py-1.5 text-[#777168] hover:bg-[#F3EBDD] hover:text-[#292722]"
                   >
                     <ShieldCheck className="h-4 w-4" />
                     {isAdmin ? 'Admin Dashboard' : 'Admin Login'}
@@ -260,7 +260,7 @@ export default function Header() {
                     <button
                       type="button"
                       onClick={handleSignOut}
-                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-medium text-[#777168] hover:bg-[#F7F3EB] hover:text-[#292722]"
+                      className="flex w-full items-center gap-2 rounded-lg px-2.5 py-1.5 text-left text-sm font-medium text-[#777168] hover:bg-[#F3EBDD] hover:text-[#292722]"
                     >
                       <LogOut className="h-4 w-4" />
                       Sign Out
@@ -275,7 +275,7 @@ export default function Header() {
                         message: "Hello KGN GARMENTS, I have an enquiry about men's jeans.",
                       });
                     }}
-                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#39332D] px-3 py-2 text-xs font-semibold text-[#FCFAF6] hover:bg-[#292722]"
+                    className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg bg-[#40362E] px-3 py-2 text-xs font-semibold text-[#FAF7F1] hover:bg-[#292722]"
                   >
                     <MessageCircle className="h-3.5 w-3.5" />
                     WhatsApp {settings.whatsappDisplay}

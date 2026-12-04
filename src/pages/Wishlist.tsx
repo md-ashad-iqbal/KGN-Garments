@@ -30,7 +30,7 @@ export default function Wishlist() {
 
   if (products.length === 0) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl bg-[#FCFAF6] p-10 text-center shadow-card ring-1 ring-[#E5DED2]">
+      <div className="mx-auto max-w-lg rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-10 text-center shadow-card">
         <Heart className="mx-auto h-12 w-12 text-[#777168]" />
         <h1 className="mt-4 font-serif text-2xl font-bold text-navy-900">Your wishlist is empty</h1>
         <p className="mt-2 text-sm text-[#777168]">
@@ -73,11 +73,11 @@ export default function Wishlist() {
           return (
             <li
               key={product.id}
-              className="flex flex-col rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2] transition hover:-translate-y-0.5 hover:shadow-lift"
+              className="flex flex-col rounded-2xl border border-[#E4DACA] bg-[#FAF7F1] p-5 shadow-card transition hover:-translate-y-0.5 hover:shadow-lift"
             >
               <Link
                 to={`/products/${product.id}`}
-                className="block aspect-[4/5] overflow-hidden rounded-xl bg-[#EFE9DD] ring-1 ring-[#E5DED2]"
+                className="block aspect-[4/5] overflow-hidden rounded-xl border border-[#E4DACA] bg-[#F3EBDD]"
               >
                 <ProductImage src={product.images[0]} alt={product.name} className="h-full w-full" />
               </Link>
@@ -87,17 +87,17 @@ export default function Wishlist() {
                 </p>
                 <Link
                   to={`/products/${product.id}`}
-                  className="line-clamp-2 text-sm font-bold text-navy-900 hover:text-brass-600"
+                  className="line-clamp-2 text-sm font-bold text-[#292722] hover:text-brass-600"
                 >
                   {product.name}
                 </Link>
-                <p className="pt-1 text-base font-bold text-navy-900">
+                <p className="pt-1 text-base font-bold text-[#292722]">
                   {formatINR(product.price)}
                   {discount > 0 && (
-                    <span className="ml-2 text-xs font-semibold text-emerald-700">-{discount}%</span>
+                    <span className="ml-2 text-xs font-semibold text-[#6F5B43]">-{discount}%</span>
                   )}
                 </p>
-                <p className={`text-xs font-medium ${unavailable ? 'text-rose-700' : 'text-emerald-700'}`}>
+                <p className={`text-xs font-medium ${unavailable ? 'text-rose-700' : 'text-[#6F5B43]'}`}>
                   {unavailable ? 'Currently out of stock' : 'In stock'}
                 </p>
               </div>

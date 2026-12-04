@@ -145,7 +145,7 @@ export default function HeroCarousel() {
         touchStartX.current = null;
         pauseBriefly(4000);
       }}
-      className="group relative overflow-hidden rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] shadow-card touch-pan-y"
+      className="group relative overflow-hidden rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] shadow-card touch-pan-y"
     >
       {/* Smooth continuous right-to-left sliding track */}
       <div
@@ -180,7 +180,7 @@ export default function HeroCarousel() {
               </div>
             </div>
 
-            <div className="relative mx-auto flex h-[300px] w-full max-w-[300px] items-center justify-center overflow-hidden rounded-xl border border-[#E5DED2] bg-[#F7F3EB] p-2 sm:h-[340px] md:h-[380px]">
+            <div className="relative mx-auto flex h-[300px] w-full max-w-[300px] items-center justify-center overflow-hidden rounded-xl border border-[#E4DACA] bg-[#F3EBDD] p-2 sm:h-[340px] md:h-[380px]">
               <ProductImage
                 src={slide.image}
                 alt={slide.title}
@@ -198,7 +198,7 @@ export default function HeroCarousel() {
         type="button"
         onClick={() => go(-1)}
         aria-label="Previous featured slide"
-        className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5DED2] bg-[#FCFAF6]/90 text-[#292722] shadow-sm transition hover:bg-[#F7F3EB] md:opacity-0 md:group-hover:opacity-100"
+        className="absolute left-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E4DACA] bg-[#FAF7F1]/90 text-[#292722] shadow-sm transition hover:bg-[#F3EBDD] md:opacity-0 md:group-hover:opacity-100"
       >
         <ChevronLeft className="h-4 w-4" />
       </button>
@@ -206,7 +206,7 @@ export default function HeroCarousel() {
         type="button"
         onClick={() => go(1)}
         aria-label="Next featured slide"
-        className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E5DED2] bg-[#FCFAF6]/90 text-[#292722] shadow-sm transition hover:bg-[#F7F3EB] md:opacity-0 md:group-hover:opacity-100"
+        className="absolute right-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-[#E4DACA] bg-[#FAF7F1]/90 text-[#292722] shadow-sm transition hover:bg-[#F3EBDD] md:opacity-0 md:group-hover:opacity-100"
       >
         <ChevronRight className="h-4 w-4" />
       </button>
@@ -220,7 +220,7 @@ export default function HeroCarousel() {
             onClick={() => selectDot(dotIndex)}
             aria-label={`Show slide ${dotIndex + 1}: ${slide.title}`}
             className={`h-2 rounded-full transition-all ${
-              dotIndex === activeDot ? 'w-6 bg-[#39332D]' : 'w-2 bg-[#E5DED2] hover:bg-[#777168]'
+              dotIndex === activeDot ? 'w-6 bg-[#40362E]' : 'w-2 bg-[#E4DACA] hover:bg-[#777168]'
             }`}
           />
         ))}

@@ -32,10 +32,10 @@ export default function ProductCarousel({
 
   return (
     <section
-      className="rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] p-5 shadow-card md:p-6"
+      className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-5 shadow-card md:p-7"
       {...handlers}
     >
-      <header className="mb-4 flex items-end justify-between gap-4">
+      <header className="mb-5 flex items-end justify-between gap-4">
         <div>
           <h2 className="section-title">{title}</h2>
           {subtitle && <p className="mt-1 text-sm text-[#777168]">{subtitle}</p>}
@@ -43,7 +43,7 @@ export default function ProductCarousel({
         {seeAllHref && (
           <Link
             to={seeAllHref}
-            className="whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-[#39332D] hover:underline"
+            className="whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-[#40362E] hover:underline"
           >
             See all
           </Link>
@@ -61,7 +61,7 @@ export default function ProductCarousel({
       )}
 
       {products !== null && products.length === 0 && (
-        <p className="rounded-xl bg-[#F7F3EB] p-6 text-center text-sm text-[#777168]">{emptyMessage}</p>
+        <p className="rounded-xl bg-[#F3EBDD] p-6 text-center text-sm text-[#777168]">{emptyMessage}</p>
       )}
 
       {products !== null && products.length > 0 && (

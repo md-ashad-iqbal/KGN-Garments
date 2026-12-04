@@ -75,7 +75,6 @@ export default function Products() {
     query.size,
     query.minPrice,
     query.maxPrice,
-    query.minRating,
     query.minDiscount,
     query.dealsOnly || undefined,
     query.inStockOnly || undefined,
@@ -87,7 +86,7 @@ export default function Products() {
   return (
     <div className="grid gap-8 lg:grid-cols-[270px_1fr]">
       <aside className="hidden lg:block">
-        <div className="sticky top-36 max-h-[calc(100vh-10rem)] overflow-y-auto rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
+        <div className="sticky top-24 max-h-[calc(100vh-7rem)] overflow-y-auto rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-5 shadow-card">
           <FilterPanel
             category={query.category}
             selectedColor={query.color}
@@ -96,7 +95,6 @@ export default function Products() {
             selectedBrands={query.brands ?? []}
             minPrice={query.minPrice}
             maxPrice={query.maxPrice}
-            minRating={query.minRating}
             minDiscount={query.minDiscount}
             onPatch={patch}
             onClearAll={clearAll}
@@ -105,7 +103,7 @@ export default function Products() {
       </aside>
 
       <section className="min-w-0">
-        <div className="mb-6 flex flex-col gap-4 rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2] md:flex-row md:items-center md:justify-between">
+        <div className="mb-6 flex flex-col gap-4 rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-5 shadow-card md:flex-row md:items-center md:justify-between">
           <div className="min-w-0">
             <h1 className="truncate font-serif text-2xl font-bold text-navy-900">{heading}</h1>
             <p className="mt-1 text-sm text-[#777168]" aria-live="polite">
@@ -130,7 +128,7 @@ export default function Products() {
                 onChange={(event) =>
                   patch({ sort: event.target.value === 'featured' ? null : event.target.value })
                 }
-                className="rounded-full border border-[#E5DED2] bg-[#FCFAF6] py-2 pl-3 pr-8 text-sm font-semibold text-navy-900 focus:border-navy-900 focus:outline-none"
+                className="rounded-full border border-[#E4DACA] bg-[#FAF7F1] py-2 pl-3 pr-8 text-sm font-semibold text-[#292722] focus:border-[#40362E] focus:outline-none"
               >
                 {SORT_OPTIONS.map((option) => (
                   <option key={option.value} value={option.value}>
@@ -143,7 +141,7 @@ export default function Products() {
         </div>
 
         {filtersOpen && (
-          <div className="mb-6 rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2] lg:hidden">
+          <div className="mb-6 rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-5 shadow-card lg:hidden">
             <FilterPanel
               category={query.category}
               selectedColor={query.color}
@@ -152,7 +150,6 @@ export default function Products() {
               selectedBrands={query.brands ?? []}
               minPrice={query.minPrice}
               maxPrice={query.maxPrice}
-              minRating={query.minRating}
               minDiscount={query.minDiscount}
               onPatch={patch}
               onClearAll={clearAll}
@@ -204,11 +201,11 @@ export default function Products() {
         )}
 
         {data && data.items.length === 0 && (
-          <div className="rounded-2xl bg-[#FCFAF6] p-10 text-center shadow-card ring-1 ring-[#E5DED2]">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EFE9DD] text-[#777168]">
+          <div className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-10 text-center shadow-card">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#EBE1D0] text-[#777168]">
               <Search className="h-8 w-8" />
             </div>
-            <h2 className="mt-4 font-serif text-xl font-bold text-navy-900">
+            <h2 className="mt-4 font-serif text-xl font-bold text-[#292722]">
               No jeans match these filters
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-[#777168]">
@@ -221,7 +218,7 @@ export default function Products() {
                   key={cat.key}
                   type="button"
                   onClick={() => patch({ category: cat.key, q: null, color: null, size: null })}
-                  className="rounded-full border border-[#E5DED2] bg-[#F7F3EB] px-3.5 py-1.5 text-xs font-semibold text-[#292722] transition hover:border-navy-900 hover:bg-navy-900 hover:text-white"
+                  className="rounded-full border border-[#E4DACA] bg-[#FAF7F1] px-3.5 py-1.5 text-xs font-semibold text-[#292722] transition hover:border-[#40362E] hover:bg-[#40362E] hover:text-[#FAF7F1]"
                 >
                   {cat.label}
                 </button>

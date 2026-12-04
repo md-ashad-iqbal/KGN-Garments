@@ -4,7 +4,7 @@ interface BrandLogoProps {
 }
 
 export default function BrandLogo({ variant = 'dark', compact = false }: BrandLogoProps) {
-  const textColor = variant === 'light' ? 'text-[#FCFAF6]' : 'text-[#292722]';
+  const textColor = variant === 'light' ? 'text-[#FAF7F1]' : 'text-[#292722]';
   const accentColor = variant === 'light' ? 'text-[#C5B39B]' : 'text-[#777168]';
   const subColor = variant === 'light' ? 'text-[#C5B39B]' : 'text-[#777168]';
 
@@ -18,14 +18,14 @@ export default function BrandLogo({ variant = 'dark', compact = false }: BrandLo
         aria-hidden="true"
         className="shrink-0"
       >
-        <rect width="64" height="64" rx="12" fill="#39332D" />
+        <rect width="64" height="64" rx="12" fill="#40362E" />
         <rect
           x="4"
           y="4"
           width="56"
           height="56"
           rx="9"
-          stroke="#E5DED2"
+          stroke="#E4DACA"
           strokeWidth="1.8"
           opacity="0.7"
         />
@@ -36,7 +36,7 @@ export default function BrandLogo({ variant = 'dark', compact = false }: BrandLo
           fontFamily="Georgia, serif"
           fontWeight="700"
           fontSize="21"
-          fill="#FCFAF6"
+          fill="#FAF7F1"
           letterSpacing="1"
         >
           KGN

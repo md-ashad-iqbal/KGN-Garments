@@ -63,7 +63,7 @@ export default function Cart() {
 
   if (lines.length === 0) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] p-10 text-center shadow-card">
+      <div className="mx-auto max-w-lg rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-10 text-center shadow-card">
         <ShoppingBag className="mx-auto h-12 w-12 text-[#777168]" />
         <h1 className="mt-4 font-serif text-2xl font-bold text-[#292722]">Your shopping bag is empty</h1>
         <p className="mt-2 text-sm text-[#777168]">
@@ -106,8 +106,8 @@ export default function Cart() {
 
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-      <section className="rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] p-6 shadow-card">
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E5DED2] pb-4">
+      <section className="rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4DACA] pb-4">
           <h1 className="font-serif text-2xl font-bold text-[#292722]">
             Shopping Bag ({itemCount} {itemCount === 1 ? 'pair' : 'pairs'})
           </h1>
@@ -120,7 +120,7 @@ export default function Cart() {
           </button>
         </div>
 
-        <ul className="divide-y divide-[#E5DED2]">
+        <ul className="divide-y divide-[#E4DACA]">
           {lines.map((line) => {
             const key = lineKeyFor(line);
             return (
@@ -135,11 +135,11 @@ export default function Cart() {
         </ul>
       </section>
 
-      <aside className="h-fit space-y-4 rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] p-6 shadow-card lg:sticky lg:top-24">
+      <aside className="h-fit space-y-4 rounded-2xl border border-[#E4DACA] bg-[#F8F4EC] p-6 shadow-card lg:sticky lg:top-24">
         <h2 className="text-base font-bold text-[#292722]">Order Summary</h2>
 
         {/* Optional Customer Details included in WhatsApp message */}
-        <div className="space-y-2.5 rounded-xl border border-[#E5DED2] bg-[#F7F3EB] p-3.5">
+        <div className="space-y-2.5 rounded-xl border border-[#E4DACA] bg-[#F3EBDD] p-3.5">
           <p className="text-[11px] font-bold uppercase tracking-wider text-[#777168]">
             Delivery Details (Optional)
           </p>
@@ -149,7 +149,7 @@ export default function Cart() {
             onChange={(e) => updateCustomer('name', e.target.value)}
             placeholder="Your Name"
             aria-label="Customer Name"
-            className="w-full rounded-lg border border-[#E5DED2] bg-[#FCFAF6] px-3 py-2 text-xs text-[#292722] placeholder:text-[#777168] focus:border-[#39332D] focus:outline-none"
+            className="w-full rounded-lg border border-[#E4DACA] bg-[#FAF7F1] px-3 py-2 text-xs text-[#292722] placeholder:text-[#777168] focus:border-[#40362E] focus:outline-none"
           />
           <input
             type="tel"
@@ -157,7 +157,7 @@ export default function Cart() {
             onChange={(e) => updateCustomer('phone', e.target.value)}
             placeholder="Phone / WhatsApp Number"
             aria-label="Customer Phone Number"
-            className="w-full rounded-lg border border-[#E5DED2] bg-[#FCFAF6] px-3 py-2 text-xs text-[#292722] placeholder:text-[#777168] focus:border-[#39332D] focus:outline-none"
+            className="w-full rounded-lg border border-[#E4DACA] bg-[#FAF7F1] px-3 py-2 text-xs text-[#292722] placeholder:text-[#777168] focus:border-[#40362E] focus:outline-none"
           />
           <textarea
             rows={2}
@@ -165,7 +165,7 @@ export default function Cart() {
             onChange={(e) => updateCustomer('address', e.target.value)}
             placeholder="Delivery Address (or mention Store Pickup)"
             aria-label="Delivery Address"
-            className="w-full resize-none rounded-lg border border-[#E5DED2] bg-[#FCFAF6] px-3 py-2 text-xs text-[#292722] placeholder:text-[#777168] focus:border-[#39332D] focus:outline-none"
+            className="w-full resize-none rounded-lg border border-[#E4DACA] bg-[#FAF7F1] px-3 py-2 text-xs text-[#292722] placeholder:text-[#777168] focus:border-[#40362E] focus:outline-none"
           />
         </div>
 
@@ -192,7 +192,7 @@ export default function Cart() {
           )}
         </dl>
 
-        <div className="flex justify-between border-t border-[#E5DED2] pt-4 text-base">
+        <div className="flex justify-between border-t border-[#E4DACA] pt-4 text-base">
           <span className="font-bold text-[#292722]">Order Total</span>
           <span className="text-xl font-bold text-[#292722]">{formatINR(total)}</span>
         </div>
@@ -207,7 +207,7 @@ export default function Cart() {
         </button>
 
         {whatsAppLaunched && (
-          <p className="rounded-xl border border-[#E5DED2] bg-[#F7F3EB] p-3 text-xs leading-relaxed text-[#292722]">
+          <p className="rounded-xl border border-[#E4DACA] bg-[#F3EBDD] p-3 text-xs leading-relaxed text-[#292722]">
             WhatsApp opened with your complete bag details. Press <strong>Send</strong> inside WhatsApp to confirm your order with {settings.shopName}.
           </p>
         )}
@@ -216,7 +216,7 @@ export default function Cart() {
           Opens WhatsApp ({settings.whatsappDisplay}) with your items — no account or login needed. Your bag stays saved here.
         </p>
 
-        <Link to="/products" className="block text-center text-xs font-semibold text-[#39332D] hover:underline">
+        <Link to="/products" className="block text-center text-xs font-semibold text-[#40362E] hover:underline">
           Continue Shopping
         </Link>
       </aside>
@@ -238,7 +238,7 @@ function CartRow({ line, onQuantityChange, onRemove }: CartRowProps) {
     <li className="flex gap-4 py-5">
       <Link
         to={`/products/${product.id}`}
-        className="h-28 w-22 flex-none overflow-hidden rounded-xl border border-[#E5DED2] bg-[#F7F3EB] p-1"
+        className="h-28 w-22 flex-none overflow-hidden rounded-xl border border-[#E4DACA] bg-[#F3EBDD] p-1"
       >
         <ProductImage src={product.images[0]} alt={product.name} fit="contain" className="h-full w-24" />
       </Link>
@@ -251,21 +251,21 @@ function CartRow({ line, onQuantityChange, onRemove }: CartRowProps) {
           {product.name}
         </Link>
         <div className="flex flex-wrap gap-2 text-xs text-[#777168]">
-          <span className="rounded border border-[#E5DED2] bg-[#F7F3EB] px-2 py-0.5 font-medium text-[#292722]">Colour: {selectedColor}</span>
-          <span className="rounded border border-[#E5DED2] bg-[#F7F3EB] px-2 py-0.5 font-medium text-[#292722]">Size: {selectedSize}</span>
+          <span className="rounded border border-[#E4DACA] bg-[#FAF7F1] px-2 py-0.5 font-medium text-[#292722]">Colour: {selectedColor}</span>
+          <span className="rounded border border-[#E4DACA] bg-[#FAF7F1] px-2 py-0.5 font-medium text-[#292722]">Size: {selectedSize}</span>
         </div>
         <p className="text-xs font-medium text-[#777168]">
           {formatINR(product.price)} per pair
         </p>
 
         <div className="flex flex-wrap items-center gap-4 pt-1">
-          <div className="inline-flex items-center rounded-lg border border-[#E5DED2] bg-[#FCFAF6]">
+          <div className="inline-flex items-center rounded-lg border border-[#E4DACA] bg-[#FAF7F1]">
             <button
               type="button"
               onClick={() => onQuantityChange(quantity - 1)}
               disabled={quantity <= 1}
               aria-label={`Decrease quantity of ${product.name}`}
-              className="flex h-8 w-8 items-center justify-center rounded-l-lg text-[#292722] transition hover:bg-[#F7F3EB] disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-l-lg text-[#292722] transition hover:bg-[#F3EBDD] disabled:opacity-40"
             >
               <Minus className="h-3.5 w-3.5" />
             </button>
@@ -277,7 +277,7 @@ function CartRow({ line, onQuantityChange, onRemove }: CartRowProps) {
               onClick={() => onQuantityChange(quantity + 1)}
               disabled={atLimit}
               aria-label={`Increase quantity of ${product.name}`}
-              className="flex h-8 w-8 items-center justify-center rounded-r-lg text-[#292722] transition hover:bg-[#F7F3EB] disabled:opacity-40"
+              className="flex h-8 w-8 items-center justify-center rounded-r-lg text-[#292722] transition hover:bg-[#F3EBDD] disabled:opacity-40"
             >
               <Plus className="h-3.5 w-3.5" />
             </button>

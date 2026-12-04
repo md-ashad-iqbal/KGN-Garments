@@ -7,7 +7,6 @@ export const SORT_OPTIONS: { value: SortKey; label: string }[] = [
   { value: 'newest', label: 'New Arrivals' },
   { value: 'price-asc', label: 'Price: Low to High' },
   { value: 'price-desc', label: 'Price: High to Low' },
-  { value: 'rating', label: 'Customer Rating' },
 ];
 
 const VALID_CATEGORIES = new Set<string>(CATEGORIES.map((category) => category.key));

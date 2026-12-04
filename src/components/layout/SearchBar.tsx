@@ -62,7 +62,7 @@ export default function SearchBar() {
       ref={containerRef}
       onSubmit={submit}
       role="search"
-      className="relative flex w-full items-stretch overflow-visible rounded-lg border border-[#E5DED2] bg-[#F7F3EB] transition focus-within:border-[#39332D] focus-within:bg-[#FCFAF6]"
+      className="relative flex w-full items-stretch overflow-visible rounded-lg border border-[#E4DACA] bg-[#F3EBDD] transition focus-within:border-[#40362E] focus-within:bg-[#FAF7F1]"
       onBlur={(event) => {
         if (!containerRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
       }}
@@ -74,7 +74,7 @@ export default function SearchBar() {
         id="search-category"
         value={category}
         onChange={(event) => setCategory(event.target.value)}
-        className="hidden max-w-[9.5rem] cursor-pointer rounded-l-lg border-r border-[#E5DED2] bg-transparent pl-3 pr-2 text-xs font-semibold text-[#292722] focus:outline-none md:block"
+        className="hidden max-w-[9.5rem] cursor-pointer rounded-l-lg border-r border-[#E4DACA] bg-transparent pl-3 pr-2 text-xs font-semibold text-[#292722] focus:outline-none md:block"
       >
         <option value="">All Jeans</option>
         {CATEGORIES.map((item) => (
@@ -109,7 +109,7 @@ export default function SearchBar() {
               setSuggestions([]);
             }}
             aria-label="Clear search"
-            className="mr-1 rounded-md p-1 text-[#777168] transition hover:bg-[#E5DED2]/60 hover:text-[#292722]"
+            className="mr-1 rounded-md p-1 text-[#777168] transition hover:bg-[#E4DACA]/60 hover:text-[#292722]"
           >
             <X className="h-3.5 w-3.5" />
           </button>
@@ -119,13 +119,13 @@ export default function SearchBar() {
       <button
         type="submit"
         aria-label="Search"
-        className="m-1 flex h-7 w-8 items-center justify-center rounded-md bg-[#39332D] text-[#FCFAF6] transition hover:bg-[#292722]"
+        className="m-1 flex h-7 w-8 items-center justify-center rounded-md bg-[#40362E] text-[#FAF7F1] transition hover:bg-[#292722]"
       >
         <Search className="h-3.5 w-3.5" />
       </button>
 
       {showSuggestions && (
-        <ul className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-[#E5DED2] bg-[#FCFAF6] py-1.5 shadow-lift">
+        <ul className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-[#E4DACA] bg-[#FAF7F1] py-1.5 shadow-lift">
           {suggestions.map((product) => (
             <li key={product.id}>
               <button
@@ -135,12 +135,12 @@ export default function SearchBar() {
                   setOpen(false);
                   navigate(`/products/${product.id}`);
                 }}
-                className="flex w-full items-center gap-3 px-4 py-2 text-left transition hover:bg-[#F7F3EB]"
+                className="flex w-full items-center gap-3 px-4 py-2 text-left transition hover:bg-[#F3EBDD]"
               >
                 <ProductImage
                   src={product.images[0]}
                   alt=""
-                  className="h-11 w-11 flex-none rounded-lg bg-[#EFE9DD]"
+                  className="h-11 w-11 flex-none rounded-lg bg-[#EBE1D0]"
                 />
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-semibold text-[#292722]">{product.name}</span>
@@ -156,7 +156,7 @@ export default function SearchBar() {
               type="button"
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => submit()}
-              className="w-full border-t border-[#E5DED2] px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-navy-900 hover:bg-[#F7F3EB]"
+              className="w-full border-t border-[#E4DACA] px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-[#292722] hover:bg-[#F3EBDD]"
             >
               View all results for &ldquo;{query.trim()}&rdquo;
             </button>
