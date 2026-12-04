@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { RefObject } from 'react';
+import type { MouseEvent as ReactMouseEvent, RefObject } from 'react';
 
 interface AutoSliderOptions {
   trackRef: RefObject<HTMLDivElement>;
@@ -14,19 +14,26 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
- * Automatically advances a horizontal scroll container from right to left on an interval,
- * pausing cleanly while hovered, focused, or touched without hijacking vertical scroll.
+ * Provides smooth right-to-left horizontal auto-scrolling alongside desktop click-and-drag
+ * and natural mobile touch swiping without locking vertical page scrolling.
  */
 export function useAutoSlider({
   trackRef,
   itemCount,
-  intervalMs = 3800,
-  stepWidth = 260,
+  intervalMs = 4200,
+  stepWidth = 256,
 }: AutoSliderOptions) {
   const [paused, setPaused] = useState(false);
+  const [dragging, setDragging] = useState(false);
+  const dragState = useRef<{ active: boolean; startX: number; startScroll: number; moved: boolean }>({
+    active: false,
+    startX: 0,
+    startScroll: 0,
+    moved: false,
+  });
   const resumeTimerRef = useRef<number | null>(null);
 
-  const pauseTemporarily = (ms = 4500) => {
+  const pauseTemporarily = (ms = 3500) => {
     setPaused(true);
     if (resumeTimerRef.current !== null) window.clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = window.setTimeout(() => {
@@ -36,49 +43,76 @@ export function useAutoSlider({
   };
 
   useEffect(() => {
+    const handleMouseMove = (event: MouseEvent) => {
+      const state = dragState.current;
+      const track = trackRef.current;
+      if (!state.active || !track) return;
+      const delta = event.clientX - state.startX;
+      if (Math.abs(delta) > 6) state.moved = true;
+      track.scrollLeft = state.startScroll - delta;
+    };
+
+    const handleMouseUp = () => {
+      if (!dragState.current.active) return;
+      dragState.current.active = false;
+      setDragging(false);
+      pauseTemporarily(3000);
+    };
+
+    window.addEventListener('mousemove', handleMouseMove);
+    window.addEventListener('mouseup', handleMouseUp);
     return () => {
+      window.removeEventListener('mousemove', handleMouseMove);
+      window.removeEventListener('mouseup', handleMouseUp);
       if (resumeTimerRef.current !== null) window.clearTimeout(resumeTimerRef.current);
     };
-  }, []);
-
-  const step = (direction: 1 | -1, manual = false) => {
-    const track = trackRef.current;
-    if (!track) return;
-    if (manual) pauseTemporarily(5000);
-
-    const maxScroll = track.scrollWidth - track.clientWidth;
-    if (maxScroll <= 4) return;
-
-    const behavior: ScrollBehavior = prefersReducedMotion() ? 'auto' : 'smooth';
-    if (direction === 1) {
-      if (track.scrollLeft >= maxScroll - 12) {
-        track.scrollTo({ left: 0, behavior });
-      } else {
-        track.scrollBy({ left: stepWidth, behavior });
-      }
-    } else if (track.scrollLeft <= 12) {
-      track.scrollTo({ left: maxScroll, behavior });
-    } else {
-      track.scrollBy({ left: -stepWidth, behavior });
-    }
-  };
+  }, [trackRef]);
 
   useEffect(() => {
-    if (paused || itemCount <= 1 || prefersReducedMotion()) return;
+    if (paused || dragging || itemCount <= 1 || prefersReducedMotion()) return;
     const timer = window.setInterval(() => {
-      step(1, false);
+      const track = trackRef.current;
+      if (!track) return;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 4) return;
+      if (track.scrollLeft >= maxScroll - 12) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: stepWidth, behavior: 'smooth' });
+      }
     }, intervalMs);
     return () => window.clearInterval(timer);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [paused, itemCount, intervalMs, stepWidth]);
+  }, [paused, dragging, itemCount, intervalMs, stepWidth, trackRef]);
+
+  const trackHandlers = {
+    onMouseDown: (event: ReactMouseEvent<HTMLDivElement>) => {
+      if (event.button !== 0 || !trackRef.current) return;
+      dragState.current = {
+        active: true,
+        startX: event.clientX,
+        startScroll: trackRef.current.scrollLeft,
+        moved: false,
+      };
+      setDragging(true);
+      setPaused(true);
+    },
+    onClickCapture: (event: ReactMouseEvent<HTMLDivElement>) => {
+      if (dragState.current.moved) {
+        event.preventDefault();
+        event.stopPropagation();
+        dragState.current.moved = false;
+      }
+    },
+  };
 
   return {
-    step,
+    dragging,
+    trackHandlers,
     handlers: {
       onMouseEnter: () => setPaused(true),
-      onMouseLeave: () => setPaused(false),
-      onFocusCapture: () => setPaused(true),
-      onBlurCapture: () => setPaused(false),
+      onMouseLeave: () => {
+        if (!dragState.current.active) setPaused(false);
+      },
       onTouchStart: () => setPaused(true),
       onTouchEnd: () => pauseTemporarily(3500),
     },

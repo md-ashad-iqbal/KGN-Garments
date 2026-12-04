@@ -118,7 +118,7 @@ class InMemoryStore {
     shopName: 'KGN GARMENTS',
     tagline: "Men's Denim & Contemporary Jeans",
     whatsappDisplay: '+91 7838359013',
-    whatsappInternational: '9197838359013',
+    whatsappInternational: '917838359013',
     address: 'Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.',
     mapsAddress: 'Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.',
     email: 'care@kgngarments.in',

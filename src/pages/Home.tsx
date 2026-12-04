@@ -31,8 +31,8 @@ export default function Home() {
             <Sparkles className="h-5 w-5 text-brass-600" />
           </span>
           <div>
-            <p className="text-sm font-bold text-navy-900">6 Men&apos;s Jeans Categories</p>
-            <p className="text-xs text-slate-600">Wide Leg, Bootcut, Straight, Slim, Baggy &amp; Skinny</p>
+            <p className="text-sm font-bold text-navy-900">5 Men&apos;s Jeans Categories</p>
+            <p className="text-xs text-slate-600">Wide Leg, Bootcut, Straight Fit, Slim Fit &amp; Baggy</p>
           </div>
         </div>
         <div className="flex items-center gap-3.5 rounded-2xl bg-white p-4 shadow-card ring-1 ring-slate-200/70">
@@ -88,7 +88,7 @@ export default function Home() {
       {/* Auto Horizontal Slider 5: Popular Jeans Styles */}
       <ProductCarouselSection
         title="Popular Jeans Styles"
-        subtitle="Trending baggy, wide leg, bootcut, slim & skinny men's fits"
+        subtitle="Trending baggy, wide leg, bootcut, straight & slim men's fits"
         seeAllHref="/products?trending=1"
         load={byList({ trending: true, sort: 'rating' })}
         deps={[]}
@@ -105,7 +105,7 @@ export default function Home() {
               Try Your Fit In Person at {settings.shopName}
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-slate-300">
-              Explore all 6 men&apos;s jeans cuts first-hand—compare washes, check waist sizing 28–38, and pick up directly at Batla House Chowk, Okhla.
+              Explore all 5 men&apos;s jeans cuts first-hand—compare washes, check waist sizing 28–38, and pick up directly at Batla House Chowk, Okhla.
             </p>
 
             <div className="mt-5 flex items-start gap-2.5 text-sm text-slate-200">

@@ -112,7 +112,7 @@ export default function Orders() {
           <ShoppingBag className="mx-auto h-12 w-12 text-slate-400" />
           <h2 className="mt-4 text-xl font-bold text-navy-900">No orders placed yet</h2>
           <p className="mt-2 text-sm text-slate-600">
-            Browse our six signature jeans fits to place your first order.
+            Browse our five signature jeans fits to place your first order.
           </p>
           <Link to="/products" className="btn-primary mt-6 inline-flex">
             Browse Jeans

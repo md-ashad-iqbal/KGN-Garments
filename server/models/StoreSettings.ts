@@ -22,7 +22,7 @@ const StoreSettingsSchema = new Schema<IStoreSettings>(
     shopName: { type: String, default: 'KGN GARMENTS' },
     tagline: { type: String, default: "Men's Denim & Contemporary Jeans" },
     whatsappDisplay: { type: String, default: '+91 7838359013' },
-    whatsappInternational: { type: String, default: '9197838359013' },
+    whatsappInternational: { type: String, default: '917838359013' },
     address: { type: String, default: 'Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.' },
     mapsAddress: { type: String, default: 'Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.' },
     email: { type: String, default: 'care@kgngarments.in' },

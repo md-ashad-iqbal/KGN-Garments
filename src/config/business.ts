@@ -19,9 +19,9 @@ export const DEFAULT_BUSINESS_CONFIG: BusinessConfig = {
   tagline: "Men's Denim & Contemporary Jeans",
   heroHeadline: "Men's Jeans. Built To Fit Right.",
   heroSubtext:
-    "Exclusive men's Wide Leg, Bootcut, Straight Fit, Slim Fit, Baggy, and Skinny Fit jeans in Batla House Chowk, Okhla.",
+    "Exclusive men's Wide Leg, Bootcut, Straight Fit, Slim Fit, and Baggy jeans in Batla House Chowk, Okhla.",
   whatsappDisplay: '+91 7838359013',
-  whatsappInternational: '9197838359013',
+  whatsappInternational: '917838359013',
   address: 'Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.',
   mapsAddress: 'Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.',
   email: 'care@kgngarments.in',

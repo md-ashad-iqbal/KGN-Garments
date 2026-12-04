@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ImageOff } from 'lucide-react';
+import { Camera } from 'lucide-react';
 
 interface ProductImageProps {
   src: string | undefined;
@@ -14,7 +14,7 @@ export default function ProductImage({
   alt,
   className = '',
   eager = false,
-  fit = 'cover',
+  fit = 'contain',
 }: ProductImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -22,10 +22,16 @@ export default function ProductImage({
     return (
       <div
         role="img"
-        aria-label={alt}
-        className={`flex items-center justify-center bg-slate-100 text-slate-400 ${className}`}
+        aria-label={`${alt} — Reference image pending`}
+        className={`flex flex-col items-center justify-center gap-1.5 bg-slate-100 p-4 text-center text-slate-500 ${className}`}
       >
-        <ImageOff className="h-8 w-8" />
+        <Camera className="h-7 w-7 text-slate-400" />
+        <span className="max-w-[14rem] text-[11px] font-semibold leading-snug text-slate-500">
+          {alt}
+        </span>
+        <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-[10px] font-medium text-slate-600">
+          Reference image pending
+        </span>
       </div>
     );
   }

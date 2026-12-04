@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import ProductImage from '@/components/common/ProductImage';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
 import { prefersReducedMotion } from '@/hooks/useAutoSlider';
 
@@ -17,67 +18,73 @@ interface Slide {
 
 const SLIDES: Slide[] = [
   {
-    id: 'mens-slim-fit',
-    eyebrow: "KGN GARMENTS • MEN'S JEANS HOUSE",
-    title: "Men's Jeans. Built To Fit Right.",
-    description:
-      'Discover full-length tailored menswear denim across 6 signature cuts—Wide Leg, Bootcut, Straight Fit, Slim Fit, Baggy, and Skinny Fit.',
-    image: '/images/jeans/pexels-33651016.jpg',
-    badge: 'Classic Blue • Slim Fit',
-    ctaLabel: 'Shop All Jeans',
-    href: '/products',
-  },
-  {
     id: 'mens-wide-leg',
-    eyebrow: 'CONTEMPORARY STREETWEAR',
-    title: "Men's Wide Leg & Baggy Jeans.",
+    eyebrow: "KGN GARMENTS • MEN'S JEANS HOUSE",
+    title: "Men's Wide Leg Jeans.",
     description:
-      'Clean hip-to-shoe drape in deep indigo, washed blue, and charcoal washes built for modern sneakers.',
-    image: '/images/jeans/pexels-11095445.jpg',
-    badge: 'Dark Blue • Wide Leg',
-    ctaLabel: 'Explore Wide Leg',
+      'Architectural wide-leg menswear denim with clean drape from waistband to footwear across everyday washes.',
+    image: '/images/jeans/wide-leg.jpg',
+    badge: '1. Wide Leg',
+    ctaLabel: 'Shop Wide Leg',
     href: '/category/wide-leg-jeans',
   },
   {
-    id: 'mens-bootcut-straight',
+    id: 'mens-bootcut',
     eyebrow: 'HERITAGE CUTS • WAIST 28–38',
-    title: "Men's Bootcut & Straight Cuts.",
+    title: "Men's Bootcut Jeans.",
     description:
-      'Full-length everyday denim balanced cleanly from waistband to ankle for boots, loafers, and trainers.',
-    image: '/images/jeans/pexels-8991023.jpg',
-    badge: 'Dark Blue • Bootcut',
-    ctaLabel: 'Shop Bootcut Jeans',
+      'Balanced through the thigh with a clean lower-knee flare built to sit smoothly over boots and sneakers.',
+    image: '/images/jeans/bootcut.jpg',
+    badge: '2. Bootcut',
+    ctaLabel: 'Shop Bootcut',
     href: '/category/bootcut-jeans',
   },
   {
-    id: 'mens-skinny-black',
-    eyebrow: 'PRECISION STRETCH TAILORING',
-    title: "Men's Skinny & Stay-Black.",
+    id: 'mens-straight-fit',
+    eyebrow: 'TAILORED EVERYDAY DENIM',
+    title: "Men's Straight & Slim Fit.",
     description:
-      'Reactive-dyed black and washed stretch jeans with crisp ankle recovery from belt loop to sole.',
-    image: '/images/jeans/pexels-7755262.jpg',
-    badge: 'Black • Skinny Fit',
-    ctaLabel: 'Shop Skinny Fit',
-    href: '/category/skinny-fit-jeans',
+      "Crisp everyday straight cuts and tailored slim fit men's jeans crafted for comfort and lasting indigo washes.",
+    image: '/images/jeans/straight-fit.jpg',
+    badge: '3. Straight Fit',
+    ctaLabel: 'Shop Straight Fit',
+    href: '/category/straight-fit-jeans',
+  },
+  {
+    id: 'mens-baggy',
+    eyebrow: 'CONTEMPORARY STREETWEAR',
+    title: "Men's Baggy Editions.",
+    description:
+      'Relaxed hip-to-ankle street volume across washed blue, black, and grey tones in sizes 28 to 38.',
+    image: '/images/jeans/baggy.jpg',
+    badge: '5. Baggy',
+    ctaLabel: 'Explore Baggy Jeans',
+    href: '/category/baggy-jeans',
   },
 ];
 
-const AUTOPLAY_MS = 5200;
+// Clone first slide at the end for seamless continuous right-to-left wrap
+const TRACK_SLIDES = [...SLIDES, SLIDES[0]];
+const AUTOPLAY_MS = 4500;
+const TRANSITION_CSS = 'transform 1250ms cubic-bezier(0.4, 0, 0.2, 1)';
 
 export default function HeroCarousel() {
   const [index, setIndex] = useState(0);
+  const [animate, setAnimate] = useState(true);
   const [paused, setPaused] = useState(false);
   const resumeTimerRef = useRef<number | null>(null);
   const touchStartX = useRef<number | null>(null);
   const { openWhatsApp } = useStoreSettings();
 
-  const pauseBriefly = () => {
+  const activeDot = index % SLIDES.length;
+
+  const pauseBriefly = (ms = 5000) => {
     setPaused(true);
     if (resumeTimerRef.current !== null) window.clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = window.setTimeout(() => {
       setPaused(false);
       resumeTimerRef.current = null;
-    }, 5000);
+    }, ms);
   };
 
   useEffect(() => {
@@ -89,14 +96,35 @@ export default function HeroCarousel() {
   useEffect(() => {
     if (paused || prefersReducedMotion()) return;
     const timer = window.setInterval(() => {
-      setIndex((current) => (current + 1) % SLIDES.length);
+      setAnimate(true);
+      setIndex((curr) => (curr >= SLIDES.length ? 1 : curr + 1));
     }, AUTOPLAY_MS);
     return () => window.clearInterval(timer);
   }, [paused]);
 
+  const handleTransitionEnd = () => {
+    if (index === SLIDES.length) {
+      setAnimate(false);
+      setIndex(0);
+    }
+  };
+
   const go = (direction: 1 | -1) => {
-    pauseBriefly();
-    setIndex((current) => (current + direction + SLIDES.length) % SLIDES.length);
+    pauseBriefly(5000);
+    setAnimate(true);
+    if (direction === 1) {
+      setIndex((curr) => (curr >= SLIDES.length ? 1 : curr + 1));
+    } else if (index === 0) {
+      setIndex(SLIDES.length - 1);
+    } else {
+      setIndex((curr) => curr - 1);
+    }
+  };
+
+  const selectDot = (dotIdx: number) => {
+    pauseBriefly(5000);
+    setAnimate(true);
+    setIndex(dotIdx);
   };
 
   return (
@@ -105,8 +133,6 @@ export default function HeroCarousel() {
       aria-label="KGN GARMENTS Featured Men's Jeans"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
-      onFocusCapture={() => setPaused(true)}
-      onBlurCapture={() => setPaused(false)}
       onTouchStart={(e) => {
         setPaused(true);
         touchStartX.current = e.touches[0]?.clientX ?? null;
@@ -116,27 +142,28 @@ export default function HeroCarousel() {
         const endX = e.changedTouches[0]?.clientX ?? null;
         if (startX !== null && endX !== null) {
           const delta = endX - startX;
-          if (Math.abs(delta) > 40) {
-            go(delta < 0 ? 1 : -1);
-          }
+          if (Math.abs(delta) > 40) go(delta < 0 ? 1 : -1);
         }
         touchStartX.current = null;
-        pauseBriefly();
+        pauseBriefly(4000);
       }}
       className="group relative overflow-hidden rounded-3xl bg-gradient-to-br from-navy-900 via-[#14213D] to-[#1D3557] shadow-lift touch-pan-y"
     >
-      {/* Right-to-left sliding track */}
+      {/* Smooth continuous right-to-left sliding track */}
       <div
-        className="flex transition-transform duration-700 ease-out motion-reduce:transition-none"
-        style={{ transform: `translateX(-${index * 100}%)` }}
+        onTransitionEnd={handleTransitionEnd}
+        className="flex motion-reduce:transition-none"
+        style={{
+          transform: `translateX(-${index * 100}%)`,
+          transition: animate && !prefersReducedMotion() ? TRANSITION_CSS : 'none',
+        }}
       >
-        {SLIDES.map((slide, slideIndex) => (
+        {TRACK_SLIDES.map((slide, slideIndex) => (
           <div
-            key={slide.id}
+            key={`${slide.id}-${slideIndex}`}
             aria-hidden={slideIndex !== index}
             className="grid w-full flex-none grid-cols-1 items-center gap-6 overflow-hidden px-6 py-8 sm:px-12 sm:py-10 md:grid-cols-[1.2fr_0.9fr] md:gap-10 md:px-14 md:py-12"
           >
-            {/* Copy column */}
             <div className="z-10 min-w-0 max-w-xl">
               <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-brass-400 sm:text-xs">
                 {slide.eyebrow}
@@ -163,18 +190,18 @@ export default function HeroCarousel() {
                   className="inline-flex items-center gap-2 rounded-full border border-white/30 bg-white/10 px-5 py-2.5 text-sm font-semibold text-white backdrop-blur-xs transition hover:bg-white/20"
                 >
                   <MessageCircle className="h-4 w-4 text-[#4ADE80]" />
-                  Order on WhatsApp
+                  WhatsApp Store
                 </button>
               </div>
             </div>
 
-            {/* Full-length waist-to-shoes uncropped frame */}
             <div className="relative mx-auto flex h-[300px] w-full max-w-[320px] items-center justify-center overflow-hidden rounded-2xl bg-navy-950/60 p-2 ring-1 ring-white/15 sm:h-[360px] md:h-[400px]">
-              <img
+              <ProductImage
                 src={slide.image}
                 alt={slide.title}
-                loading={slideIndex === 0 ? 'eager' : 'lazy'}
-                className="h-full w-full rounded-xl object-contain object-center"
+                fit="contain"
+                eager={slideIndex === 0}
+                className="h-full w-full rounded-xl"
               />
               <span className="absolute bottom-3 left-3 rounded-full bg-navy-900/85 px-3 py-1 text-[11px] font-semibold text-brass-400 ring-1 ring-white/15 backdrop-blur-xs">
                 {slide.badge}
@@ -184,7 +211,7 @@ export default function HeroCarousel() {
         ))}
       </div>
 
-      {/* Left / Right Controls */}
+      {/* Hero Prev / Next Arrows */}
       <button
         type="button"
         onClick={() => go(-1)}
@@ -202,19 +229,16 @@ export default function HeroCarousel() {
         <ChevronRight className="h-5 w-5" />
       </button>
 
-      {/* Dots */}
+      {/* Navigation Dots */}
       <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 items-center gap-2">
         {SLIDES.map((slide, dotIndex) => (
           <button
             key={slide.id}
             type="button"
-            onClick={() => {
-              pauseBriefly();
-              setIndex(dotIndex);
-            }}
+            onClick={() => selectDot(dotIndex)}
             aria-label={`Show slide ${dotIndex + 1}: ${slide.title}`}
             className={`h-2 rounded-full transition-all ${
-              dotIndex === index ? 'w-7 bg-brass-400' : 'w-2 bg-white/45 hover:bg-white/80'
+              dotIndex === activeDot ? 'w-7 bg-brass-400' : 'w-2 bg-white/45 hover:bg-white/80'
             }`}
           />
         ))}

@@ -43,7 +43,7 @@ export default function CategoryPage() {
       <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-card ring-1 ring-slate-200">
         <h1 className="font-serif text-2xl font-bold text-navy-900">Category Not Found</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Choose one of our six signature denim fits below.
+          Choose one of our five signature denim fits below.
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-2">
           {categories.map((cat) => (

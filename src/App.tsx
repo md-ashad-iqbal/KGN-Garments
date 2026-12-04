@@ -1,11 +1,10 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from '@/components/layout/Layout';
 import ScrollToTop from '@/components/layout/ScrollToTop';
 import Account from '@/pages/Account';
 import Addresses from '@/pages/Addresses';
 import Cart from '@/pages/Cart';
 import CategoryPage from '@/pages/CategoryPage';
-import Checkout from '@/pages/Checkout';
 import Home from '@/pages/Home';
 import Login from '@/pages/Login';
 import NotFound from '@/pages/NotFound';
@@ -38,7 +37,7 @@ export default function App() {
           <Route path="category/:categoryKey" element={<CategoryPage />} />
           <Route path="search" element={<Search />} />
           <Route path="cart" element={<Cart />} />
-          <Route path="checkout" element={<Checkout />} />
+          <Route path="checkout" element={<Navigate to="/cart" replace />} />
           <Route path="login" element={<Login />} />
           <Route path="register" element={<Register />} />
           <Route path="admin/login" element={<AdminLogin />} />

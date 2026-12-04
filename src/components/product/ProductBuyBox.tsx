@@ -8,7 +8,7 @@ import { CATEGORY_LABELS, COLOR_SWATCH_MAP } from '@/data/categories';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
 import { useAddToCart } from '@/hooks/useAddToCart';
 import type { Product } from '@/types';
-import { formatINR, getDeliveryLabel, getDiscountPercent } from '@/utils/format';
+import { formatINR, getDiscountPercent } from '@/utils/format';
 
 const MAX_QUANTITY_SELECT = 10;
 
@@ -204,11 +204,7 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
         <p className="flex items-start gap-2">
           <Truck className="mt-0.5 h-4 w-4 flex-none text-brass-600" />
           <span>
-            Estimated dispatch by{' '}
-            <span className="font-semibold text-navy-900">
-              {getDeliveryLabel(product.deliveryDays)}
-            </span>{' '}
-            • Free delivery ₹{settings.freeDeliveryThreshold}+
+            Dispatch &amp; Store Pickup confirmed via WhatsApp • Free shipping ₹{settings.freeDeliveryThreshold}+
           </span>
         </p>
         <div className="flex items-start gap-2">

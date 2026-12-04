@@ -15,29 +15,21 @@ interface ProductCardProps {
 export default function ProductCard({ product }: ProductCardProps) {
   const addToCart = useAddToCart();
   const discount = getDiscountPercent(product);
-  const secondaryImage = product.images[1];
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
       <div className="relative">
         <Link
           to={`/products/${product.id}`}
+          draggable={false}
           className="relative block aspect-[3/4] overflow-hidden bg-slate-50 p-1.5"
         >
           <ProductImage
             src={product.images[0]}
             alt={product.name}
             fit="contain"
-            className="h-full w-full transition duration-500 group-hover:scale-[1.03]"
+            className="pointer-events-none h-full w-full transition duration-500 group-hover:scale-[1.03]"
           />
-          {secondaryImage && (
-            <ProductImage
-              src={secondaryImage}
-              alt=""
-              fit="contain"
-              className="absolute inset-0 h-full w-full bg-slate-50 p-1.5 opacity-0 transition duration-500 group-hover:opacity-100"
-            />
-          )}
         </Link>
 
         <div className="absolute right-3 top-3 z-10">

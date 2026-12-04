@@ -29,7 +29,6 @@ const SYNONYMS: Record<string, string[]> = {
   loose: ['loose', 'baggy', 'oversized', 'wide', 'wide leg'],
   oversized: ['oversized', 'baggy', 'loose'],
   slim: ['slim', 'slim fit', 'tapered', 'tailored', 'stretch'],
-  skinny: ['skinny', 'skinny fit', 'fitted', 'super slim', 'stretch', 'tapered'],
   tapered: ['tapered', 'slim', 'slim fit'],
   indigo: ['indigo', 'dark blue', 'classic blue', 'selvedge'],
   charcoal: ['charcoal', 'faded black', 'dusty black', 'grey'],

@@ -212,7 +212,7 @@ export default function Products() {
               No jeans match these filters
             </h2>
             <p className="mx-auto mt-2 max-w-md text-sm text-slate-600">
-              Try adjusting your colour, size, or price filter, or explore one of our six fits below.
+              Try adjusting your colour, size, or price filter, or explore one of our five fits below.
             </p>
 
             <div className="mt-6 flex flex-wrap justify-center gap-2">

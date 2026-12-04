@@ -5,18 +5,18 @@ Full-stack **men's jeans** e-commerce storefront built with **React, TypeScript,
 ## Business Details
 - **Store:** KGN GARMENTS
 - **Address:** Muradi Road, Batla House Chowk, Okhla, New Delhi 110025, India.
-- **WhatsApp Support:** `+91 7838359013` (`https://wa.me/9197838359013`)
+- **WhatsApp Support:** `+91 7838359013` (`https://wa.me/917838359013`)
 
 ## Features
-- **Six Exclusive Men's Jeans Categories:** Wide Leg Jeans, Bootcut Jeans, Straight Fit Jeans, Slim Fit Jeans, Baggy Jeans, and Skinny Fit Jeans — 30 full-length male product listings with colour & waist size filtering.
-- **Denim Colours & Waist Sizes 28–38:** Light Blue, Sky Blue, Classic Blue, Dark Blue, Washed Blue, Black, Faded Black, and Grey.
-- **Automatic Right-to-Left Sliders:** Hero slider, Men's Jeans Categories slider, Featured Men's Jeans, Best Selling Jeans, New Arrivals, and Popular Jeans Styles with touch swipe, pause on interaction, and reduced-motion support.
-- **Product Gallery, Back-View Slot & Zoom:** Front view full-length display, matching secondary/back view or clear Back View placeholder with live WhatsApp photo request, full-screen enlargement, zoom +/-/mouse-wheel, and pinch-to-zoom.
-- **WhatsApp Order Preparation & Google Maps:** Shopping bag calculations (`localStorage` persisted), WhatsApp order summary sender, embedded Google Maps, Google Maps place link, and Get Directions.
+- **Five Exclusive Men's Jeans Categories:** Wide Leg Jeans, Bootcut Jeans, Straight Fit Jeans, Slim Fit Jeans, and Baggy Jeans — 25 men's jeans listings with colour & waist size filtering.
+- **Denim Colours & Waist Sizes 28–38:** Light Blue, Sky Blue, Classic Blue, Dark Blue, Washed Blue, Black, Faded Black, Dusty Black, and Grey.
+- **Smooth Hero Slider & Swipeable Horizontal Sections:** Smooth 1.25s right-to-left Hero slider, mobile finger swipe and desktop click-and-drag across horizontal product & category rows without arrow buttons.
+- **Single-Step WhatsApp Cart Ordering:** Customers can add multiple jeans, change quantities, enter optional delivery details without logging in, and click `PLACE YOUR ORDER` to send the complete order directly on WhatsApp.
+- **Google Maps & Store Directions:** Embedded Google Maps, Google Maps place link, and Get Directions for Batla House Chowk, Okhla.
 
 ## Local Development
 
-1. Copy `.env.example` to `.env` and configure your environment variables (`MONGODB_URI`, `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`). Note: without `MONGODB_URI`, the server falls back to an ephemeral in-memory store.
+1. Copy `.env.example` to `.env` if running with a local/MongoDB backend.
 2. Install dependencies:
    ```bash
    npm install

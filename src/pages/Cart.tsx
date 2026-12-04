@@ -1,10 +1,35 @@
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, Minus, Plus, ShoppingBag, Trash2 } from 'lucide-react';
 import ProductImage from '@/components/common/ProductImage';
 import { useCart } from '@/context/CartContext';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
 import type { CartLine } from '@/types';
-import { formatINR, getDeliveryLabel } from '@/utils/format';
+import { formatINR } from '@/utils/format';
+
+const CUSTOMER_STORAGE_KEY = 'kgn_garments_customer_details';
+
+interface SavedCustomerDetails {
+  name: string;
+  phone: string;
+  address: string;
+}
+
+function loadSavedCustomer(): SavedCustomerDetails {
+  if (typeof window === 'undefined') return { name: '', phone: '', address: '' };
+  try {
+    const raw = window.localStorage.getItem(CUSTOMER_STORAGE_KEY);
+    if (!raw) return { name: '', phone: '', address: '' };
+    const parsed = JSON.parse(raw) as Partial<SavedCustomerDetails>;
+    return {
+      name: typeof parsed.name === 'string' ? parsed.name : '',
+      phone: typeof parsed.phone === 'string' ? parsed.phone : '',
+      address: typeof parsed.address === 'string' ? parsed.address : '',
+    };
+  } catch {
+    return { name: '', phone: '', address: '' };
+  }
+}
 
 export default function Cart() {
   const {
@@ -21,13 +46,28 @@ export default function Cart() {
   } = useCart();
   const { settings, openWhatsApp } = useStoreSettings();
 
+  const [customer, setCustomer] = useState<SavedCustomerDetails>(loadSavedCustomer);
+  const [whatsAppLaunched, setWhatsAppLaunched] = useState(false);
+
+  const updateCustomer = (field: keyof SavedCustomerDetails, value: string) => {
+    setCustomer((prev) => {
+      const next = { ...prev, [field]: value };
+      try {
+        window.localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage error
+      }
+      return next;
+    });
+  };
+
   if (lines.length === 0) {
     return (
       <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-card ring-1 ring-slate-200/80">
         <ShoppingBag className="mx-auto h-12 w-12 text-slate-400" />
         <h1 className="mt-4 font-serif text-2xl font-bold text-navy-900">Your shopping bag is empty</h1>
         <p className="mt-2 text-sm text-slate-600">
-          Explore our six signature jeans fits and add your favourite washes.
+          Explore our five men&apos;s jeans fits and add your favourite pairs.
         </p>
         <Link to="/products" className="btn-primary mt-6">
           Browse Jeans Collection
@@ -36,33 +76,41 @@ export default function Cart() {
     );
   }
 
-  const threshold = settings.freeDeliveryThreshold ?? 1499;
-  const amountToFreeDelivery = Math.max(0, threshold - subtotal);
+  const handlePlaceOrder = () => {
+    const itemsBlock = lines
+      .map((line, index) => {
+        const unitLabel = line.quantity > 1 ? `${formatINR(line.product.price)} each` : formatINR(line.product.price);
+        return [
+          `${index + 1}. ${line.product.name}`,
+          `Size: ${line.selectedSize}`,
+          `Colour: ${line.selectedColor}`,
+          `Quantity: ${line.quantity}`,
+          `Price: ${unitLabel}`,
+        ].join('\n');
+      })
+      .join('\n\n');
 
-  const handleWhatsAppBagOrder = () => {
-    const summaryLines = lines
-      .map(
-        (l, idx) =>
-          `${idx + 1}. ${l.product.name} (${l.selectedColor}, Size ${l.selectedSize}) × ${l.quantity} — ${formatINR(l.lineTotal)}`,
-      )
-      .join('\n');
-    openWhatsApp({
-      message: `Hello KGN GARMENTS, I would like to enquire about placing an order for my shopping bag:\n\n${summaryLines}\n\nBag Total: ${formatINR(total)}`,
-    });
+    const detailsLines: string[] = [];
+    if (customer.name.trim()) detailsLines.push(`Name: ${customer.name.trim()}`);
+    if (customer.phone.trim()) detailsLines.push(`Phone: ${customer.phone.trim()}`);
+    if (customer.address.trim()) detailsLines.push(`Address: ${customer.address.trim()}`);
+
+    const customerSection =
+      detailsLines.length > 0 ? `\n\nCustomer Details:\n${detailsLines.join('\n')}` : '';
+
+    const message = `${settings.shopName} – NEW ORDER${customerSection}\n\nOrder Items:\n${itemsBlock}\n\nTotal Amount: ${formatINR(total)}\n\nPlease confirm this order.`;
+
+    openWhatsApp({ message });
+    setWhatsAppLaunched(true);
   };
 
   return (
-    <div className="grid gap-8 lg:grid-cols-[1fr_360px]">
-      <section aria-labelledby="cart-heading" className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/80">
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <h1 id="cart-heading" className="font-serif text-2xl font-bold text-navy-900">
-              Shopping Bag
-            </h1>
-            <p className="text-xs text-slate-500">
-              {itemCount} {itemCount === 1 ? 'pair' : 'pairs'} selected
-            </p>
-          </div>
+    <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
+      <section className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/80">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 pb-4">
+          <h1 className="font-serif text-2xl font-bold text-navy-900">
+            Shopping Bag ({itemCount} {itemCount === 1 ? 'pair' : 'pairs'})
+          </h1>
           <button
             type="button"
             onClick={clearCart}
@@ -71,12 +119,6 @@ export default function Cart() {
             Clear Bag
           </button>
         </div>
-
-        {amountToFreeDelivery > 0 && (
-          <p className="mt-4 rounded-xl bg-denim-100 px-4 py-3 text-xs font-medium text-navy-900">
-            Add <span className="font-bold">{formatINR(amountToFreeDelivery)}</span> more to unlock FREE delivery (orders ₹{threshold}+).
-          </p>
-        )}
 
         <ul className="divide-y divide-slate-200">
           {lines.map((line) => {
@@ -95,7 +137,39 @@ export default function Cart() {
 
       <aside className="h-fit space-y-4 rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/80 lg:sticky lg:top-36">
         <h2 className="text-base font-bold text-navy-900">Order Summary</h2>
-        <dl className="space-y-3 text-sm">
+
+        {/* Optional Customer Details included in WhatsApp message */}
+        <div className="space-y-2.5 rounded-xl bg-slate-50 p-3.5 ring-1 ring-slate-200">
+          <p className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
+            Delivery Details (Optional)
+          </p>
+          <input
+            type="text"
+            value={customer.name}
+            onChange={(e) => updateCustomer('name', e.target.value)}
+            placeholder="Your Name"
+            aria-label="Customer Name"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-navy-900 focus:outline-none"
+          />
+          <input
+            type="tel"
+            value={customer.phone}
+            onChange={(e) => updateCustomer('phone', e.target.value)}
+            placeholder="Phone / WhatsApp Number"
+            aria-label="Customer Phone Number"
+            className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-navy-900 focus:outline-none"
+          />
+          <textarea
+            rows={2}
+            value={customer.address}
+            onChange={(e) => updateCustomer('address', e.target.value)}
+            placeholder="Delivery Address (or mention Store Pickup)"
+            aria-label="Delivery Address"
+            className="w-full resize-none rounded-lg border border-slate-300 bg-white px-3 py-2 text-xs text-slate-900 focus:border-navy-900 focus:outline-none"
+          />
+        </div>
+
+        <dl className="space-y-2.5 text-sm">
           <div className="flex justify-between text-slate-700">
             <dt>Subtotal ({itemCount} {itemCount === 1 ? 'item' : 'items'})</dt>
             <dd className="font-semibold text-navy-900">{formatINR(subtotal)}</dd>
@@ -112,7 +186,7 @@ export default function Cart() {
           </div>
           {savings > 0 && (
             <div className="flex justify-between text-emerald-700">
-              <dt>Sample MRP Savings</dt>
+              <dt>MRP Savings</dt>
               <dd className="font-semibold">-{formatINR(savings)}</dd>
             </div>
           )}
@@ -123,23 +197,24 @@ export default function Cart() {
           <span className="text-xl font-bold text-navy-900">{formatINR(total)}</span>
         </div>
 
-        <p className="text-xs text-slate-500">
-          Estimated dispatch:{' '}
-          {getDeliveryLabel(Math.max(...lines.map((line) => line.product.deliveryDays || 3)))}
-        </p>
-
-        <Link to="/checkout" className="btn-primary w-full py-3">
-          Proceed to Checkout
-        </Link>
-
         <button
           type="button"
-          onClick={handleWhatsAppBagOrder}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white shadow-sm transition hover:bg-[#1FB858]"
+          onClick={handlePlaceOrder}
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1FB858] active:scale-[0.98]"
         >
-          <MessageCircle className="h-4 w-4" />
-          Order Enquiry on WhatsApp
+          <MessageCircle className="h-4 w-4 fill-white" />
+          PLACE YOUR ORDER
         </button>
+
+        {whatsAppLaunched && (
+          <p className="rounded-xl bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-800 ring-1 ring-emerald-200">
+            WhatsApp opened with your complete bag details. Press <strong>Send</strong> inside WhatsApp to confirm your order with {settings.shopName}.
+          </p>
+        )}
+
+        <p className="text-center text-[11px] leading-relaxed text-slate-500">
+          Opens WhatsApp ({settings.whatsappDisplay}) with your items — no account or login needed. Your bag stays saved here.
+        </p>
 
         <Link to="/products" className="block text-center text-xs font-semibold text-brass-600 hover:underline">
           Continue Shopping
@@ -180,7 +255,7 @@ function CartRow({ line, onQuantityChange, onRemove }: CartRowProps) {
           <span className="rounded bg-slate-100 px-2 py-0.5 font-medium">Size: {selectedSize}</span>
         </div>
         <p className="text-xs font-medium text-slate-500">
-          Men&apos;s Denim • Confirm availability &amp; dispatch on WhatsApp
+          {formatINR(product.price)} per pair
         </p>
 
         <div className="flex flex-wrap items-center gap-4 pt-1">

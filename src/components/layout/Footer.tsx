@@ -31,7 +31,7 @@ export default function Footer() {
               <BrandLogo variant="light" />
             </Link>
             <p className="text-sm leading-relaxed text-slate-300">
-              {settings.shopName} crafts contemporary men&apos;s jeans tailored for everyday fit—spanning Wide Leg, Bootcut, Straight Fit, Slim Fit, Baggy, and Skinny Fit denim.
+              {settings.shopName} crafts contemporary men&apos;s jeans tailored for everyday fit—spanning Wide Leg, Bootcut, Straight Fit, Slim Fit, and Baggy denim.
             </p>
             <button
               type="button"
