@@ -64,7 +64,7 @@ export default function Header() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-[#E5DED2] bg-[#FCFAF6]/95 backdrop-blur">
-      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-2.5 gap-y-2 px-3 py-2.5 sm:gap-x-3 md:flex-nowrap md:px-6 md:py-3">
+      <div className="mx-auto flex max-w-[1400px] flex-wrap items-center gap-x-1.5 gap-y-2 px-3 py-2.5 sm:gap-x-3 md:flex-nowrap md:px-6 md:py-3">
         {/* Brand Logo (Left) */}
         <Link to="/" className="shrink-0 focus:outline-none">
           <BrandLogo variant="dark" compact />
@@ -74,7 +74,7 @@ export default function Header() {
         <Link
           to="/"
           aria-current={isHome ? 'page' : undefined}
-          className={`inline-flex shrink-0 items-center gap-1.5 rounded-lg border px-2.5 py-1.5 text-xs font-semibold tracking-wide transition sm:px-3 ${
+          className={`inline-flex shrink-0 items-center gap-1 rounded-lg border px-2 py-1.5 text-[11px] font-semibold tracking-wide transition sm:gap-1.5 sm:px-3 sm:text-xs ${
             isHome
               ? 'border-[#39332D] bg-[#39332D] text-[#FCFAF6]'
               : 'border-[#E5DED2] bg-[#F7F3EB] text-[#292722] hover:border-[#777168]'
@@ -94,7 +94,7 @@ export default function Header() {
           <Link
             to="/cart"
             aria-label={`Shopping bag, ${itemCount} items`}
-            className="relative inline-flex items-center gap-1.5 rounded-lg bg-[#39332D] px-2.5 py-1.5 text-xs font-semibold text-[#FCFAF6] transition hover:bg-[#292722] sm:px-3 sm:py-2"
+            className="relative inline-flex h-8 items-center gap-1.5 rounded-lg bg-[#39332D] px-2 text-xs font-semibold text-[#FCFAF6] transition hover:bg-[#292722] sm:h-9 sm:px-3"
           >
             <ShoppingBag className="h-4 w-4" />
             <span className="hidden sm:inline">Bag</span>
@@ -111,7 +111,7 @@ export default function Header() {
               aria-label="Open navigation menu"
               aria-expanded={menuOpen}
               aria-haspopup="menu"
-              className="flex h-9 w-9 items-center justify-center rounded-lg border border-[#E5DED2] bg-[#F7F3EB] text-[#292722] transition hover:border-[#777168]"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#E5DED2] bg-[#F7F3EB] text-[#292722] transition hover:border-[#777168] sm:h-9 sm:w-9"
             >
               <MoreVertical className="h-4 w-4" />
             </button>
