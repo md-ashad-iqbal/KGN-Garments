@@ -85,6 +85,9 @@ export function useAutoSlider({
   }, [paused, dragging, itemCount, intervalMs, stepWidth, trackRef]);
 
   const trackHandlers = {
+    onDragStart: (event: ReactMouseEvent<HTMLDivElement>) => {
+      event.preventDefault();
+    },
     onMouseDown: (event: ReactMouseEvent<HTMLDivElement>) => {
       if (event.button !== 0 || !trackRef.current) return;
       dragState.current = {
