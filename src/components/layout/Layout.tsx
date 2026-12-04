@@ -5,7 +5,7 @@ import FloatingWhatsApp from '@/components/common/FloatingWhatsApp';
 
 export default function Layout() {
   return (
-    <div className="flex min-h-screen flex-col overflow-x-hidden">
+    <div className="flex min-h-screen flex-col overflow-x-clip">
       <Header />
       <main className="mx-auto w-full max-w-[1400px] flex-1 px-4 py-6 md:px-6 md:py-8">
         <Outlet />

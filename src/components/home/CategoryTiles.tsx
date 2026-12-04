@@ -45,7 +45,8 @@ export default function CategoryTiles() {
       <div
         ref={trackRef}
         {...trackHandlers}
-        className={`scrollbar-hide -mx-2 flex gap-4 overflow-x-auto px-2 pb-2 touch-pan-y select-none ${
+        style={{ touchAction: 'pan-x pan-y', WebkitOverflowScrolling: 'touch' }}
+        className={`scrollbar-hide -mx-2 flex snap-x snap-proximity gap-4 overflow-x-auto px-2 pb-2 touch-pan-x touch-pan-y select-none ${
           dragging ? 'cursor-grabbing' : 'cursor-grab'
         }`}
       >
@@ -54,7 +55,7 @@ export default function CategoryTiles() {
             key={category.key}
             to={`/category/${category.key}`}
             draggable={false}
-            className="group flex w-[250px] flex-none flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:w-[270px]"
+            className="group flex w-[250px] flex-none snap-start flex-col overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lift sm:w-[270px]"
           >
             <div className="aspect-[3/4] w-full overflow-hidden bg-slate-100 p-2">
               <ProductImage

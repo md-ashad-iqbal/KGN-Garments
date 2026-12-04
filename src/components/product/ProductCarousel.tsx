@@ -68,12 +68,13 @@ export default function ProductCarousel({
         <div
           ref={trackRef}
           {...trackHandlers}
-          className={`scrollbar-hide -mx-2 flex gap-4 overflow-x-auto px-2 pb-2 touch-pan-y select-none ${
+          style={{ touchAction: 'pan-x pan-y', WebkitOverflowScrolling: 'touch' }}
+          className={`scrollbar-hide -mx-2 flex snap-x snap-proximity gap-4 overflow-x-auto px-2 pb-2 touch-pan-x touch-pan-y select-none ${
             dragging ? 'cursor-grabbing' : 'cursor-grab'
           }`}
         >
           {products.map((product) => (
-            <div key={product.id} className="w-[210px] flex-none sm:w-[240px]">
+            <div key={product.id} className="w-[210px] flex-none snap-start sm:w-[240px]">
               <ProductCard product={product} />
             </div>
           ))}

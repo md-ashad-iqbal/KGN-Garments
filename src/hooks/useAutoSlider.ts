@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import type { MouseEvent as ReactMouseEvent, RefObject } from 'react';
+import type { MouseEvent as ReactMouseEvent, PointerEvent as ReactPointerEvent, RefObject } from 'react';
 
 interface AutoSliderOptions {
   trackRef: RefObject<HTMLDivElement>;
@@ -14,13 +14,13 @@ export function prefersReducedMotion(): boolean {
 }
 
 /**
- * Provides smooth right-to-left horizontal auto-scrolling alongside desktop click-and-drag
- * and natural mobile touch swiping without locking vertical page scrolling.
+ * Combines gentle automatic advancement (when idle) with desktop mouse click-and-drag,
+ * leaving native mobile touch swiping and vertical scrolling completely unobstructed.
  */
 export function useAutoSlider({
   trackRef,
   itemCount,
-  intervalMs = 4200,
+  intervalMs = 4500,
   stepWidth = 256,
 }: AutoSliderOptions) {
   const [paused, setPaused] = useState(false);
@@ -33,7 +33,7 @@ export function useAutoSlider({
   });
   const resumeTimerRef = useRef<number | null>(null);
 
-  const pauseTemporarily = (ms = 3500) => {
+  const pauseTemporarily = (ms = 6000) => {
     setPaused(true);
     if (resumeTimerRef.current !== null) window.clearTimeout(resumeTimerRef.current);
     resumeTimerRef.current = window.setTimeout(() => {
@@ -43,7 +43,8 @@ export function useAutoSlider({
   };
 
   useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
+    const handlePointerMove = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse') return;
       const state = dragState.current;
       const track = trackRef.current;
       if (!state.active || !track) return;
@@ -52,18 +53,20 @@ export function useAutoSlider({
       track.scrollLeft = state.startScroll - delta;
     };
 
-    const handleMouseUp = () => {
-      if (!dragState.current.active) return;
+    const handlePointerUp = (event: PointerEvent) => {
+      if (event.pointerType !== 'mouse' || !dragState.current.active) return;
       dragState.current.active = false;
       setDragging(false);
-      pauseTemporarily(3000);
+      pauseTemporarily(4000);
     };
 
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('mouseup', handleMouseUp);
+    window.addEventListener('pointermove', handlePointerMove);
+    window.addEventListener('pointerup', handlePointerUp);
+    window.addEventListener('pointercancel', handlePointerUp);
     return () => {
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('mouseup', handleMouseUp);
+      window.removeEventListener('pointermove', handlePointerMove);
+      window.removeEventListener('pointerup', handlePointerUp);
+      window.removeEventListener('pointercancel', handlePointerUp);
       if (resumeTimerRef.current !== null) window.clearTimeout(resumeTimerRef.current);
     };
   }, [trackRef]);
@@ -88,8 +91,9 @@ export function useAutoSlider({
     onDragStart: (event: ReactMouseEvent<HTMLDivElement>) => {
       event.preventDefault();
     },
-    onMouseDown: (event: ReactMouseEvent<HTMLDivElement>) => {
-      if (event.button !== 0 || !trackRef.current) return;
+    // Mouse-only custom drag so touch & pen events use 100% native OS momentum scrolling
+    onPointerDown: (event: ReactPointerEvent<HTMLDivElement>) => {
+      if (event.pointerType !== 'mouse' || event.button !== 0 || !trackRef.current) return;
       dragState.current = {
         active: true,
         startX: event.clientX,
@@ -116,8 +120,12 @@ export function useAutoSlider({
       onMouseLeave: () => {
         if (!dragState.current.active) setPaused(false);
       },
-      onTouchStart: () => setPaused(true),
-      onTouchEnd: () => pauseTemporarily(3500),
+      onTouchStart: () => {
+        if (resumeTimerRef.current !== null) window.clearTimeout(resumeTimerRef.current);
+        setPaused(true);
+      },
+      onTouchEnd: () => pauseTemporarily(7000),
+      onTouchCancel: () => pauseTemporarily(7000),
     },
   };
 }
