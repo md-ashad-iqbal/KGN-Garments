@@ -23,7 +23,7 @@ export default function ProductCarouselSection({
 
   if (error) {
     return (
-      <section className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/70">
+      <section className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
         <h2 className="section-title">{title}</h2>
         <p className="mt-3 text-sm text-rose-700">We could not load this section. Please refresh the page.</p>
       </section>

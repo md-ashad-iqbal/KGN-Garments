@@ -46,15 +46,15 @@ export default function ProductReviews({ product }: ProductReviewsProps) {
   };
 
   return (
-    <section aria-labelledby="customer-reviews" className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/70">
+    <section aria-labelledby="customer-reviews" className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
       <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
         <div>
           <h2 id="customer-reviews" className="section-title">Customer reviews</h2>
           <div className="mt-2 flex items-center gap-3">
-            <span className="text-3xl font-bold text-slate-900">{product.rating.toFixed(1)}</span>
+            <span className="text-3xl font-bold text-[#292722]">{product.rating.toFixed(1)}</span>
             <div>
               <Rating value={product.rating} />
-              <p className="mt-1 text-sm text-slate-600">
+              <p className="mt-1 text-sm text-[#777168]">
                 {(product.reviewCount + userReviews.length).toLocaleString('en-IN')} global ratings
               </p>
             </div>
@@ -65,7 +65,7 @@ export default function ProductReviews({ product }: ProductReviewsProps) {
           <button
             type="button"
             onClick={() => setFormOpen((prev) => !prev)}
-            className="flex items-center justify-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-xs font-bold text-slate-800 transition hover:bg-slate-50 shadow-xs"
+            className="flex items-center justify-center gap-1.5 rounded-lg border border-[#E5DED2] bg-[#FCFAF6] px-4 py-2 text-xs font-bold text-[#292722] transition hover:bg-[#F7F3EB] shadow-xs"
           >
             <MessageSquarePlus className="h-4 w-4 text-amber-600" />
             {formOpen ? 'Close Review Form' : 'Write a customer review'}
@@ -74,11 +74,11 @@ export default function ProductReviews({ product }: ProductReviewsProps) {
       </div>
 
       {formOpen && (
-        <form onSubmit={handleAddReview} className="mt-6 rounded-xl bg-slate-50 p-5 ring-1 ring-slate-200 space-y-4">
-          <h3 className="text-sm font-bold text-slate-900">Write your review</h3>
+        <form onSubmit={handleAddReview} className="mt-6 rounded-xl bg-[#F7F3EB] p-5 ring-1 ring-[#E5DED2] space-y-4">
+          <h3 className="text-sm font-bold text-[#292722]">Write your review</h3>
           
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Rating</label>
+            <label className="block text-xs font-semibold text-[#292722]">Rating</label>
             <div className="mt-1 flex items-center gap-1">
               {[1, 2, 3, 4, 5].map((star) => (
                 <button
@@ -95,43 +95,43 @@ export default function ProductReviews({ product }: ProductReviewsProps) {
                   />
                 </button>
               ))}
-              <span className="ml-2 text-xs font-bold text-slate-700">{rating} out of 5 stars</span>
+              <span className="ml-2 text-xs font-bold text-[#292722]">{rating} out of 5 stars</span>
             </div>
           </div>
 
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Your name (optional)</label>
+              <label className="block text-xs font-semibold text-[#292722]">Your name (optional)</label>
               <input
                 type="text"
                 value={author}
                 onChange={(e) => setAuthor(e.target.value)}
                 placeholder="e.g. Rahul S."
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-amber-500 focus:outline-hidden"
+                className="mt-1 w-full rounded-md border border-[#E5DED2] bg-[#FCFAF6] px-3 py-1.5 text-xs text-[#292722] focus:border-amber-500 focus:outline-hidden"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700">Review headline</label>
+              <label className="block text-xs font-semibold text-[#292722]">Review headline</label>
               <input
                 type="text"
                 required
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 placeholder="What's most important to know?"
-                className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-amber-500 focus:outline-hidden"
+                className="mt-1 w-full rounded-md border border-[#E5DED2] bg-[#FCFAF6] px-3 py-1.5 text-xs text-[#292722] focus:border-amber-500 focus:outline-hidden"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700">Detailed written review</label>
+            <label className="block text-xs font-semibold text-[#292722]">Detailed written review</label>
             <textarea
               required
               rows={3}
               value={body}
               onChange={(e) => setBody(e.target.value)}
               placeholder="What did you like or dislike? What did you use this product for?"
-              className="mt-1 w-full rounded-md border border-slate-300 bg-white px-3 py-1.5 text-xs text-slate-900 focus:border-amber-500 focus:outline-hidden"
+              className="mt-1 w-full rounded-md border border-[#E5DED2] bg-[#FCFAF6] px-3 py-1.5 text-xs text-[#292722] focus:border-amber-500 focus:outline-hidden"
             />
           </div>
 
@@ -139,7 +139,7 @@ export default function ProductReviews({ product }: ProductReviewsProps) {
             <button
               type="button"
               onClick={() => setFormOpen(false)}
-              className="rounded-lg border border-slate-300 bg-white px-4 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-100"
+              className="rounded-lg border border-[#E5DED2] bg-[#FCFAF6] px-4 py-1.5 text-xs font-medium text-[#292722] hover:bg-[#EFE9DD]"
             >
               Cancel
             </button>
@@ -153,8 +153,8 @@ export default function ProductReviews({ product }: ProductReviewsProps) {
         </form>
       )}
 
-      <div className="mt-6 divide-y divide-slate-200">
-        {loading && <p className="py-4 text-sm text-slate-500">Loading reviews...</p>}
+      <div className="mt-6 divide-y divide-[#E5DED2]">
+        {loading && <p className="py-4 text-sm text-[#777168]">Loading reviews...</p>}
         {error && <p className="py-4 text-sm text-rose-700">Reviews could not be loaded.</p>}
         {allReviews.map((review) => (
           <article key={review.id} className="py-5">
@@ -167,10 +167,10 @@ export default function ProductReviews({ product }: ProductReviewsProps) {
                   />
                 ))}
               </div>
-              <h3 className="text-sm font-semibold text-slate-900">{review.title}</h3>
+              <h3 className="text-sm font-semibold text-[#292722]">{review.title}</h3>
             </div>
-            <p className="mt-2 text-sm leading-relaxed text-slate-700">{review.body}</p>
-            <p className="mt-2 text-xs text-slate-500">
+            <p className="mt-2 text-sm leading-relaxed text-[#292722]">{review.body}</p>
+            <p className="mt-2 text-xs text-[#777168]">
               {review.author} | {review.daysAgo === 0 ? 'Today' : `${review.daysAgo} days ago`}
             </p>
           </article>

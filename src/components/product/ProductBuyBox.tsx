@@ -63,39 +63,32 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
   };
 
   return (
-    <div className="space-y-5 rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/80">
+    <div className="space-y-5 rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] p-6 shadow-card">
       {/* Price & Discount */}
       <div>
         <div className="flex flex-wrap items-baseline gap-x-2.5">
-          <span className="text-3xl font-bold text-navy-900">{formatINR(product.price)}</span>
+          <span className="text-3xl font-bold text-[#292722]">{formatINR(product.price)}</span>
           {product.originalPrice > product.price && (
-            <span className="text-sm text-slate-400 line-through">
+            <span className="text-sm text-[#777168] line-through">
               {formatINR(product.originalPrice)}
             </span>
           )}
           {discount > 0 && (
-            <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
+            <span className="rounded-md bg-[#EFE9DD] px-2 py-0.5 text-xs font-semibold text-[#39332D]">
               {discount}% OFF
             </span>
           )}
         </div>
-        <p className="mt-1 text-[11px] text-slate-500">
-          Men&apos;s denim catalogue price • Confirm waist availability &amp; dispatch via WhatsApp
-        </p>
-      </div>
-
-      {/* Catalogue Fit Pill */}
-      <div>
-        <span className="inline-flex items-center rounded-full bg-denim-50 px-3 py-1 text-xs font-semibold text-navy-900 ring-1 ring-slate-200">
+        <p className="mt-1.5 text-[11px] text-[#777168]">
           Men&apos;s {CATEGORY_LABELS[product.category] || product.fit} • Sizes {sizes.join('–')}
-        </span>
+        </p>
       </div>
 
       {/* Colour Selection */}
       <div>
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold uppercase tracking-wider text-slate-500">Colour</span>
-          <span className="font-semibold text-navy-900">{selectedColor}</span>
+          <span className="font-bold uppercase tracking-wider text-[#777168]">Colour</span>
+          <span className="font-semibold text-[#292722]">{selectedColor}</span>
         </div>
         <div className="mt-2.5 flex flex-wrap gap-2">
           {colors.map((color) => {
@@ -105,18 +98,18 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
                 key={color}
                 type="button"
                 onClick={() => setSelectedColor(color)}
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-semibold transition ${
+                className={`inline-flex items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
                   active
-                    ? 'border-navy-900 bg-navy-900 text-white shadow-sm'
-                    : 'border-slate-300 bg-white text-slate-700 hover:border-slate-500'
+                    ? 'border-[#39332D] bg-[#39332D] text-[#FCFAF6]'
+                    : 'border-[#E5DED2] bg-[#F7F3EB] text-[#292722] hover:border-[#777168]'
                 }`}
               >
                 <span
-                  className="h-3.5 w-3.5 rounded-full border border-white/40 ring-1 ring-black/15"
-                  style={{ backgroundColor: COLOR_SWATCH_MAP[color] || '#3B6BA5' }}
+                  className="h-3 w-3 rounded-full border border-black/15"
+                  style={{ backgroundColor: COLOR_SWATCH_MAP[color] || '#39332D' }}
                 />
                 <span>{color}</span>
-                {active && <Check className="h-3 w-3 text-brass-400" />}
+                {active && <Check className="h-3 w-3" />}
               </button>
             );
           })}
@@ -126,8 +119,8 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
       {/* Waist Size Selection */}
       <div>
         <div className="flex items-center justify-between text-xs">
-          <span className="font-bold uppercase tracking-wider text-slate-500">Waist Size</span>
-          <span className="font-semibold text-navy-900">Size {selectedSize}</span>
+          <span className="font-bold uppercase tracking-wider text-[#777168]">Waist Size</span>
+          <span className="font-semibold text-[#292722]">Size {selectedSize}</span>
         </div>
         <div className="mt-2.5 grid grid-cols-6 gap-2">
           {sizes.map((size) => {
@@ -137,10 +130,10 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
                 key={size}
                 type="button"
                 onClick={() => setSelectedSize(size)}
-                className={`rounded-lg border py-2 text-xs font-bold transition ${
+                className={`rounded-lg border py-2 text-xs font-semibold transition ${
                   active
-                    ? 'border-navy-900 bg-navy-900 text-white shadow-sm'
-                    : 'border-slate-300 bg-white text-slate-800 hover:border-navy-900'
+                    ? 'border-[#39332D] bg-[#39332D] text-[#FCFAF6]'
+                    : 'border-[#E5DED2] bg-[#F7F3EB] text-[#292722] hover:border-[#777168]'
                 }`}
               >
                 {size}
@@ -151,12 +144,12 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
       </div>
 
       {/* Quantity */}
-      <label className="flex items-center justify-between rounded-xl bg-slate-50 px-3.5 py-2.5 text-sm text-slate-700 ring-1 ring-slate-200">
-        <span className="text-xs font-bold uppercase tracking-wider text-slate-500">Quantity</span>
+      <label className="flex items-center justify-between rounded-lg border border-[#E5DED2] bg-[#F7F3EB] px-3.5 py-2 text-sm text-[#292722]">
+        <span className="text-xs font-bold uppercase tracking-wider text-[#777168]">Quantity</span>
         <select
           value={Math.min(quantity, maxQuantity)}
           onChange={(event) => setQuantity(Number(event.target.value))}
-          className="rounded-lg border border-slate-300 bg-white px-3 py-1 text-sm font-semibold focus:border-navy-900 focus:outline-none"
+          className="rounded-md border border-[#E5DED2] bg-[#FCFAF6] px-3 py-1 text-sm font-semibold text-[#292722] focus:border-[#39332D] focus:outline-none"
         >
           {Array.from({ length: maxQuantity }, (_, index) => index + 1).map((value) => (
             <option key={value} value={value}>
@@ -166,7 +159,7 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
         </select>
       </label>
 
-      {/* Primary Actions */}
+      {/* Primary Action + Clean Compact Secondary Pair */}
       <div className="space-y-2.5">
         <button
           type="button"
@@ -175,42 +168,44 @@ export default function ProductBuyBox({ product }: ProductBuyBoxProps) {
           }
           className="btn-primary w-full py-3"
         >
-          <ShoppingBag className="h-4 w-4 text-brass-400" />
+          <ShoppingBag className="h-4 w-4" />
           Add to Shopping Bag
         </button>
 
-        <button
-          type="button"
-          onClick={handleBuyNow}
-          className="btn-accent w-full py-3"
-        >
-          Buy Now
-        </button>
+        <div className="grid grid-cols-2 gap-2">
+          <button
+            type="button"
+            onClick={handleBuyNow}
+            className="btn-secondary w-full py-2.5 text-xs"
+          >
+            Buy Now
+          </button>
 
-        <button
-          type="button"
-          onClick={handleWhatsAppEnquiry}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#1FB858] active:scale-[0.98]"
-        >
-          <MessageCircle className="h-4 w-4 fill-white" />
-          Enquire / Order on WhatsApp
-        </button>
+          <button
+            type="button"
+            onClick={handleWhatsAppEnquiry}
+            className="btn-secondary w-full py-2.5 text-xs"
+          >
+            <MessageCircle className="h-3.5 w-3.5" />
+            WhatsApp Ask
+          </button>
+        </div>
 
         <WishlistButton product={product} variant="button" />
       </div>
 
       {/* Store & Delivery Info */}
-      <div className="space-y-2.5 border-t border-slate-200 pt-4 text-xs text-slate-600">
+      <div className="space-y-2 border-t border-[#E5DED2] pt-4 text-xs text-[#777168]">
         <p className="flex items-start gap-2">
-          <Truck className="mt-0.5 h-4 w-4 flex-none text-brass-600" />
+          <Truck className="mt-0.5 h-4 w-4 flex-none text-[#777168]" />
           <span>
             Dispatch &amp; Store Pickup confirmed via WhatsApp • Free shipping ₹{settings.freeDeliveryThreshold}+
           </span>
         </p>
         <div className="flex items-start gap-2">
-          <ShieldCheck className="mt-0.5 h-4 w-4 flex-none text-emerald-700" />
+          <ShieldCheck className="mt-0.5 h-4 w-4 flex-none text-[#777168]" />
           <div>
-            <p className="font-medium text-slate-700">
+            <p className="font-medium text-[#292722]">
               Sold by {settings.shopName} • Okhla, New Delhi
             </p>
             <div className="mt-1">

@@ -31,18 +31,18 @@ export default function ProductDetails() {
   if (product.loading) {
     return (
       <div className="grid gap-8 lg:grid-cols-[1fr_390px]" aria-busy="true">
-        <div className="aspect-[4/5] animate-pulse rounded-2xl bg-slate-200" />
-        <div className="h-[520px] animate-pulse rounded-2xl bg-slate-200" />
+        <div className="aspect-[4/5] animate-pulse rounded-2xl bg-[#E5DED2]" />
+        <div className="h-[520px] animate-pulse rounded-2xl bg-[#E5DED2]" />
       </div>
     );
   }
 
   if (product.error || !current) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-card ring-1 ring-slate-200/70">
-        <PackageSearch className="mx-auto h-10 w-10 text-slate-400" />
+      <div className="mx-auto max-w-lg rounded-2xl bg-[#FCFAF6] p-10 text-center shadow-card ring-1 ring-[#E5DED2]">
+        <PackageSearch className="mx-auto h-10 w-10 text-[#777168]" />
         <h1 className="mt-4 font-serif text-xl font-bold text-navy-900">We could not find those jeans</h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-[#777168]">
           This listing may have been unpublished or removed by the store owner.
         </p>
         <Link to="/products" className="btn-primary mt-6">
@@ -57,7 +57,7 @@ export default function ProductDetails() {
 
   return (
     <div className="space-y-8">
-      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-slate-500">
+      <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-1.5 text-xs font-medium text-[#777168]">
         <Link to="/" className="hover:text-navy-900 hover:underline">Home</Link>
         <ChevronRight className="h-3.5 w-3.5" />
         <Link to={`/category/${current.category}`} className="hover:text-navy-900 hover:underline">
@@ -69,30 +69,30 @@ export default function ProductDetails() {
 
       <div className="grid gap-8 lg:grid-cols-[1fr_390px]">
         <div className="space-y-8">
-          <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/80 sm:p-6">
+          <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2] sm:p-6">
             <ProductGallery images={current.images} name={current.name} />
           </div>
 
-          <section className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/80">
+          <section className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
             <h2 className="section-title text-xl">Denim Details &amp; Fabric</h2>
-            <p className="mt-4 text-sm leading-relaxed text-slate-700">{current.description}</p>
+            <p className="mt-4 text-sm leading-relaxed text-[#292722]">{current.description}</p>
 
             <div className="mt-5 grid gap-3 sm:grid-cols-2">
-              <div className="rounded-xl bg-slate-50 p-3.5 ring-1 ring-slate-200">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fabric</p>
+              <div className="rounded-xl bg-[#F7F3EB] p-3.5 ring-1 ring-[#E5DED2]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#777168]">Fabric</p>
                 <p className="mt-1 text-sm font-semibold text-navy-900">{current.fabric}</p>
               </div>
-              <div className="rounded-xl bg-slate-50 p-3.5 ring-1 ring-slate-200">
-                <p className="text-[11px] font-bold uppercase tracking-wider text-slate-400">Silhouette / Fit</p>
+              <div className="rounded-xl bg-[#F7F3EB] p-3.5 ring-1 ring-[#E5DED2]">
+                <p className="text-[11px] font-bold uppercase tracking-wider text-[#777168]">Silhouette / Fit</p>
                 <p className="mt-1 text-sm font-semibold text-navy-900">{current.fit}</p>
               </div>
             </div>
 
             {specEntries.length > 0 && (
-              <dl className="mt-6 divide-y divide-slate-200 overflow-hidden rounded-xl ring-1 ring-slate-200">
+              <dl className="mt-6 divide-y divide-[#E5DED2] overflow-hidden rounded-xl ring-1 ring-[#E5DED2]">
                 {specEntries.map(([label, value]) => (
-                  <div key={label} className="grid grid-cols-2 gap-4 bg-white px-4 py-3 text-sm even:bg-slate-50">
-                    <dt className="font-medium text-slate-600">{label}</dt>
+                  <div key={label} className="grid grid-cols-2 gap-4 bg-[#FCFAF6] px-4 py-3 text-sm even:bg-[#F7F3EB]">
+                    <dt className="font-medium text-[#777168]">{label}</dt>
                     <dd className="text-navy-900 font-medium">{value}</dd>
                   </div>
                 ))}
@@ -109,7 +109,7 @@ export default function ProductDetails() {
               <span className="rounded-full bg-brass-100 px-3 py-0.5 text-[11px] font-bold uppercase tracking-wider text-brass-600">
                 {categoryLabel}
               </span>
-              <span className="text-xs font-semibold text-slate-500">{current.brand}</span>
+              <span className="text-xs font-semibold text-[#777168]">{current.brand}</span>
             </div>
             <h1 className="mt-2 font-serif text-2xl font-bold leading-tight text-navy-900 md:text-3xl">
               {current.name}

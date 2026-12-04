@@ -123,11 +123,11 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
-        className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl bg-slate-50 ring-1 ring-slate-200 select-none touch-pan-y md:aspect-auto md:h-[540px]"
+        className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] select-none touch-pan-y md:aspect-auto md:h-[540px]"
       >
         <div
           onClick={() => hasImage && (zoom === 1 ? setLightboxOpen(true) : resetZoom())}
-          className={`h-full w-full p-2 transition-transform duration-200 ease-out ${
+          className={`h-full w-full bg-[#F7F3EB] p-2 transition-transform duration-200 ease-out ${
             !hasImage ? '' : zoom > 1 ? 'cursor-zoom-out' : 'cursor-zoom-in'
           }`}
           style={{
@@ -146,7 +146,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
 
         {hasImage && (
           <div className="absolute bottom-3 left-3 right-3 z-10 flex flex-wrap items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-1 rounded-full bg-navy-900/85 px-2.5 py-1.5 text-white backdrop-blur">
+            <div className="inline-flex items-center gap-1 rounded-full bg-[#292722]/90 px-2.5 py-1.5 text-[#FCFAF6] backdrop-blur">
               <button
                 type="button"
                 onClick={() => adjustZoom(-0.5)}
@@ -184,7 +184,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
               type="button"
               onClick={() => setLightboxOpen(true)}
               aria-label="Open full-screen image viewer"
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-3 py-1.5 text-[11px] font-bold text-navy-900 shadow-sm backdrop-blur hover:bg-white"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#E5DED2] bg-[#FCFAF6]/95 px-3 py-1.5 text-[11px] font-semibold text-[#292722] shadow-sm backdrop-blur hover:bg-[#F7F3EB]"
             >
               <Expand className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Enlarge</span>
@@ -194,8 +194,8 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
       </div>
 
       {hasImage && (
-        <p className="text-[11px] text-slate-500">
-          Tip: Click image to enlarge • Use +/-, mouse wheel, or pinch to inspect complete denim details
+        <p className="text-[11px] text-[#777168]">
+          Tip: Click image to enlarge • Use +/-, mouse wheel, or pinch to inspect denim details
         </p>
       )}
 
@@ -205,7 +205,7 @@ export default function ProductGallery({ images, name }: ProductGalleryProps) {
           role="dialog"
           aria-modal="true"
           aria-label={`${name} full-screen viewer`}
-          className="fixed inset-0 z-50 flex flex-col bg-navy-900/95 text-white backdrop-blur-sm"
+          className="fixed inset-0 z-50 flex flex-col bg-[#292722]/95 text-[#FCFAF6] backdrop-blur-sm"
         >
           <div className="flex items-center justify-between border-b border-white/10 px-4 py-3 sm:px-6">
             <div className="min-w-0">

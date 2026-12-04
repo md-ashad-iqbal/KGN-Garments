@@ -62,7 +62,7 @@ export default function SearchBar() {
       ref={containerRef}
       onSubmit={submit}
       role="search"
-      className="relative flex w-full items-stretch overflow-visible rounded-full border border-slate-300 bg-slate-50 transition focus-within:border-navy-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-navy-900/10"
+      className="relative flex w-full items-stretch overflow-visible rounded-lg border border-[#E5DED2] bg-[#F7F3EB] transition focus-within:border-[#39332D] focus-within:bg-[#FCFAF6]"
       onBlur={(event) => {
         if (!containerRef.current?.contains(event.relatedTarget as Node | null)) setOpen(false);
       }}
@@ -74,7 +74,7 @@ export default function SearchBar() {
         id="search-category"
         value={category}
         onChange={(event) => setCategory(event.target.value)}
-        className="hidden max-w-[10.5rem] cursor-pointer rounded-l-full border-r border-slate-200 bg-transparent pl-3.5 pr-2 text-xs font-semibold text-slate-700 focus:outline-none md:block"
+        className="hidden max-w-[9.5rem] cursor-pointer rounded-l-lg border-r border-[#E5DED2] bg-transparent pl-3 pr-2 text-xs font-semibold text-[#292722] focus:outline-none md:block"
       >
         <option value="">All Jeans</option>
         {CATEGORIES.map((item) => (
@@ -96,10 +96,10 @@ export default function SearchBar() {
           onKeyDown={(event) => {
             if (event.key === 'Escape') setOpen(false);
           }}
-          placeholder="Search wide leg, bootcut, baggy, black, sky blue..."
+          placeholder="Search wide leg, bootcut, baggy, black..."
           aria-label="Search jeans"
           aria-autocomplete="list"
-          className="h-10 w-full bg-transparent px-4 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none [&::-webkit-search-cancel-button]:hidden"
+          className="h-9 w-full bg-transparent px-3 text-sm text-[#292722] placeholder:text-[#777168] focus:outline-none [&::-webkit-search-cancel-button]:hidden"
         />
         {query && (
           <button
@@ -109,9 +109,9 @@ export default function SearchBar() {
               setSuggestions([]);
             }}
             aria-label="Clear search"
-            className="mr-1 rounded-full p-1 text-slate-500 transition hover:bg-slate-200 hover:text-slate-800"
+            className="mr-1 rounded-md p-1 text-[#777168] transition hover:bg-[#E5DED2]/60 hover:text-[#292722]"
           >
-            <X className="h-4 w-4" />
+            <X className="h-3.5 w-3.5" />
           </button>
         )}
       </div>
@@ -119,13 +119,13 @@ export default function SearchBar() {
       <button
         type="submit"
         aria-label="Search"
-        className="m-1 flex h-8 w-9 items-center justify-center rounded-full bg-navy-900 text-white transition hover:bg-navy-800"
+        className="m-1 flex h-7 w-8 items-center justify-center rounded-md bg-[#39332D] text-[#FCFAF6] transition hover:bg-[#292722]"
       >
-        <Search className="h-4 w-4" />
+        <Search className="h-3.5 w-3.5" />
       </button>
 
       {showSuggestions && (
-        <ul className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-slate-200 bg-white py-1.5 shadow-lift">
+        <ul className="absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-xl border border-[#E5DED2] bg-[#FCFAF6] py-1.5 shadow-lift">
           {suggestions.map((product) => (
             <li key={product.id}>
               <button
@@ -135,16 +135,16 @@ export default function SearchBar() {
                   setOpen(false);
                   navigate(`/products/${product.id}`);
                 }}
-                className="flex w-full items-center gap-3 px-4 py-2 text-left transition hover:bg-slate-50"
+                className="flex w-full items-center gap-3 px-4 py-2 text-left transition hover:bg-[#F7F3EB]"
               >
                 <ProductImage
                   src={product.images[0]}
                   alt=""
-                  className="h-11 w-11 flex-none rounded-lg bg-slate-100"
+                  className="h-11 w-11 flex-none rounded-lg bg-[#EFE9DD]"
                 />
                 <span className="min-w-0 flex-1">
-                  <span className="block truncate text-sm font-semibold text-slate-900">{product.name}</span>
-                  <span className="text-xs text-slate-500">
+                  <span className="block truncate text-sm font-semibold text-[#292722]">{product.name}</span>
+                  <span className="text-xs text-[#777168]">
                     {product.fit} • {formatINR(product.price)}
                   </span>
                 </span>
@@ -156,7 +156,7 @@ export default function SearchBar() {
               type="button"
               onMouseDown={(event) => event.preventDefault()}
               onClick={() => submit()}
-              className="w-full border-t border-slate-100 px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-navy-900 hover:bg-slate-50"
+              className="w-full border-t border-[#E5DED2] px-4 py-2.5 text-left text-xs font-bold uppercase tracking-wider text-navy-900 hover:bg-[#F7F3EB]"
             >
               View all results for &ldquo;{query.trim()}&rdquo;
             </button>

@@ -60,40 +60,40 @@ export default function Support() {
 
       {/* Contact Cards */}
       <section className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/80">
+        <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
           <Phone className="h-5 w-5 text-brass-600" />
           <h2 className="mt-3 text-sm font-bold text-navy-900">WhatsApp &amp; Phone</h2>
-          <p className="mt-1 text-sm font-semibold text-slate-700">{settings.whatsappDisplay}</p>
+          <p className="mt-1 text-sm font-semibold text-[#292722]">{settings.whatsappDisplay}</p>
         </div>
-        <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/80">
+        <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
           <Mail className="h-5 w-5 text-brass-600" />
           <h2 className="mt-3 text-sm font-bold text-navy-900">Store Email</h2>
-          <p className="mt-1 text-sm text-slate-700">{settings.email}</p>
+          <p className="mt-1 text-sm text-[#292722]">{settings.email}</p>
         </div>
-        <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/80">
+        <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
           <Clock className="h-5 w-5 text-brass-600" />
           <h2 className="mt-3 text-sm font-bold text-navy-900">Store Hours</h2>
-          <p className="mt-1 text-sm text-slate-700">{settings.hours}</p>
+          <p className="mt-1 text-sm text-[#292722]">{settings.hours}</p>
         </div>
-        <div className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/80">
+        <div className="rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2]">
           <MapPin className="h-5 w-5 text-brass-600" />
           <h2 className="mt-3 text-sm font-bold text-navy-900">Address</h2>
-          <p className="mt-1 text-xs leading-relaxed text-slate-700">{settings.address}</p>
+          <p className="mt-1 text-xs leading-relaxed text-[#292722]">{settings.address}</p>
         </div>
       </section>
 
       {/* Enquiry Form + Google Maps */}
       <div className="grid gap-8 lg:grid-cols-2">
         {/* Enquiry Form */}
-        <section className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/80 sm:p-8">
+        <section className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2] sm:p-8">
           <h2 className="font-serif text-2xl font-bold text-navy-900">Send an Enquiry</h2>
-          <p className="mt-1 text-xs text-slate-500">
+          <p className="mt-1 text-xs text-[#777168]">
             Enquiries are logged directly in our store dashboard for prompt follow-up.
           </p>
 
           <form onSubmit={handleSubmitEnquiry} className="mt-6 space-y-4">
             <div>
-              <label className="block text-xs font-bold text-slate-700" htmlFor="enq-name">
+              <label className="block text-xs font-bold text-[#292722]" htmlFor="enq-name">
                 Full Name *
               </label>
               <input
@@ -103,13 +103,13 @@ export default function Support() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Your name"
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#E5DED2] px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none"
               />
             </div>
 
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
-                <label className="block text-xs font-bold text-slate-700" htmlFor="enq-phone">
+                <label className="block text-xs font-bold text-[#292722]" htmlFor="enq-phone">
                   Phone / WhatsApp Number *
                 </label>
                 <input
@@ -119,11 +119,11 @@ export default function Support() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98XXXXXXXX"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#E5DED2] px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none"
                 />
               </div>
               <div>
-                <label className="block text-xs font-bold text-slate-700" htmlFor="enq-email">
+                <label className="block text-xs font-bold text-[#292722]" htmlFor="enq-email">
                   Email (optional)
                 </label>
                 <input
@@ -132,13 +132,13 @@ export default function Support() {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none"
+                  className="mt-1 w-full rounded-xl border border-[#E5DED2] px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-bold text-slate-700" htmlFor="enq-msg">
+              <label className="block text-xs font-bold text-[#292722]" htmlFor="enq-msg">
                 Message / Fit &amp; Size Question *
               </label>
               <textarea
@@ -148,7 +148,7 @@ export default function Support() {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell us the jeans fit, colour, or waist size you are looking for..."
-                className="mt-1 w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none"
+                className="mt-1 w-full rounded-xl border border-[#E5DED2] px-3.5 py-2.5 text-sm focus:border-navy-900 focus:outline-none"
               />
             </div>
 
@@ -166,7 +166,7 @@ export default function Support() {
                       'Hello KGN GARMENTS, I would like to enquire about your jeans collection.',
                   })
                 }
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#1FB858]"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#39332D] px-5 py-2.5 text-sm font-bold text-white hover:bg-[#292722]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Chat on WhatsApp
@@ -178,11 +178,11 @@ export default function Support() {
         {/* Google Map */}
         <section
           id="store-map"
-          className="scroll-mt-32 flex flex-col overflow-hidden rounded-2xl bg-white shadow-card ring-1 ring-slate-200/80"
+          className="scroll-mt-32 flex flex-col overflow-hidden rounded-2xl bg-[#FCFAF6] shadow-card ring-1 ring-[#E5DED2]"
         >
           <div className="p-6 pb-4">
             <h2 className="font-serif text-2xl font-bold text-navy-900">Find Us in Batla House</h2>
-            <p className="mt-1 text-xs leading-relaxed text-slate-600">{settings.mapsAddress}</p>
+            <p className="mt-1 text-xs leading-relaxed text-[#777168]">{settings.mapsAddress}</p>
             <div className="mt-4 flex flex-wrap gap-2.5">
               <a
                 href={getGoogleMapsDirectionsUrl(settings.mapsAddress)}
@@ -203,7 +203,7 @@ export default function Support() {
               </a>
             </div>
           </div>
-          <div className="min-h-[300px] flex-1 bg-slate-100">
+          <div className="min-h-[300px] flex-1 bg-[#EFE9DD]">
             <iframe
               title="KGN GARMENTS Batla House Okhla Map"
               src={getGoogleMapsEmbedUrl(settings.mapsAddress)}
@@ -216,9 +216,9 @@ export default function Support() {
       </div>
 
       {/* Store Policies */}
-      <section id="shipping" className="scroll-mt-32 rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/80">
+      <section id="shipping" className="scroll-mt-32 rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
         <h2 className="font-serif text-xl font-bold text-navy-900">Delivery &amp; Size Exchange Policy</h2>
-        <div className="mt-3 space-y-2 text-sm text-slate-600">
+        <div className="mt-3 space-y-2 text-sm text-[#777168]">
           <p>
             Orders of ₹{settings.freeDeliveryThreshold} or more qualify for complimentary delivery. Orders below that include a standard ₹{settings.standardDeliveryCharge} delivery fee.
           </p>

@@ -9,31 +9,31 @@
   }
 
   body {
-    @apply bg-[#FAF9F6] text-slate-900 font-sans leading-[1.5] antialiased;
+    @apply bg-[#F7F3EB] text-[#292722] font-sans leading-[1.5] antialiased;
   }
 
   h1,
   h2,
   h3 {
-    @apply leading-[1.2];
+    @apply leading-[1.2] text-[#292722];
   }
 }
 
 @layer components {
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-navy-900 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-navy-800 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#39332D] px-5 py-2.5 text-sm font-semibold text-[#FCFAF6] transition hover:bg-[#292722] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-accent {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-brass-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brass-600 active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60;
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-[#39332D] px-5 py-2.5 text-sm font-semibold text-[#FCFAF6] transition hover:bg-[#292722] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60;
   }
 
   .btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 bg-white px-5 py-2.5 text-sm font-semibold text-slate-800 transition hover:border-slate-400 hover:bg-slate-50 active:scale-[0.98];
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-[#E5DED2] bg-[#FCFAF6] px-5 py-2.5 text-sm font-semibold text-[#292722] transition hover:border-[#777168] hover:bg-[#F7F3EB] active:scale-[0.99];
   }
 
   .section-title {
-    @apply font-serif text-2xl font-bold tracking-tight text-navy-900 md:text-3xl;
+    @apply font-serif text-2xl font-bold tracking-tight text-[#292722] md:text-3xl;
   }
 }
 

@@ -4,6 +4,7 @@ import ScrollToTop from '@/components/layout/ScrollToTop';
 import Account from '@/pages/Account';
 import Addresses from '@/pages/Addresses';
 import Cart from '@/pages/Cart';
+import Categories from '@/pages/Categories';
 import CategoryPage from '@/pages/CategoryPage';
 import Home from '@/pages/Home';
 import Login from '@/pages/Login';
@@ -34,6 +35,7 @@ export default function App() {
           <Route path="products" element={<Products />} />
           <Route path="products/:productId" element={<ProductDetails />} />
           <Route path="product/:productId" element={<ProductDetails />} />
+          <Route path="categories" element={<Categories />} />
           <Route path="category/:categoryKey" element={<CategoryPage />} />
           <Route path="search" element={<Search />} />
           <Route path="cart" element={<Cart />} />

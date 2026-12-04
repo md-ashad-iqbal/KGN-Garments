@@ -20,7 +20,7 @@ export default function Wishlist() {
     return (
       <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3" aria-busy="true">
         {Array.from({ length: 3 }, (_, index) => (
-          <div key={index} className="h-72 animate-pulse rounded-2xl bg-slate-200" />
+          <div key={index} className="h-72 animate-pulse rounded-2xl bg-[#E5DED2]" />
         ))}
       </div>
     );
@@ -30,10 +30,10 @@ export default function Wishlist() {
 
   if (products.length === 0) {
     return (
-      <div className="mx-auto max-w-lg rounded-2xl bg-white p-10 text-center shadow-card ring-1 ring-slate-200/80">
-        <Heart className="mx-auto h-12 w-12 text-slate-400" />
+      <div className="mx-auto max-w-lg rounded-2xl bg-[#FCFAF6] p-10 text-center shadow-card ring-1 ring-[#E5DED2]">
+        <Heart className="mx-auto h-12 w-12 text-[#777168]" />
         <h1 className="mt-4 font-serif text-2xl font-bold text-navy-900">Your wishlist is empty</h1>
-        <p className="mt-2 text-sm text-slate-600">
+        <p className="mt-2 text-sm text-[#777168]">
           Tap the heart on any pair of jeans to save it here.
         </p>
         <Link to="/products" className="btn-primary mt-6">
@@ -61,7 +61,7 @@ export default function Wishlist() {
     <div className="space-y-6">
       <div className="flex items-end justify-between">
         <h1 className="font-serif text-2xl font-bold text-navy-900">Saved Jeans</h1>
-        <span className="text-sm text-slate-600">
+        <span className="text-sm text-[#777168]">
           {products.length} {products.length === 1 ? 'pair' : 'pairs'}
         </span>
       </div>
@@ -73,11 +73,11 @@ export default function Wishlist() {
           return (
             <li
               key={product.id}
-              className="flex flex-col rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/80 transition hover:-translate-y-0.5 hover:shadow-lift"
+              className="flex flex-col rounded-2xl bg-[#FCFAF6] p-5 shadow-card ring-1 ring-[#E5DED2] transition hover:-translate-y-0.5 hover:shadow-lift"
             >
               <Link
                 to={`/products/${product.id}`}
-                className="block aspect-[4/5] overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200"
+                className="block aspect-[4/5] overflow-hidden rounded-xl bg-[#EFE9DD] ring-1 ring-[#E5DED2]"
               >
                 <ProductImage src={product.images[0]} alt={product.name} className="h-full w-full" />
               </Link>
@@ -118,7 +118,7 @@ export default function Wishlist() {
                     toast.success('Removed from wishlist');
                   }}
                   aria-label={`Remove ${product.name} from wishlist`}
-                  className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-slate-300 text-slate-600 transition hover:border-rose-300 hover:text-rose-600"
+                  className="flex h-10 w-10 flex-none items-center justify-center rounded-full border border-[#E5DED2] text-[#777168] transition hover:border-rose-300 hover:text-rose-600"
                 >
                   <Trash2 className="h-4 w-4" />
                 </button>

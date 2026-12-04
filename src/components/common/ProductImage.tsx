@@ -23,14 +23,11 @@ export default function ProductImage({
       <div
         role="img"
         aria-label={`${alt} — Reference image pending`}
-        className={`flex flex-col items-center justify-center gap-1.5 bg-slate-100 p-4 text-center text-slate-500 ${className}`}
+        className={`flex flex-col items-center justify-center gap-1.5 bg-[#F7F3EB] p-4 text-center text-[#777168] ${className}`}
       >
-        <Camera className="h-7 w-7 text-slate-400" />
-        <span className="max-w-[14rem] text-[11px] font-semibold leading-snug text-slate-500">
+        <Camera className="h-7 w-7 text-[#777168]" />
+        <span className="max-w-[14rem] text-[11px] font-semibold leading-snug text-[#777168]">
           {alt}
-        </span>
-        <span className="rounded-full bg-slate-200/80 px-2.5 py-0.5 text-[10px] font-medium text-slate-600">
-          Reference image pending
         </span>
       </div>
     );

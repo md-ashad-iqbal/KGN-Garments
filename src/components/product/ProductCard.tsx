@@ -17,42 +17,29 @@ export default function ProductCard({ product }: ProductCardProps) {
   const discount = getDiscountPercent(product);
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-card transition duration-300 hover:-translate-y-1 hover:shadow-lift">
+    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-[#E5DED2] bg-[#FCFAF6] transition duration-200 hover:-translate-y-0.5 hover:shadow-card">
       <div className="relative">
         <Link
           to={`/products/${product.id}`}
           draggable={false}
-          className="relative block aspect-[3/4] overflow-hidden bg-slate-50 p-1.5"
+          className="relative block aspect-[3/4] overflow-hidden bg-[#F7F3EB] p-2"
         >
           <ProductImage
             src={product.images[0]}
             alt={product.name}
             fit="contain"
-            className="pointer-events-none h-full w-full transition duration-500 group-hover:scale-[1.03]"
+            className="pointer-events-none h-full w-full transition duration-500 group-hover:scale-[1.02]"
           />
         </Link>
 
-        <div className="absolute right-3 top-3 z-10">
+        <div className="absolute right-2.5 top-2.5 z-10">
           <WishlistButton product={product} />
-        </div>
-
-        <div className="absolute left-3 top-3 flex flex-col gap-1.5">
-          {discount >= 20 && (
-            <span className="rounded-full bg-rose-600 px-2.5 py-0.5 text-[11px] font-bold text-white shadow-sm">
-              -{discount}% Off
-            </span>
-          )}
-          {product.newArrival && (
-            <span className="rounded-full bg-navy-900 px-2.5 py-0.5 text-[11px] font-semibold text-brass-400 shadow-sm">
-              New
-            </span>
-          )}
         </div>
       </div>
 
-      <div className="flex flex-1 flex-col gap-2 p-4">
+      <div className="flex flex-1 flex-col gap-2 border-t border-[#E5DED2]/70 p-3.5">
         <div className="flex items-center justify-between gap-2">
-          <p className="text-[11px] font-bold uppercase tracking-wider text-brass-600">
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#777168]">
             {product.fit}
           </p>
           <div className="flex items-center gap-1" aria-label="Available colours">
@@ -60,8 +47,8 @@ export default function ProductCard({ product }: ProductCardProps) {
               <span
                 key={color}
                 title={color}
-                className="h-3 w-3 rounded-full border border-slate-300"
-                style={{ backgroundColor: COLOR_SWATCH_MAP[color] || '#3B6BA5' }}
+                className="h-2.5 w-2.5 rounded-full border border-[#E5DED2]"
+                style={{ backgroundColor: COLOR_SWATCH_MAP[color] || '#39332D' }}
               />
             ))}
           </div>
@@ -69,7 +56,7 @@ export default function ProductCard({ product }: ProductCardProps) {
 
         <Link
           to={`/products/${product.id}`}
-          className="line-clamp-2 min-h-[2.5rem] text-sm font-bold leading-snug text-navy-900 hover:text-brass-600"
+          className="line-clamp-2 min-h-[2.5rem] text-sm font-semibold leading-snug text-[#292722] hover:underline"
         >
           {product.name}
         </Link>
@@ -77,19 +64,19 @@ export default function ProductCard({ product }: ProductCardProps) {
         <Rating value={product.rating} count={product.reviewCount} />
 
         <div className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 pt-0.5">
-          <span className="text-lg font-bold text-navy-900">{formatINR(product.price)}</span>
+          <span className="text-base font-bold text-[#292722]">{formatINR(product.price)}</span>
           {product.originalPrice > product.price && (
-            <span className="text-xs text-slate-400 line-through">
+            <span className="text-xs text-[#777168] line-through">
               {formatINR(product.originalPrice)}
             </span>
           )}
           {discount > 0 && (
-            <span className="text-xs font-semibold text-emerald-700">Save {discount}%</span>
+            <span className="text-[11px] font-semibold text-[#6F5B43]">{discount}% off</span>
           )}
         </div>
 
-        <p className="text-[11px] text-slate-500">
-          Men&apos;s Fit • Sizes: {product.sizes.slice(0, 6).join(', ')}
+        <p className="text-[11px] text-[#777168]">
+          Sizes: {product.sizes.slice(0, 6).join(', ')}
         </p>
 
         <button
@@ -102,7 +89,7 @@ export default function ProductCard({ product }: ProductCardProps) {
           }
           className="btn-primary mt-auto w-full py-2 text-xs"
         >
-          <ShoppingBag className="h-3.5 w-3.5 text-brass-400" />
+          <ShoppingBag className="h-3.5 w-3.5" />
           Add to Bag
         </button>
       </div>
@@ -112,13 +99,13 @@ export default function ProductCard({ product }: ProductCardProps) {
 
 export function ProductCardSkeleton() {
   return (
-    <div className="flex h-full animate-pulse flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white">
-      <div className="aspect-[3/4] bg-slate-100" />
+    <div className="flex h-full animate-pulse flex-col overflow-hidden rounded-xl border border-[#E5DED2] bg-[#FCFAF6]">
+      <div className="aspect-[3/4] bg-[#EFE9DD]" />
       <div className="flex flex-1 flex-col gap-3 p-4">
-        <div className="h-3 w-1/3 rounded bg-slate-200" />
-        <div className="h-4 w-5/6 rounded bg-slate-200" />
-        <div className="h-4 w-1/2 rounded bg-slate-200" />
-        <div className="mt-auto h-9 w-full rounded-full bg-slate-200" />
+        <div className="h-3 w-1/3 rounded bg-[#EFE9DD]" />
+        <div className="h-4 w-5/6 rounded bg-[#EFE9DD]" />
+        <div className="h-4 w-1/2 rounded bg-[#EFE9DD]" />
+        <div className="mt-auto h-9 w-full rounded-lg bg-[#EFE9DD]" />
       </div>
     </div>
   );

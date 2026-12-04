@@ -76,10 +76,10 @@ export default function Orders() {
 
   if (!isAuthenticated) {
     return (
-      <div className="mx-auto max-w-md rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-slate-200">
-        <Package className="mx-auto h-12 w-12 text-slate-400" />
+      <div className="mx-auto max-w-md rounded-2xl bg-[#FCFAF6] p-8 text-center shadow-sm ring-1 ring-[#E5DED2]">
+        <Package className="mx-auto h-12 w-12 text-[#777168]" />
         <h1 className="mt-4 font-serif text-2xl font-bold text-navy-900">Your Orders</h1>
-        <p className="mt-2 text-sm text-slate-600">Please sign in to view your KGN GARMENTS orders.</p>
+        <p className="mt-2 text-sm text-[#777168]">Please sign in to view your KGN GARMENTS orders.</p>
         <Link to="/login?redirect=/orders" className="btn-primary mt-6 w-full">
           Sign In
         </Link>
@@ -90,8 +90,8 @@ export default function Orders() {
   if (loading) {
     return (
       <div className="space-y-4">
-        <div className="h-8 w-48 animate-pulse rounded bg-slate-200" />
-        <div className="h-64 animate-pulse rounded-2xl bg-slate-200" />
+        <div className="h-8 w-48 animate-pulse rounded bg-[#E5DED2]" />
+        <div className="h-64 animate-pulse rounded-2xl bg-[#E5DED2]" />
       </div>
     );
   }
@@ -99,7 +99,7 @@ export default function Orders() {
   return (
     <div className="mx-auto max-w-[1200px] py-4">
       <div className="mb-6">
-        <nav className="flex items-center gap-1 text-xs text-slate-500">
+        <nav className="flex items-center gap-1 text-xs text-[#777168]">
           <Link to="/account" className="hover:underline">Your Account</Link>
           <ChevronRight className="h-3 w-3" />
           <span className="font-medium text-navy-900">Your Orders</span>
@@ -108,10 +108,10 @@ export default function Orders() {
       </div>
 
       {orders.length === 0 ? (
-        <div className="rounded-2xl bg-white p-12 text-center shadow-sm ring-1 ring-slate-200">
-          <ShoppingBag className="mx-auto h-12 w-12 text-slate-400" />
+        <div className="rounded-2xl bg-[#FCFAF6] p-12 text-center shadow-sm ring-1 ring-[#E5DED2]">
+          <ShoppingBag className="mx-auto h-12 w-12 text-[#777168]" />
           <h2 className="mt-4 text-xl font-bold text-navy-900">No orders placed yet</h2>
-          <p className="mt-2 text-sm text-slate-600">
+          <p className="mt-2 text-sm text-[#777168]">
             Browse our five signature jeans fits to place your first order.
           </p>
           <Link to="/products" className="btn-primary mt-6 inline-flex">
@@ -128,12 +128,12 @@ export default function Orders() {
             return (
               <div
                 key={order.orderId}
-                className="overflow-hidden rounded-2xl bg-white shadow-sm ring-1 ring-slate-200 transition hover:shadow-md"
+                className="overflow-hidden rounded-2xl bg-[#FCFAF6] shadow-sm ring-1 ring-[#E5DED2] transition hover:shadow-md"
               >
-                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 bg-slate-50 px-6 py-4 text-xs text-slate-600">
+                <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5DED2] bg-[#F7F3EB] px-6 py-4 text-xs text-[#777168]">
                   <div className="flex flex-wrap gap-x-8 gap-y-2">
                     <div>
-                      <span className="block text-[10px] font-bold uppercase text-slate-400">Order Placed</span>
+                      <span className="block text-[10px] font-bold uppercase text-[#777168]">Order Placed</span>
                       <span className="font-semibold text-navy-900">
                         {new Date(order.createdAt).toLocaleDateString('en-IN', {
                           day: 'numeric',
@@ -143,17 +143,17 @@ export default function Orders() {
                       </span>
                     </div>
                     <div>
-                      <span className="block text-[10px] font-bold uppercase text-slate-400">Total</span>
+                      <span className="block text-[10px] font-bold uppercase text-[#777168]">Total</span>
                       <span className="font-bold text-navy-900">{formatINR(order.total)}</span>
                     </div>
                     <div>
-                      <span className="block text-[10px] font-bold uppercase text-slate-400">Recipient</span>
+                      <span className="block text-[10px] font-bold uppercase text-[#777168]">Recipient</span>
                       <span className="font-semibold text-navy-900">{order.shippingAddress?.fullName}</span>
                     </div>
                   </div>
 
                   <div className="text-right">
-                    <span className="block text-[10px] font-bold uppercase text-slate-400">
+                    <span className="block text-[10px] font-bold uppercase text-[#777168]">
                       Order # {order.orderId}
                     </span>
                     <Link
@@ -188,7 +188,7 @@ export default function Orders() {
                           {order.status}
                         </span>
                         {!isCancelled && (
-                          <span className="ml-2 text-xs text-slate-600">
+                          <span className="ml-2 text-xs text-[#777168]">
                             Est. delivery: <strong className="text-navy-900">{order.estimatedDeliveryDate}</strong>
                           </span>
                         )}
@@ -200,20 +200,20 @@ export default function Orders() {
                         type="button"
                         onClick={() => handleCancelOrder(order.orderId)}
                         disabled={cancellingId === order.orderId}
-                        className="rounded-full border border-rose-300 bg-white px-3.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
+                        className="rounded-full border border-rose-300 bg-[#FCFAF6] px-3.5 py-1.5 text-xs font-bold text-rose-700 hover:bg-rose-50 disabled:opacity-50"
                       >
                         {cancellingId === order.orderId ? 'Cancelling...' : 'Cancel Order'}
                       </button>
                     )}
                   </div>
 
-                  <div className="space-y-4 divide-y divide-slate-100">
+                  <div className="space-y-4 divide-y divide-[#E5DED2]">
                     {order.items?.map((item, idx) => (
                       <div key={`${item.productId}-${idx}`} className="flex flex-wrap items-center justify-between gap-4 pt-3">
                         <div className="flex items-center gap-4">
                           <Link
                             to={`/products/${item.productId}`}
-                            className="h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-slate-100 ring-1 ring-slate-200"
+                            className="h-16 w-14 shrink-0 overflow-hidden rounded-lg bg-[#EFE9DD] ring-1 ring-[#E5DED2]"
                           >
                             <ProductImage src={item.image} alt={item.name} className="h-full w-full" />
                           </Link>
@@ -224,7 +224,7 @@ export default function Orders() {
                             >
                               {item.name}
                             </Link>
-                            <p className="text-xs text-slate-500">
+                            <p className="text-xs text-[#777168]">
                               {[item.selectedColor, item.selectedSize ? `Size ${item.selectedSize}` : '']
                                 .filter(Boolean)
                                 .join(' • ')}

@@ -37,7 +37,7 @@ export default function WishlistButton({ product, variant = 'icon' }: WishlistBu
       onClick={handleClick}
       aria-pressed={saved}
       aria-label={saved ? 'Remove from wishlist' : 'Add to wishlist'}
-      className="flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:scale-110 hover:text-rose-500"
+      className="flex h-9 w-9 items-center justify-center rounded-full bg-[#FCFAF6]/95 text-[#777168] shadow-sm ring-1 ring-[#E5DED2] transition hover:scale-110 hover:text-rose-500"
     >
       <Heart className={`h-4 w-4 ${saved ? 'fill-rose-500 text-rose-500' : ''}`} />
     </button>

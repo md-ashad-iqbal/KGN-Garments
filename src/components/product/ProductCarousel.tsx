@@ -20,7 +20,7 @@ export default function ProductCarousel({
   products,
   seeAllHref,
   emptyMessage = 'No products to show yet.',
-  autoIntervalMs = 4200,
+  autoIntervalMs = 4500,
 }: ProductCarouselProps) {
   const trackRef = useRef<HTMLDivElement>(null);
   const { dragging, trackHandlers, handlers } = useAutoSlider({
@@ -32,18 +32,18 @@ export default function ProductCarousel({
 
   return (
     <section
-      className="rounded-2xl bg-white p-5 shadow-card ring-1 ring-slate-200/70 md:p-6"
+      className="rounded-2xl border border-[#E5DED2] bg-[#FCFAF6] p-5 shadow-card md:p-6"
       {...handlers}
     >
       <header className="mb-4 flex items-end justify-between gap-4">
         <div>
           <h2 className="section-title">{title}</h2>
-          {subtitle && <p className="mt-1 text-sm text-slate-600">{subtitle}</p>}
+          {subtitle && <p className="mt-1 text-sm text-[#777168]">{subtitle}</p>}
         </div>
         {seeAllHref && (
           <Link
             to={seeAllHref}
-            className="whitespace-nowrap text-sm font-semibold text-sky-700 hover:text-sky-900 hover:underline"
+            className="whitespace-nowrap text-xs font-semibold uppercase tracking-wider text-[#39332D] hover:underline"
           >
             See all
           </Link>
@@ -61,7 +61,7 @@ export default function ProductCarousel({
       )}
 
       {products !== null && products.length === 0 && (
-        <p className="rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-600">{emptyMessage}</p>
+        <p className="rounded-xl bg-[#F7F3EB] p-6 text-center text-sm text-[#777168]">{emptyMessage}</p>
       )}
 
       {products !== null && products.length > 0 && (

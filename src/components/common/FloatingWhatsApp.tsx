@@ -6,7 +6,6 @@ export default function FloatingWhatsApp() {
   const { openWhatsApp } = useStoreSettings();
   const { pathname } = useLocation();
 
-  // Hide on admin dashboard so it doesn't crowd mobile admin action buttons
   if (pathname.startsWith('/admin')) return null;
 
   const handleClick = () => {
@@ -21,10 +20,10 @@ export default function FloatingWhatsApp() {
       type="button"
       onClick={handleClick}
       aria-label="Chat on WhatsApp with KGN GARMENTS"
-      className="fixed bottom-5 right-5 z-40 flex items-center gap-2.5 rounded-full bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-lift transition hover:scale-105 hover:bg-[#1FB858] active:scale-95 sm:bottom-6 sm:right-6"
+      className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full border border-[#E5DED2] bg-[#39332D] px-4 py-2.5 text-xs font-semibold text-[#FCFAF6] shadow-lift transition hover:bg-[#292722] sm:bottom-6 sm:right-6"
     >
-      <MessageCircle className="h-5 w-5 fill-white text-white" />
-      <span className="hidden sm:inline">WhatsApp Order</span>
+      <MessageCircle className="h-4 w-4 text-[#FCFAF6]" />
+      <span className="hidden sm:inline">WhatsApp Us</span>
     </button>
   );
 }

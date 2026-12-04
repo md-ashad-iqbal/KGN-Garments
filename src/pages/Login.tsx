@@ -40,15 +40,15 @@ export default function Login() {
         </Link>
       </div>
 
-      <div className="rounded-2xl bg-white p-8 shadow-card ring-1 ring-slate-200">
+      <div className="rounded-2xl bg-[#FCFAF6] p-8 shadow-card ring-1 ring-[#E5DED2]">
         <h1 className="font-serif text-2xl font-bold text-navy-900">Sign in</h1>
-        <p className="mt-1 text-sm text-slate-600">Access your KGN GARMENTS account and orders</p>
+        <p className="mt-1 text-sm text-[#777168]">Access your KGN GARMENTS account and orders</p>
 
-        <div className="mt-4 rounded-xl bg-denim-100 p-3.5 ring-1 ring-slate-200">
+        <div className="mt-4 rounded-xl bg-denim-100 p-3.5 ring-1 ring-[#E5DED2]">
           <div className="flex items-center justify-between gap-2">
             <div>
               <p className="text-xs font-bold text-navy-900">Customer Demo Account</p>
-              <p className="text-xs text-slate-600">demo@kgngarments.in / demo12345</p>
+              <p className="text-xs text-[#777168]">demo@kgngarments.in / demo12345</p>
             </div>
             <button
               type="button"
@@ -65,7 +65,7 @@ export default function Login() {
 
         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
           <div>
-            <label className="block text-xs font-bold text-slate-700" htmlFor="email">
+            <label className="block text-xs font-bold text-[#292722]" htmlFor="email">
               Email address
             </label>
             <div className="relative mt-1">
@@ -76,14 +76,14 @@ export default function Login() {
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@example.com"
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-3 text-sm focus:border-navy-900 focus:outline-none"
+                className="w-full rounded-xl border border-[#E5DED2] py-2.5 pl-10 pr-3 text-sm focus:border-navy-900 focus:outline-none"
               />
-              <Mail className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+              <Mail className="absolute left-3 top-3 h-4 w-4 text-[#777168]" />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-bold text-slate-700" htmlFor="password">
+            <label className="block text-xs font-bold text-[#292722]" htmlFor="password">
               Password
             </label>
             <div className="relative mt-1">
@@ -94,13 +94,13 @@ export default function Login() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="Enter your password"
-                className="w-full rounded-xl border border-slate-300 py-2.5 pl-10 pr-10 text-sm focus:border-navy-900 focus:outline-none"
+                className="w-full rounded-xl border border-[#E5DED2] py-2.5 pl-10 pr-10 text-sm focus:border-navy-900 focus:outline-none"
               />
-              <Lock className="absolute left-3 top-3 h-4 w-4 text-slate-400" />
+              <Lock className="absolute left-3 top-3 h-4 w-4 text-[#777168]" />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-3 text-slate-400 hover:text-slate-600"
+                className="absolute right-3 top-3 text-[#777168] hover:text-[#777168]"
                 aria-label="Toggle password visibility"
               >
                 {showPassword ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
@@ -113,7 +113,7 @@ export default function Login() {
           </button>
         </form>
 
-        <div className="mt-6 border-t border-slate-200 pt-4 text-center">
+        <div className="mt-6 border-t border-[#E5DED2] pt-4 text-center">
           <Link
             to="/admin/login"
             className="inline-flex items-center gap-1.5 text-xs font-semibold text-brass-600 hover:underline"

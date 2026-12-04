@@ -29,7 +29,7 @@ const DISCOUNT_OPTIONS = [
   { value: 35, label: '35% off or more' },
 ];
 
-const radioClass = 'h-4 w-4 accent-navy-900';
+const radioClass = 'h-4 w-4 accent-[#39332D]';
 
 export default function FilterPanel({
   category,
@@ -75,7 +75,7 @@ export default function FilterPanel({
 
   return (
     <div className="space-y-6 text-sm">
-      <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div className="flex items-center justify-between border-b border-[#E5DED2] pb-3">
         <h2 className="text-base font-bold text-navy-900">Filter Jeans</h2>
         <button
           type="button"
@@ -88,10 +88,10 @@ export default function FilterPanel({
 
       {/* Category (6 Jeans Fits) */}
       <fieldset className="space-y-2">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-[#777168]">
           Jeans Fit
         </legend>
-        <label className="flex cursor-pointer items-center gap-2 text-slate-700">
+        <label className="flex cursor-pointer items-center gap-2 text-[#292722]">
           <input
             type="radio"
             name="category"
@@ -102,7 +102,7 @@ export default function FilterPanel({
           All 6 Fits
         </label>
         {CATEGORIES.map((item) => (
-          <label key={item.key} className="flex cursor-pointer items-center gap-2 text-slate-700">
+          <label key={item.key} className="flex cursor-pointer items-center gap-2 text-[#292722]">
             <input
               type="radio"
               name="category"
@@ -117,7 +117,7 @@ export default function FilterPanel({
 
       {/* Colour Filter */}
       <fieldset>
-        <legend className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <legend className="mb-2.5 text-xs font-bold uppercase tracking-wider text-[#777168]">
           Denim Colour
         </legend>
         <div className="flex flex-wrap gap-1.5">
@@ -131,7 +131,7 @@ export default function FilterPanel({
                 className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium transition ${
                   active
                     ? 'border-navy-900 bg-navy-900 text-white'
-                    : 'border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-400'
+                    : 'border-[#E5DED2] bg-[#F7F3EB] text-[#292722] hover:border-slate-400'
                 }`}
               >
                 <span
@@ -147,7 +147,7 @@ export default function FilterPanel({
 
       {/* Waist Size Filter */}
       <fieldset>
-        <legend className="mb-2.5 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <legend className="mb-2.5 text-xs font-bold uppercase tracking-wider text-[#777168]">
           Waist Size
         </legend>
         <div className="grid grid-cols-3 gap-1.5">
@@ -161,7 +161,7 @@ export default function FilterPanel({
                 className={`rounded-lg border py-1.5 text-xs font-bold transition ${
                   active
                     ? 'border-navy-900 bg-navy-900 text-white'
-                    : 'border-slate-200 bg-white text-slate-700 hover:border-navy-900'
+                    : 'border-[#E5DED2] bg-[#FCFAF6] text-[#292722] hover:border-navy-900'
                 }`}
               >
                 {size}
@@ -173,7 +173,7 @@ export default function FilterPanel({
 
       {/* Price */}
       <fieldset>
-        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-[#777168]">
           Price (INR)
         </legend>
         <form onSubmit={applyPrice} className="flex items-center gap-2">
@@ -185,9 +185,9 @@ export default function FilterPanel({
             aria-label="Minimum price"
             value={minInput}
             onChange={(event) => setMinInput(event.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-navy-900 focus:outline-none"
+            className="w-full rounded-lg border border-[#E5DED2] px-2.5 py-1.5 text-xs focus:border-navy-900 focus:outline-none"
           />
-          <span className="text-slate-400">to</span>
+          <span className="text-[#777168]">to</span>
           <input
             type="number"
             min={0}
@@ -196,7 +196,7 @@ export default function FilterPanel({
             aria-label="Maximum price"
             value={maxInput}
             onChange={(event) => setMaxInput(event.target.value)}
-            className="w-full rounded-lg border border-slate-300 px-2.5 py-1.5 text-xs focus:border-navy-900 focus:outline-none"
+            className="w-full rounded-lg border border-[#E5DED2] px-2.5 py-1.5 text-xs focus:border-navy-900 focus:outline-none"
           />
           <button type="submit" className="btn-secondary rounded-lg px-3 py-1.5 text-xs">
             Go
@@ -206,10 +206,10 @@ export default function FilterPanel({
 
       {/* Rating */}
       <fieldset className="space-y-1.5">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-[#777168]">
           Customer Rating
         </legend>
-        <label className="flex cursor-pointer items-center gap-2 text-slate-700">
+        <label className="flex cursor-pointer items-center gap-2 text-[#292722]">
           <input
             type="radio"
             name="rating"
@@ -220,7 +220,7 @@ export default function FilterPanel({
           Any rating
         </label>
         {RATING_OPTIONS.map((option) => (
-          <label key={option.value} className="flex cursor-pointer items-center gap-2 text-slate-700">
+          <label key={option.value} className="flex cursor-pointer items-center gap-2 text-[#292722]">
             <input
               type="radio"
               name="rating"
@@ -235,10 +235,10 @@ export default function FilterPanel({
 
       {/* Discount */}
       <fieldset className="space-y-1.5">
-        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+        <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-[#777168]">
           Discount
         </legend>
-        <label className="flex cursor-pointer items-center gap-2 text-slate-700">
+        <label className="flex cursor-pointer items-center gap-2 text-[#292722]">
           <input
             type="radio"
             name="discount"
@@ -249,7 +249,7 @@ export default function FilterPanel({
           Any discount
         </label>
         {DISCOUNT_OPTIONS.map((option) => (
-          <label key={option.value} className="flex cursor-pointer items-center gap-2 text-slate-700">
+          <label key={option.value} className="flex cursor-pointer items-center gap-2 text-[#292722]">
             <input
               type="radio"
               name="discount"
@@ -265,15 +265,15 @@ export default function FilterPanel({
       {/* Brand / Line */}
       {brands.length > 0 && (
         <fieldset className="space-y-1.5">
-          <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-slate-500">
+          <legend className="mb-2 text-xs font-bold uppercase tracking-wider text-[#777168]">
             Denim Line
           </legend>
           <div className="max-h-48 space-y-1.5 overflow-y-auto pr-1">
             {brands.map((brand) => (
-              <label key={brand} className="flex cursor-pointer items-center gap-2 text-slate-700">
+              <label key={brand} className="flex cursor-pointer items-center gap-2 text-[#292722]">
                 <input
                   type="checkbox"
-                  className="h-4 w-4 accent-navy-900"
+                  className="h-4 w-4 accent-[#39332D]"
                   checked={selectedBrands.includes(brand)}
                   onChange={() => toggleBrand(brand)}
                 />

@@ -40,23 +40,23 @@ export default function FrequentlyBought({ product }: FrequentlyBoughtProps) {
   };
 
   return (
-    <section aria-labelledby="frequently-bought" className="rounded-2xl bg-white p-6 shadow-card ring-1 ring-slate-200/70">
+    <section aria-labelledby="frequently-bought" className="rounded-2xl bg-[#FCFAF6] p-6 shadow-card ring-1 ring-[#E5DED2]">
       <h2 id="frequently-bought" className="section-title">Style &amp; Pair Together</h2>
       <div className="mt-5 flex flex-col gap-6 lg:flex-row lg:items-center">
         <ul className="flex flex-1 flex-wrap items-center gap-3">
           {bundle.map((item, index) => (
             <li key={item.id} className="flex items-center gap-3">
-              {index > 0 && <Plus className="h-4 w-4 text-slate-400" />}
+              {index > 0 && <Plus className="h-4 w-4 text-[#777168]" />}
               <div className="w-28">
                 <Link
                   to={`/products/${item.id}`}
-                  className="block overflow-hidden rounded-xl bg-slate-100 ring-1 ring-slate-200 hover:ring-brass-500"
+                  className="block overflow-hidden rounded-xl bg-[#EFE9DD] ring-1 ring-[#E5DED2] hover:ring-brass-500"
                 >
                   <ProductImage src={item.images[0]} alt={item.name} className="h-28 w-28" />
                 </Link>
                 <Link
                   to={`/products/${item.id}`}
-                  className="mt-2 block line-clamp-2 text-xs font-medium text-slate-800 hover:text-brass-600"
+                  className="mt-2 block line-clamp-2 text-xs font-medium text-[#292722] hover:text-brass-600"
                 >
                   {item.name}
                 </Link>
@@ -66,7 +66,7 @@ export default function FrequentlyBought({ product }: FrequentlyBoughtProps) {
           ))}
         </ul>
         <div className="space-y-3 lg:w-56">
-          <p className="text-sm text-slate-700">
+          <p className="text-sm text-[#292722]">
             Total for {bundle.length} pairs: <span className="font-bold text-navy-900">{formatINR(total)}</span>
           </p>
           <button type="button" onClick={addBundle} className="btn-primary w-full">

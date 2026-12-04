@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#0B132B" />
-  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#C88A3B" stroke-width="2" stroke-dasharray="4 3" />
-  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#FAF9F6" letter-spacing="1">KGN</text>
+  <rect width="64" height="64" rx="14" fill="#39332D" />
+  <rect x="4" y="4" width="56" height="56" rx="11" fill="none" stroke="#E5DED2" stroke-width="2" />
+  <text x="32" y="40" text-anchor="middle" font-family="Georgia, serif" font-weight="700" font-size="22" fill="#F7F3EB" letter-spacing="1">KGN</text>
 </svg>

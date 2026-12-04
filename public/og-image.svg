@@ -1,16 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="denim" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0B132B" />
-      <stop offset="55%" stop-color="#1C2541" />
-      <stop offset="100%" stop-color="#1E3A5F" />
-    </linearGradient>
-  </defs>
-  <rect width="1200" height="630" fill="url(#denim)" />
-  <rect x="36" y="36" width="1128" height="558" rx="24" fill="none" stroke="#C88A3B" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.6" />
-  <text x="90" y="190" font-family="Inter, sans-serif" font-size="24" font-weight="700" fill="#C88A3B" letter-spacing="6">EXCLUSIVE MEN&apos;S DENIM COLLECTION</text>
-  <text x="90" y="295" font-family="Georgia, serif" font-size="78" font-weight="700" fill="#FAF9F6">KGN GARMENTS</text>
-  <text x="90" y="370" font-family="Inter, sans-serif" font-size="34" fill="#CBD5E1">Men&apos;s Jeans Store • Find Your Perfect Fit.</text>
-  <text x="90" y="470" font-family="Inter, sans-serif" font-size="22" fill="#94A3B8">Wide Leg • Bootcut • Straight Fit • Slim Fit • Baggy</text>
-  <text x="90" y="520" font-family="Inter, sans-serif" font-size="20" fill="#C88A3B">Muradi Road, Batla House Chowk, Okhla, New Delhi 110025 • +91 7838359013</text>
+  <rect width="1200" height="630" fill="#F7F3EB" />
+  <rect x="36" y="36" width="1128" height="558" rx="20" fill="#FCFAF6" stroke="#E5DED2" stroke-width="2.5" />
+  <text x="90" y="190" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#777168" letter-spacing="6">EXCLUSIVE MEN&apos;S DENIM COLLECTION</text>
+  <text x="90" y="295" font-family="Georgia, serif" font-size="78" font-weight="700" fill="#292722">KGN GARMENTS</text>
+  <text x="90" y="370" font-family="Inter, sans-serif" font-size="32" fill="#777168">Men&apos;s Jeans Store • Find Your Perfect Fit.</text>
+  <text x="90" y="470" font-family="Inter, sans-serif" font-size="22" fill="#39332D">Wide Leg • Bootcut • Straight Fit • Slim Fit • Baggy</text>
+  <text x="90" y="520" font-family="Inter, sans-serif" font-size="20" fill="#777168">Muradi Road, Batla House Chowk, Okhla, New Delhi 110025 • +91 7838359013</text>
 </svg>

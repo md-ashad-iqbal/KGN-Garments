@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { ArrowUp, ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone, ShieldCheck } from 'lucide-react';
+import { ArrowUp, ExternalLink, Mail, MapPin, Navigation, Phone, ShieldCheck } from 'lucide-react';
 import { CATEGORIES } from '@/data/categories';
-import { getGoogleMapsDirectionsUrl } from '@/config/business';
+import { getGoogleMapsDirectionsUrl, getGoogleMapsSearchUrl } from '@/config/business';
 import { useStoreSettings } from '@/context/StoreSettingsContext';
 import BrandLogo from '@/components/common/BrandLogo';
 
@@ -13,13 +13,13 @@ export default function Footer() {
   };
 
   return (
-    <footer className="mt-16 bg-navy-900 text-slate-300">
+    <footer className="mt-16 border-t border-[#E5DED2] bg-[#292722] text-[#E5DED2]">
       <button
         type="button"
         onClick={scrollToTop}
-        className="flex w-full items-center justify-center gap-2 border-b border-navy-700 bg-navy-800 py-3 text-xs font-semibold uppercase tracking-wider text-slate-200 transition hover:bg-navy-700"
+        className="flex w-full items-center justify-center gap-2 border-b border-[#39332D] bg-[#39332D] py-3 text-xs font-semibold uppercase tracking-wider text-[#FCFAF6] transition hover:bg-[#292722]"
       >
-        <ArrowUp className="h-3.5 w-3.5 text-brass-400" />
+        <ArrowUp className="h-3.5 w-3.5 text-[#C5B39B]" />
         Back to top
       </button>
 
@@ -30,8 +30,8 @@ export default function Footer() {
             <Link to="/">
               <BrandLogo variant="light" />
             </Link>
-            <p className="text-sm leading-relaxed text-slate-300">
-              {settings.shopName} crafts contemporary men&apos;s jeans tailored for everyday fit—spanning Wide Leg, Bootcut, Straight Fit, Slim Fit, and Baggy denim.
+            <p className="text-sm leading-relaxed text-[#C5B39B]">
+              {settings.shopName} offers curated men&apos;s denim tailored for everyday wear across five classic fits.
             </p>
             <button
               type="button"
@@ -40,16 +40,15 @@ export default function Footer() {
                   message: 'Hello KGN GARMENTS, I would like to connect with your store team.',
                 })
               }
-              className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-4 py-2 text-xs font-bold text-white shadow-sm transition hover:bg-[#1FB858]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#777168] bg-[#39332D] px-4 py-2 text-xs font-semibold text-[#FCFAF6] transition hover:border-[#C5B39B]"
             >
-              <MessageCircle className="h-4 w-4" />
               WhatsApp {settings.whatsappDisplay}
             </button>
           </div>
 
-          {/* 6 Jeans Categories */}
+          {/* 5 Jeans Categories */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-brass-400">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#C5B39B]">
               Jeans Categories
             </h3>
             <ul className="space-y-2 text-sm">
@@ -57,7 +56,7 @@ export default function Footer() {
                 <li key={category.key}>
                   <Link
                     to={`/category/${category.key}`}
-                    className="text-slate-300 transition hover:text-white hover:underline"
+                    className="text-[#E5DED2] transition hover:text-[#FCFAF6] hover:underline"
                   >
                     {category.label}
                   </Link>
@@ -66,89 +65,83 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Customer Care & Account */}
+          {/* Customer Care */}
           <div>
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-brass-400">
-              Customer Care
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#C5B39B]">
+              Store Navigation
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
-                <Link to="/products" className="text-slate-300 hover:text-white hover:underline">
+                <Link to="/categories" className="text-[#E5DED2] hover:text-[#FCFAF6] hover:underline">
+                  All Categories
+                </Link>
+              </li>
+              <li>
+                <Link to="/products" className="text-[#E5DED2] hover:text-[#FCFAF6] hover:underline">
                   All Denim Collection
                 </Link>
               </li>
               <li>
-                <Link to="/support" className="text-slate-300 hover:text-white hover:underline">
+                <Link to="/support" className="text-[#E5DED2] hover:text-[#FCFAF6] hover:underline">
                   Contact Us &amp; Store Enquiry
                 </Link>
               </li>
               <li>
-                <Link to="/orders" className="text-slate-300 hover:text-white hover:underline">
-                  Track Your Order
+                <Link to="/cart" className="text-[#E5DED2] hover:text-[#FCFAF6] hover:underline">
+                  Shopping Bag
                 </Link>
               </li>
               <li>
-                <Link to="/support#shipping" className="text-slate-300 hover:text-white hover:underline">
-                  Delivery &amp; Exchange Info
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin/login" className="inline-flex items-center gap-1.5 text-brass-400 hover:text-brass-300">
+                <Link to="/admin/login" className="inline-flex items-center gap-1.5 text-[#C5B39B] hover:text-[#FCFAF6]">
                   <ShieldCheck className="h-3.5 w-3.5" />
-                  Admin Dashboard
+                  Admin Login
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Confirmed Store Location */}
+          {/* Store Location */}
           <div className="space-y-3">
-            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-brass-400">
+            <h3 className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-[#C5B39B]">
               Visit Our Store
             </h3>
-            <div className="flex items-start gap-2.5 text-sm text-slate-300">
-              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-brass-400" />
+            <div className="flex items-start gap-2.5 text-sm text-[#E5DED2]">
+              <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#C5B39B]" />
               <p>{settings.address}</p>
             </div>
-            <div className="flex items-center gap-2.5 text-sm text-slate-300">
-              <Phone className="h-4 w-4 shrink-0 text-brass-400" />
+            <div className="flex items-center gap-2.5 text-sm text-[#E5DED2]">
+              <Phone className="h-4 w-4 shrink-0 text-[#C5B39B]" />
               <span>{settings.whatsappDisplay}</span>
             </div>
-            <div className="flex items-center gap-2.5 text-sm text-slate-300">
-              <Mail className="h-4 w-4 shrink-0 text-brass-400" />
+            <div className="flex items-center gap-2.5 text-sm text-[#E5DED2]">
+              <Mail className="h-4 w-4 shrink-0 text-[#C5B39B]" />
               <span>{settings.email}</span>
             </div>
-            <div className="pt-1 flex flex-wrap gap-2">
+
+            <div className="flex flex-wrap items-center gap-3 pt-2">
               <a
                 href={getGoogleMapsDirectionsUrl(settings.mapsAddress)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-brass-400/50 bg-navy-800 px-3.5 py-1.5 text-xs font-semibold text-brass-400 transition hover:bg-brass-500 hover:text-white"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#FCFAF6] px-3.5 py-1.5 text-xs font-semibold text-[#292722] transition hover:bg-[#EFE9DD]"
               >
                 <Navigation className="h-3.5 w-3.5" />
                 Get Directions
-                <ExternalLink className="h-3 w-3" />
               </a>
               <a
-                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(settings.mapsAddress)}`}
+                href={getGoogleMapsSearchUrl(settings.mapsAddress)}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-full border border-slate-600 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white hover:text-white"
+                className="inline-flex items-center gap-1 text-xs font-semibold text-[#C5B39B] hover:text-[#FCFAF6] hover:underline"
               >
                 Google Maps
                 <ExternalLink className="h-3 w-3" />
               </a>
-              <Link
-                to="/support#store-map"
-                className="inline-flex items-center rounded-full border border-slate-600 px-3.5 py-1.5 text-xs font-semibold text-slate-200 transition hover:border-white hover:text-white"
-              >
-                View Map
-              </Link>
             </div>
           </div>
         </div>
 
-        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-navy-700 pt-6 text-xs text-slate-400 sm:flex-row">
+        <div className="mt-10 flex flex-col items-center justify-between gap-4 border-t border-[#39332D] pt-6 text-xs text-[#C5B39B] sm:flex-row">
           <p>© {new Date().getFullYear()} {settings.shopName}. All rights reserved.</p>
           <p>Muradi Road, Batla House Chowk, Okhla, New Delhi 110025 • Exclusive Men&apos;s Jeans Store</p>
         </div>
